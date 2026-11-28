@@ -68,12 +68,13 @@
         font-size:clamp(15px, 4vw, 19px);
         color:var(--ink);
         min-height:1.6em;
-        /* 祝福语三行格式：第一行祝福人、第二行祝福语（首行缩进两字符）、第三行落款 */
+        /* 页面祝福语：第一行收礼人的名字、第二行祝福语整句一行（不缩进、不换行）、第三行落款；
+           录制画面（GIF / 视频 / 静态图）的格式不同，是三行且祝福语首行缩进两字符，见 drawCardFrame */
         text-align:left;
         line-height:1.9;
       }
       .greeting-line .greet-to{ display:block; }
-      .greeting-line .greet-body{ display:block; text-indent:2em; }
+      .greeting-line .greet-body{ display:block; white-space:nowrap; }
       .greeting-line .greet-sign{ display:block; text-align:right; color:var(--ink-dim); font-size:.86em; }
       .greeting-line .to-name{ color:var(--gold); font-weight:700; }
       .greeting-line .from-name{ color:var(--ink-dim); font-size:.86em; }
@@ -1551,13 +1552,14 @@
         }
         return wishSelect.value;
       }
-      /* 页面上的祝福语：三行格式——第一行「祝福人：收礼人名字」，
-         第二行祝福语正文（首行缩进两字符），第三行落款（录制画面用同一规则） */
+      /* 页面上的祝福语：第一行只写收礼人的名字（无前缀），
+         第二行祝福语整句放一行显示（不缩进、不换行），第三行落款。
+         注意：这和录制画面不一样——GIF / 视频 / 静态图里是三行格式且祝福语首行缩进两字符 */
       function renderGreeting(){
         var to = toName.value.trim();
         var from = fromName.value.trim();
         var html = '';
-        if (to) html += '<span class="greet-to">祝福人：<span class="to-name">' + escapeHtml(to) + '</span></span>';
+        if (to) html += '<span class="greet-to"><span class="to-name">' + escapeHtml(to) + '</span></span>';
         html += '<span class="greet-body">' + escapeHtml(currentWish()) + '</span>';
         if (from) html += '<span class="greet-sign">—— ' + escapeHtml(from) + '</span>';
         greetingLine.innerHTML = html;
@@ -1708,8 +1710,8 @@
         octx.fillText('Merry Christmas', 54, 118);
         octx.shadowBlur = 0;
 
-        /* 名字 + 祝福 + 落款：与页面一致的三行格式——
-           第一行「祝福人：收礼人名字」，第二行祝福语正文（首行缩进两字符，其余行不缩进），
+        /* 名字 + 祝福 + 落款：录制画面专用的三行格式（页面显示不同，页面是整句一行不缩进）——
+           第一行只写收礼人的名字（无前缀），第二行祝福语正文（首行缩进两字符，其余行不缩进），
            第三行落款右对齐。正文太长时按宽度折行（不按标点断） */
         var to = toName.value.trim();
         var from = fromName.value.trim();
@@ -1718,7 +1720,7 @@
         octx.textAlign = 'left';
         var colX = 56, colW = FW * 0.30, lineH = 60, y = 212;
         if (to){
-          octx.fillText('祝福人：' + to, colX, y);
+          octx.fillText(to, colX, y);
           y += lineH;
         }
         var indW = octx.measureText('　　').width;
