@@ -294,6 +294,21 @@
         border-radius:999px; background:var(--gold); color:#241a04;
         font-weight:700; font-size:15px; text-decoration:none;
       }
+      .video-actions{
+        display:flex; flex-wrap:wrap; gap:10px; justify-content:center; align-items:center;
+      }
+      .share-save-btn{
+        display:inline-flex; align-items:center; justify-content:center;
+        min-height:2.75rem; padding:0 22px;
+        border-radius:999px; border:1px solid var(--gold); background:transparent;
+        color:var(--gold); font-weight:700; font-size:15px; font-family:inherit;
+      }
+      .share-save-btn:active{ transform:scale(.97); }
+      .share-tip{
+        font-size:13.5px; color:var(--ink-dim); line-height:1.7;
+        max-width:34em; margin:12px auto 0;
+      }
+      .share-status{ font-size:14px; color:var(--green); min-height:1.4em; margin:6px 0 0; }
       .creator-line{
         text-align:center; font-size:14px; color:var(--gold); letter-spacing:.14em;
         margin:0;
@@ -406,6 +421,7 @@
       body:not(.layout-desktop) .bell-row{ gap:8px; margin-top:10px; }
       body:not(.layout-desktop) .bell-row select{ min-height:2.25rem; }
       body:not(.layout-desktop) .gif-download{ min-height:2.25rem; padding:0 16px; font-size:14px; }
+      body:not(.layout-desktop) .share-save-btn{ min-height:2.25rem; padding:0 16px; font-size:14px; }
       body:not(.layout-desktop) footer{ padding:20px 14px 32px; }
       body:not(.layout-desktop) .layout-switch button{ min-height:1.9rem; padding:0 10px; font-size:12.5px; }
 
@@ -842,7 +858,7 @@
         <span class="swatch-name">视频和 GIF 共用这一档：总时长都是所选时长再加 2 秒开场。时长越长，视频越能听完一整段完整的铃声高潮；选好后点上面「保存视频」或「保存 GIF」都按这个时长录。</span>
       </div>
       <p class="gif-note">写好名字和祝福后点「保存 GIF 到相册」：GIF 和视频是同规格——横屏 1280×720，时长用下面同一档选择（6 / 8 / 10 秒），总时长同样是所选时长再加 2 秒：前面 2 秒同样是圣诞老人坐着麋鹿拉的雪橇从天上飞过、往下丢出礼物，礼物盒打开时金光散开，画面顺着光渐变到圣诞树祝福画面（不硬切）；后面就是放大铺满的圣诞树、全部挂件和你的名字祝福，和视频里录到的内容一样，只是 GIF 没有声音。帧率取每秒 5 帧、画面用了差分压缩，文件大小控制在微信能正常发送的范围内。生成就在手机本地完成，录的时候请等它录完，不要切走页面。生成后点下载按钮保存，或长按动图选「保存到相册」。要是动图生成失败，就点「保存图片到相册」，保存当前这棵树的静态图片（同样是横屏），一样带名字和祝福。</p>
-      <p class="gif-note">想要带声音的，先在上面选好视频时长（6 / 8 / 10 秒），再点「保存视频（带铃声）」：视频总时长是你选的时长再加 2 秒——开头先有 2 秒开场动画：圣诞老人坐着麋鹿拉的雪橇从天上飞过、往下丢出礼物，礼物盒打开时金光散开，画面顺着光渐变到圣诞树祝福画面（不硬切）；后面就是你选时长的圣诞树祝福，画面和 GIF 一样是 1280×720 横屏、带名字和祝福，树也是放大铺满的。声音是上面选好的铃声高潮段，从开场第一秒就响、四层伴奏一起录进去，循环铺满全程，视频在相册或微信里循环播放时铃声也跟着循环。录制就在手机本地完成，点开始后请等它录完，不要切走页面。生成后点下载按钮保存到相册；如果你的浏览器不支持网页录视频，会提示你改用 GIF。</p>
+      <p class="gif-note">想要带声音的，先在上面选好视频时长（6 / 8 / 10 秒），再点「保存视频（带铃声）」：视频总时长是你选的时长再加 2 秒——开头先有 2 秒开场动画：圣诞老人坐着麋鹿拉的雪橇从天上飞过、往下丢出礼物，礼物盒打开时金光散开，画面顺着光渐变到圣诞树祝福画面（不硬切）；后面就是你选时长的圣诞树祝福，画面和 GIF 一样是 1280×720 横屏、带名字和祝福，树也是放大铺满的。声音是上面选好的铃声高潮段，从开场第一秒就响、四层伴奏一起录进去，循环铺满全程，视频在相册或微信里循环播放时铃声也跟着循环。录制就在手机本地完成，点开始后请等它录完，不要切走页面。生成后点下载按钮保存；iPhone 上下载只会存到「文件」，想直接存进相册就点视频下方的「分享保存到相册」，在分享面板里选「存储视频」即可，不用再经过微信或 QQ 中转；如果你的浏览器不支持网页录视频，会提示你改用 GIF。</p>
       <div class="gif-result" id="gifResult" hidden>
         <img id="gifPreview" alt="带名字和祝福的圣诞树动图预览" />
         <p class="gif-tip" id="gifTip">你的圣诞树 GIF 生成好了：点下面按钮下载，或长按上面的动图保存到手机相册。</p>
@@ -856,7 +872,12 @@
       <div class="gif-result" id="videoResult" hidden>
         <video id="videoPreview" controls loop playsinline aria-label="带铃声的圣诞树祝福视频预览"></video>
         <p class="gif-tip" id="videoTip">你的视频生成好了（带铃声）：点下面按钮下载保存到相册，发到微信里点开就能听见铃声。</p>
-        <a class="gif-download" id="videoDownload" href="#" download="圣诞树祝福视频.mp4">下载视频</a>
+        <div class="video-actions">
+          <a class="gif-download" id="videoDownload" href="#" download="圣诞树祝福视频.mp4">下载视频</a>
+          <button class="share-save-btn" id="videoShareBtn" type="button">分享保存到相册</button>
+        </div>
+        <p class="share-tip">iPhone 用户看这里：下载的视频只会存到「文件」，想直接存进相册，点上面「分享保存到相册」，在弹出的分享面板里选「存储视频」就能直接存到相册，不用再经过微信或 QQ 中转。</p>
+        <p class="share-status" id="videoShareStatus" role="status"></p>
       </div>
     </section>
 
@@ -2758,6 +2779,12 @@
       var videoPreview = document.getElementById('videoPreview');
       var videoDownload = document.getElementById('videoDownload');
       var videoTip = document.getElementById('videoTip');
+      var videoShareBtn = document.getElementById('videoShareBtn');
+      var videoShareStatus = document.getElementById('videoShareStatus');
+      /* 最近一次录好的视频文件本体：给「分享保存到相册」用（navigator.share 传 File，iOS 在分享面板里选「存储视频」直接进相册） */
+      var lastVideoBlob = null;
+      var lastVideoName = '圣诞树祝福视频.mp4';
+      var lastVideoType = 'video/mp4';
       /* 视频同样横屏 16:9（1280×720），和 GIF 共用同一套横屏卡片布局 */
       var VID_W = 1280, VID_H = 720;
       /* 视频时长：6 / 8 / 10 秒三档可选，默认 8 秒 */
@@ -3047,14 +3074,18 @@
               copyStatus.textContent = '视频没录成功，请再试一次，或改用 GIF。';
               return;
             }
+            lastVideoBlob = blob;
+            lastVideoType = blob.type;
             if (videoObjectUrl) URL.revokeObjectURL(videoObjectUrl);
             videoObjectUrl = URL.createObjectURL(blob);
             videoPreview.src = videoObjectUrl;
             videoDownload.href = videoObjectUrl;
             var ext = isMp4 ? 'mp4' : 'webm';
-            videoDownload.setAttribute('download', '圣诞树祝福视频.' + ext);
+            lastVideoName = '圣诞树祝福视频.' + ext;
+            videoDownload.setAttribute('download', lastVideoName);
+            if (videoShareStatus) videoShareStatus.textContent = '';
             videoTip.textContent = isMp4
-              ? '你的 ' + (videoDurSec + INTRO_SEC) + ' 秒视频生成好了（前 2 秒雪橇开场 + ' + videoDurSec + ' 秒圣诞树祝福，带铃声、高潮段循环）：点下面按钮下载保存到相册，发到微信里点开就能听见铃声。'
+              ? '你的 ' + (videoDurSec + INTRO_SEC) + ' 秒视频生成好了（前 2 秒雪橇开场 + ' + videoDurSec + ' 秒圣诞树祝福，带铃声、高潮段循环）：点下面按钮下载，或点旁边的「分享保存到相册」；iPhone 在分享面板里选「存储视频」就能直接存到相册，发到微信里点开就能听见铃声。'
               : '你的 ' + (videoDurSec + INTRO_SEC) + ' 秒视频生成好了（前 2 秒雪橇开场 + ' + videoDurSec + ' 秒圣诞树祝福，带铃声、高潮段循环）：当前浏览器录的是 WebM 格式，点下面按钮下载；发微信前如果打不开，建议用手机自带浏览器打开本页再录一次，会生成 MP4。';
             videoResult.hidden = false;
             copyStatus.textContent = '视频生成好了，下载就能存到相册。';
@@ -3083,6 +3114,39 @@
             if (recorder.state !== 'inactive') recorder.stop();
             videoStream.getTracks().forEach(function(tr){ tr.stop(); });
           }, totalSec * 1000);
+        });
+      }
+      /* ============ 分享保存到相册：用系统分享（navigator.share 传视频 File）打开分享面板，
+         iPhone 在面板里点「存储视频」直接进相册，不用再经微信 / QQ 中转；
+         浏览器不支持分享文件时，退回原来的下载到文件 ============ */
+      if (videoShareBtn){
+        videoShareBtn.addEventListener('click', function(){
+          if (!lastVideoBlob){
+            videoShareStatus.textContent = '视频还没生成好，请先点上面「保存视频」录一段。';
+            return;
+          }
+          var file = null;
+          try { file = new File([lastVideoBlob], lastVideoName, { type: lastVideoType }); } catch (e) { file = null; }
+          var canShareFile = false;
+          if (file && navigator.share && navigator.canShare){
+            try { canShareFile = navigator.canShare({ files: [file] }); } catch (e) { canShareFile = false; }
+          }
+          if (file && canShareFile){
+            videoShareStatus.textContent = '';
+            navigator.share({ files: [file], title: '圣诞树祝福视频' }).then(function(){
+              videoShareStatus.textContent = '分享完成。如果刚才选的是「存储视频」，视频已经在相册里了。';
+            }).catch(function(err){
+              if (err && err.name === 'AbortError'){
+                videoShareStatus.textContent = '已取消分享，视频还在上面，可以再点一次。';
+              } else {
+                videoDownload.click();
+                videoShareStatus.textContent = '分享面板没能打开，已改用下载：视频保存到「文件」了。';
+              }
+            });
+          } else {
+            videoDownload.click();
+            videoShareStatus.textContent = '当前浏览器不支持系统分享，已改用下载：视频会保存到「文件」，在文件里打开后可以再存到相册。';
+          }
         });
       }
     })();
