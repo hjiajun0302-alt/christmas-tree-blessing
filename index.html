@@ -833,19 +833,19 @@
         <span class="swatch-name">选好铃声再点上面「保存视频」，铃声会录进视频里；这个选择和控制台「铃儿声」旁边的铃声选择是同一个，改哪边都一样，点「铃儿声」可以先试听当前选的这一段。新版铃声按经典圣诞 BGM 的四层编曲重做：铃音主旋律 + 弦乐和声 + 拨奏低音 + 全程雪橇铃，摇摆节奏、约 120 拍，欢乐温暖不单薄。</span>
       </div>
       <div class="bell-row">
-        <label>视频时长</label>
-        <span class="seg" role="group" aria-label="视频时长">
+        <label>视频 / GIF 时长</label>
+        <span class="seg" role="group" aria-label="视频和 GIF 时长">
           <button type="button" data-vdur="6" aria-pressed="false">6 秒</button>
           <button type="button" data-vdur="8" aria-pressed="true">8 秒</button>
           <button type="button" data-vdur="10" aria-pressed="false">10 秒</button>
         </span>
-        <span class="swatch-name">时长越长，越能听完一整段完整的铃声高潮；选好后点上面「保存视频」。</span>
+        <span class="swatch-name">视频和 GIF 共用这一档：总时长都是所选时长再加 2 秒开场。时长越长，视频越能听完一整段完整的铃声高潮；选好后点上面「保存视频」或「保存 GIF」都按这个时长录。</span>
       </div>
-      <p class="gif-note">写好名字和祝福后点「保存 GIF 到相册」：会把正在下雪、变色的整棵圣诞树连同你的名字和祝福录成一段约 2 秒、1280×720 的横屏高清循环动图。录的时候专门放大框住整棵树，树又大又清楚，挂件和灯带也跟着放大，画面里不再留大片空白；底部的彩球和小礼物不会被裁掉。帧数和压缩都控制过，文件不会大到发不出去，生成就在手机本地完成，不用联网。生成后点下载按钮保存，或长按动图选「保存到相册」。要是动图生成失败，就点「保存图片到相册」，保存当前这棵树的静态图片（同样是横屏），一样带名字和祝福。</p>
+      <p class="gif-note">写好名字和祝福后点「保存 GIF 到相册」：GIF 和视频是同规格——横屏 1280×720，时长用下面同一档选择（6 / 8 / 10 秒），总时长同样是所选时长再加 2 秒：前面 2 秒同样是圣诞老人坐着麋鹿拉的雪橇从天上飞过、往下丢出礼物，礼物盒打开时金光散开，画面顺着光渐变到圣诞树祝福画面（不硬切）；后面就是放大铺满的圣诞树、全部挂件和你的名字祝福，和视频里录到的内容一样，只是 GIF 没有声音。帧率取每秒 5 帧、画面用了差分压缩，文件大小控制在微信能正常发送的范围内。生成就在手机本地完成，录的时候请等它录完，不要切走页面。生成后点下载按钮保存，或长按动图选「保存到相册」。要是动图生成失败，就点「保存图片到相册」，保存当前这棵树的静态图片（同样是横屏），一样带名字和祝福。</p>
       <p class="gif-note">想要带声音的，先在上面选好视频时长（6 / 8 / 10 秒），再点「保存视频（带铃声）」：视频总时长是你选的时长再加 2 秒——开头先有 2 秒开场动画：圣诞老人坐着麋鹿拉的雪橇从天上飞过、往下丢出礼物，礼物盒打开时金光散开，画面顺着光渐变到圣诞树祝福画面（不硬切）；后面就是你选时长的圣诞树祝福，画面和 GIF 一样是 1280×720 横屏、带名字和祝福，树也是放大铺满的。声音是上面选好的铃声高潮段，从开场第一秒就响、四层伴奏一起录进去，循环铺满全程，视频在相册或微信里循环播放时铃声也跟着循环。录制就在手机本地完成，点开始后请等它录完，不要切走页面。生成后点下载按钮保存到相册；如果你的浏览器不支持网页录视频，会提示你改用 GIF。</p>
       <div class="gif-result" id="gifResult" hidden>
         <img id="gifPreview" alt="带名字和祝福的圣诞树动图预览" />
-        <p class="gif-tip">你的圣诞树 GIF 生成好了：点下面按钮下载，或长按上面的动图保存到手机相册。</p>
+        <p class="gif-tip" id="gifTip">你的圣诞树 GIF 生成好了：点下面按钮下载，或长按上面的动图保存到手机相册。</p>
         <a class="gif-download" id="gifDownload" href="#" download="圣诞树祝福.gif">下载 GIF</a>
       </div>
       <div class="gif-result" id="pngResult" hidden>
@@ -1981,11 +1981,13 @@
         document.body.removeChild(ta);
       }
 
-      /* ============ 保存 GIF：把树 + 名字 + 祝福录成动图 ============ */
+      /* ============ 保存 GIF：和视频完全同规格——横屏 1280×720、同一档时长选择、
+         同样前 2 秒雪橇开场 + 之后同一套圣诞树卡片画面，只是没有声音 ============ */
       var gifBtn = document.getElementById('gifBtn');
       var gifResult = document.getElementById('gifResult');
       var gifPreview = document.getElementById('gifPreview');
       var gifDownload = document.getElementById('gifDownload');
+      var gifTip = document.getElementById('gifTip');
       var pngBtn = document.getElementById('pngBtn');
       var pngResult = document.getElementById('pngResult');
       var pngPreview = document.getElementById('pngPreview');
@@ -2144,7 +2146,9 @@
       function gifQuantize332(data){
         var n = data.length / 4, idx = new Uint8Array(n);
         for (var i = 0; i < n; i++){
-          idx[i] = ((data[i * 4] >> 5) << 5) | ((data[i * 4 + 1] >> 5) << 2) | (data[i * 4 + 2] >> 6);
+          var q = ((data[i * 4] >> 5) << 5) | ((data[i * 4 + 1] >> 5) << 2) | (data[i * 4 + 2] >> 6);
+          /* 索引 255 留作差分帧的透明标记，量化绝不产生它（近纯白并到 254，肉眼无差别） */
+          idx[i] = q === 255 ? 254 : q;
         }
         return idx;
       }
@@ -2195,7 +2199,10 @@
       }
       /* 把多帧已量化索引编成一个循环 GIF Blob；分帧让出主线程并回报进度。
          帧在录制时就量化好（每帧只存一份单字节索引），避免同时留住多帧
-         1280×720 的原始像素把手机内存撑爆。 */
+         1280×720 的原始像素把手机内存撑爆。
+         framesIdx 每项是 { idx, transparent }：第一帧是完整帧；之后的差分帧
+         transparent=true，未变的像素是透明标记 255，靠 GIF 透明色透出上一帧，
+         文件体积因此大幅减小（长时间 GIF 也能压到微信可发送的大小）。 */
       function encodeGifBlob(framesIdx, delayCs, onProgress, onDone, onError){
         try {
           var pal = gifPalette332();
@@ -2217,10 +2224,13 @@
                 onDone(new Blob([new Uint8Array(bytes)], { type: 'image/gif' }));
                 return;
               }
-              var idx = framesIdx[fi];
-              bytes.push(0x21, 0xF9, 0x04, 0x00);
+              var fr = framesIdx[fi];
+              var idx = fr.idx;
+              /* 差分帧的 GCE：打开透明色（索引 255）+ 处分方式 1（不清除上一帧），
+                 透明像素直接透出上一帧的内容；完整帧则不用透明 */
+              bytes.push(0x21, 0xF9, 0x04, fr.transparent ? 0x05 : 0x00);
               push16(delayCs);
-              bytes.push(0, 0);
+              bytes.push(fr.transparent ? 255 : 0, 0);
               bytes.push(0x2C);
               push16(0); push16(0); push16(GIF_W); push16(GIF_H);
               bytes.push(0);
@@ -2283,15 +2293,23 @@
         pngBtn.disabled = true;
         if (videoBtn) videoBtn.disabled = true;
         gifResult.hidden = true;
-        copyStatus.textContent = '正在录制圣诞树…';
         var off = document.createElement('canvas');
         off.width = GIF_W; off.height = GIF_H;
         var octx = off.getContext('2d');
         var framesIdx = [];
-        /* 12 帧 × 0.14 秒 ≈ 1.7 秒循环：1280×720 横屏下控制总文件大小，
-           让微信能正常发送；帧数再多文件会明显变大 */
-        var TOTAL = 12, STEP = 120;
+        /* 和视频完全同规格：横屏 1280×720，时长读同一档选择（videoDurSec，6 / 8 / 10 秒），
+           总时长同样是所选时长 + 2 秒开场；前 2 秒同样画 drawIntroFrame 雪橇开场
+           （礼物盒打开后渐变淡入圣诞树，和视频同一套衔接），之后是同一套圣诞树卡片画面，
+           树、挂件、祝福语都和视频里录到的一样。
+           帧率取 5 帧/秒（每帧 0.2 秒）：帧率再高，帧数和文件体积都会明显变大；
+           再配合差分帧（只存和上一帧不同的像素），8–12 秒的 GIF 也能压在
+           微信可正常发送的大小内 */
+        var STEP = 200;
+        var totalSec = videoDurSec + INTRO_SEC;
+        var TOTAL = Math.round(totalSec * 1000 / STEP);
         var idx = 0;
+        var prevIdx = null;
+        copyStatus.textContent = '正在录制 ' + totalSec + ' 秒 GIF（前 2 秒是雪橇开场）…别切走页面。';
         function fail(e){
           gifBtn.disabled = false;
           pngBtn.disabled = false;
@@ -2300,17 +2318,29 @@
         }
         function capture(){
           try {
-            drawGifFrame(octx);
-            /* 当场量化成单字节索引再存，原始像素立刻释放 */
-            framesIdx.push(gifQuantize332(octx.getImageData(0, 0, GIF_W, GIF_H).data));
+            var tt = idx * STEP / 1000;
+            if (tt < INTRO_SEC) drawIntroFrame(octx, GIF_W, GIF_H, tt);
+            else drawGifFrame(octx);
+            /* 当场量化成单字节索引再存，原始像素立刻释放；
+               第二帧起只存差分：和上一帧一样的像素写成透明标记 255，
+               编码时靠 GIF 透明色透出上一帧，文件体积大幅减小 */
+            var cur = gifQuantize332(octx.getImageData(0, 0, GIF_W, GIF_H).data);
+            if (!prevIdx){
+              framesIdx.push({ idx: cur, transparent: false });
+            } else {
+              var delta = new Uint8Array(cur.length);
+              for (var pi = 0; pi < cur.length; pi++) delta[pi] = (cur[pi] === prevIdx[pi]) ? 255 : cur[pi];
+              framesIdx.push({ idx: delta, transparent: true });
+            }
+            prevIdx = cur;
           } catch (e) { fail(e); return; }
           idx++;
           if (idx < TOTAL){
-            copyStatus.textContent = '正在录制圣诞树… ' + idx + '/' + TOTAL;
+            copyStatus.textContent = '正在录制 GIF… ' + idx + '/' + TOTAL;
             setTimeout(capture, STEP);
           } else {
             copyStatus.textContent = '正在合成 GIF… 0%';
-            encodeGifBlob(framesIdx, 14, function(p){
+            encodeGifBlob(framesIdx, 20, function(p){
               copyStatus.textContent = '正在合成 GIF… ' + Math.round(p * 100) + '%';
             }, function(blob){
               gifBtn.disabled = false;
@@ -2322,6 +2352,8 @@
               gifPreview.src = gifObjectUrl;
               gifDownload.href = gifObjectUrl;
               gifResult.hidden = false;
+              var mb = (blob.size / 1048576).toFixed(1);
+              if (gifTip) gifTip.textContent = '你的 ' + totalSec + ' 秒 GIF 生成好了（前 2 秒雪橇开场 + ' + videoDurSec + ' 秒圣诞树祝福，1280×720 横屏，约 ' + mb + ' MB）：点下面按钮下载，或长按上面的动图保存到手机相册，发到微信里就能动起来。';
               copyStatus.textContent = '生成好了，下载或长按动图就能存到相册。';
               gifResult.scrollIntoView({ behavior: 'smooth', block: 'center' });
             }, fail);
