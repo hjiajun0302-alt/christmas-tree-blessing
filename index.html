@@ -542,7 +542,7 @@
           <span class="swatch-name" id="ornamentName">灯带 1 圈 · 彩球 14 个 · 小礼物 7 个</span>
         </div>
 
-        <p class="orn-note">备注：数量不限，想加多少都可以，中间的数字框点一下就能直接输入。下面只是建议范围 —— <b>建议灯带选 1–4 圈，其余每种挂件选 1–20 个</b>，加太多树会显得挤，看着舒服最重要。</p>
+        <p class="orn-note">备注：数量不限，想加多少都可以，中间的数字框点一下就能直接输入。下面只是建议范围 —— <b>建议灯带选 1–3 圈，其余每种挂件选 2–6 个，整棵树的挂件总数在 40–70 个左右</b>，疏密最合适；挂太多会显得挤，太少又显得空，看着舒服最重要。</p>
         <div class="orn-grid">
           <div class="orn-item">
             <span class="orn-head">
@@ -673,6 +673,110 @@
             </span>
             <button class="action-btn orn-add" type="button" data-add="hat">添加</button>
           </div>
+
+          <div class="orn-item">
+            <span class="orn-head">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h15l-1.6 4H6.2L3 13z"/><path d="M3.5 19.5c4.5 1.8 12.5 1.8 17 0"/><path d="M8 13V9.5h6V13M11 9.5V13"/></svg>
+              <span class="orn-text"><span class="orn-name">圣诞雪橇车</span><span class="orn-count" id="countSleigh">当前 0 个</span></span>
+            </span>
+            <span class="stepper" role="group" aria-label="这次加几辆圣诞雪橇车">
+              <button class="step-btn" type="button" data-qty="sleigh" data-step="-1" aria-label="圣诞雪橇车数量减一">−</button>
+              <input class="step-val" id="qtySleigh" type="number" inputmode="numeric" min="1" step="1" value="1" aria-label="这次加几辆圣诞雪橇车，可直接输入数字" />
+              <button class="step-btn" type="button" data-qty="sleigh" data-step="1" aria-label="圣诞雪橇车数量加一">+</button>
+            </span>
+            <button class="action-btn orn-add" type="button" data-add="sleigh">添加</button>
+          </div>
+
+          <div class="orn-item">
+            <span class="orn-head">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="10" cy="10" rx="5.5" ry="6.5" transform="rotate(-24 10 10)"/><path d="M13.5 14.5 18 19M16.6 20.4l1.8-1.8M20.4 16.6l-1.8 1.8"/></svg>
+              <span class="orn-text"><span class="orn-name">火鸡腿</span><span class="orn-count" id="countTurkey">当前 0 个</span></span>
+            </span>
+            <span class="stepper" role="group" aria-label="这次加几只火鸡腿">
+              <button class="step-btn" type="button" data-qty="turkey" data-step="-1" aria-label="火鸡腿数量减一">−</button>
+              <input class="step-val" id="qtyTurkey" type="number" inputmode="numeric" min="1" step="1" value="1" aria-label="这次加几只火鸡腿，可直接输入数字" />
+              <button class="step-btn" type="button" data-qty="turkey" data-step="1" aria-label="火鸡腿数量加一">+</button>
+            </span>
+            <button class="action-btn orn-add" type="button" data-add="turkey">添加</button>
+          </div>
+
+          <div class="orn-item">
+            <span class="orn-head">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="9" width="13" height="7.5" rx="3.5"/><circle cx="15.5" cy="12.7" r="3.7"/><path d="M15.5 10.6a2.1 2.1 0 1 1-2.1 2.1"/></svg>
+              <span class="orn-text"><span class="orn-name">树干蛋糕</span><span class="orn-count" id="countLogcake">当前 0 个</span></span>
+            </span>
+            <span class="stepper" role="group" aria-label="这次加几块树干蛋糕">
+              <button class="step-btn" type="button" data-qty="logcake" data-step="-1" aria-label="树干蛋糕数量减一">−</button>
+              <input class="step-val" id="qtyLogcake" type="number" inputmode="numeric" min="1" step="1" value="1" aria-label="这次加几块树干蛋糕，可直接输入数字" />
+              <button class="step-btn" type="button" data-qty="logcake" data-step="1" aria-label="树干蛋糕数量加一">+</button>
+            </span>
+            <button class="action-btn orn-add" type="button" data-add="logcake">添加</button>
+          </div>
+
+          <div class="orn-item">
+            <span class="orn-head">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3.5h7v6.2l3.6 2.9c1.7 1.4.7 4.4-1.6 4.4h-5.4a3.6 3.6 0 0 1-3.6-3.6V3.5z"/><path d="M7.5 3.5h10"/></svg>
+              <span class="orn-text"><span class="orn-name">圣诞袜</span><span class="orn-count" id="countStocking">当前 0 个</span></span>
+            </span>
+            <span class="stepper" role="group" aria-label="这次加几只圣诞袜">
+              <button class="step-btn" type="button" data-qty="stocking" data-step="-1" aria-label="圣诞袜数量减一">−</button>
+              <input class="step-val" id="qtyStocking" type="number" inputmode="numeric" min="1" step="1" value="1" aria-label="这次加几只圣诞袜，可直接输入数字" />
+              <button class="step-btn" type="button" data-qty="stocking" data-step="1" aria-label="圣诞袜数量加一">+</button>
+            </span>
+            <button class="action-btn orn-add" type="button" data-add="stocking">添加</button>
+          </div>
+
+          <div class="orn-item">
+            <span class="orn-head">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6a6.2 6.2 0 0 1 6.2 6.2c0 3.2 1.1 4.4 1.1 4.4H4.7s1.1-1.2 1.1-4.4A6.2 6.2 0 0 1 12 3.6z"/><path d="M10.2 18.4a1.9 1.9 0 0 0 3.6 0"/></svg>
+              <span class="orn-text"><span class="orn-name">圣诞铃铛</span><span class="orn-count" id="countBell">当前 0 个</span></span>
+            </span>
+            <span class="stepper" role="group" aria-label="这次加几个圣诞铃铛">
+              <button class="step-btn" type="button" data-qty="bell" data-step="-1" aria-label="圣诞铃铛数量减一">−</button>
+              <input class="step-val" id="qtyBell" type="number" inputmode="numeric" min="1" step="1" value="1" aria-label="这次加几个圣诞铃铛，可直接输入数字" />
+              <button class="step-btn" type="button" data-qty="bell" data-step="1" aria-label="圣诞铃铛数量加一">+</button>
+            </span>
+            <button class="action-btn orn-add" type="button" data-add="bell">添加</button>
+          </div>
+
+          <div class="orn-item">
+            <span class="orn-head">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="15.5" r="5.2"/><circle cx="12" cy="6.8" r="3.4"/><path d="M8.8 10.6h6.4M12.8 13.4v3"/></svg>
+              <span class="orn-text"><span class="orn-name">小雪人</span><span class="orn-count" id="countSnowman">当前 0 个</span></span>
+            </span>
+            <span class="stepper" role="group" aria-label="这次加几个小雪人">
+              <button class="step-btn" type="button" data-qty="snowman" data-step="-1" aria-label="小雪人数量减一">−</button>
+              <input class="step-val" id="qtySnowman" type="number" inputmode="numeric" min="1" step="1" value="1" aria-label="这次加几个小雪人，可直接输入数字" />
+              <button class="step-btn" type="button" data-qty="snowman" data-step="1" aria-label="小雪人数量加一">+</button>
+            </span>
+            <button class="action-btn orn-add" type="button" data-add="snowman">添加</button>
+          </div>
+
+          <div class="orn-item">
+            <span class="orn-head">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 21V6.8a3.9 3.9 0 1 1 7.8 0"/><path d="M10 15.5h.01M10 10h.01M13.6 3.6l.01.01"/></svg>
+              <span class="orn-text"><span class="orn-name">圣诞手杖</span><span class="orn-count" id="countCane">当前 0 个</span></span>
+            </span>
+            <span class="stepper" role="group" aria-label="这次加几根圣诞手杖">
+              <button class="step-btn" type="button" data-qty="cane" data-step="-1" aria-label="圣诞手杖数量减一">−</button>
+              <input class="step-val" id="qtyCane" type="number" inputmode="numeric" min="1" step="1" value="1" aria-label="这次加几根圣诞手杖，可直接输入数字" />
+              <button class="step-btn" type="button" data-qty="cane" data-step="1" aria-label="圣诞手杖数量加一">+</button>
+            </span>
+            <button class="action-btn orn-add" type="button" data-add="cane">添加</button>
+          </div>
+
+          <div class="orn-item">
+            <span class="orn-head">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="6.8" cy="9" rx="4" ry="2.7" transform="rotate(-28 6.8 9)"/><ellipse cx="17.2" cy="9" rx="4" ry="2.7" transform="rotate(28 17.2 9)"/><rect x="10.2" y="7.4" width="3.6" height="4" rx="1.2"/><path d="M10.8 11.4 8.6 17M13.2 11.4l2.2 5.6"/></svg>
+              <span class="orn-text"><span class="orn-name">圣诞蝴蝶结</span><span class="orn-count" id="countBow">当前 0 个</span></span>
+            </span>
+            <span class="stepper" role="group" aria-label="这次加几个圣诞蝴蝶结">
+              <button class="step-btn" type="button" data-qty="bow" data-step="-1" aria-label="圣诞蝴蝶结数量减一">−</button>
+              <input class="step-val" id="qtyBow" type="number" inputmode="numeric" min="1" step="1" value="1" aria-label="这次加几个圣诞蝴蝶结，可直接输入数字" />
+              <button class="step-btn" type="button" data-qty="bow" data-step="1" aria-label="圣诞蝴蝶结数量加一">+</button>
+            </span>
+            <button class="action-btn orn-add" type="button" data-add="bow">添加</button>
+          </div>
         </div>
       </div>
     </div>
@@ -726,7 +830,7 @@
             <option value="noel">第一个圣诞 The First Noel · 高潮段</option>
             <option value="tree">圣诞树颂 O Christmas Tree · 高潮段</option>
         </select>
-        <span class="swatch-name">选好铃声再点上面「保存视频」，铃声会录进视频里；这个选择和控制台「铃儿声」旁边的铃声选择是同一个，改哪边都一样，点「铃儿声」可以先试听当前选的这一段。</span>
+        <span class="swatch-name">选好铃声再点上面「保存视频」，铃声会录进视频里；这个选择和控制台「铃儿声」旁边的铃声选择是同一个，改哪边都一样，点「铃儿声」可以先试听当前选的这一段。新版铃声按经典圣诞 BGM 的四层编曲重做：铃音主旋律 + 弦乐和声 + 拨奏低音 + 全程雪橇铃，摇摆节奏、约 120 拍，欢乐温暖不单薄。</span>
       </div>
       <div class="bell-row">
         <label>视频时长</label>
@@ -738,7 +842,7 @@
         <span class="swatch-name">时长越长，越能听完一整段完整的铃声高潮；选好后点上面「保存视频」。</span>
       </div>
       <p class="gif-note">写好名字和祝福后点「保存 GIF 到相册」：会把正在下雪、变色的整棵圣诞树连同你的名字和祝福录成一段约 2 秒、1280×720 的横屏高清循环动图。录的时候专门放大框住整棵树，树又大又清楚，挂件和灯带也跟着放大，画面里不再留大片空白；底部的彩球和小礼物不会被裁掉。帧数和压缩都控制过，文件不会大到发不出去，生成就在手机本地完成，不用联网。生成后点下载按钮保存，或长按动图选「保存到相册」。要是动图生成失败，就点「保存图片到相册」，保存当前这棵树的静态图片（同样是横屏），一样带名字和祝福。</p>
-      <p class="gif-note">想要带声音的，先在上面选好视频时长（6 / 8 / 10 秒），再点「保存视频（带铃声）」：会录一段你选的时长的视频，画面和 GIF 一样是 1280×720 横屏、带名字和祝福，树也是放大铺满的，声音是上面选好的铃声高潮段——只截高潮那几句、循环铺满整段时长，时长够长时能听完一整段完整的高潮，视频在相册或微信里循环播放时铃声也跟着循环。录制就在手机本地完成，点开始后请等它录完，不要切走页面。生成后点下载按钮保存到相册；如果你的浏览器不支持网页录视频，会提示你改用 GIF。</p>
+      <p class="gif-note">想要带声音的，先在上面选好视频时长（6 / 8 / 10 秒），再点「保存视频（带铃声）」：视频总时长是你选的时长再加 2 秒——开头先有 2 秒开场动画：圣诞老人坐着麋鹿拉的雪橇从天上飞过、往下丢出礼物，礼物盒打开时金光散开，画面顺着光渐变到圣诞树祝福画面（不硬切）；后面就是你选时长的圣诞树祝福，画面和 GIF 一样是 1280×720 横屏、带名字和祝福，树也是放大铺满的。声音是上面选好的铃声高潮段，从开场第一秒就响、四层伴奏一起录进去，循环铺满全程，视频在相册或微信里循环播放时铃声也跟着循环。录制就在手机本地完成，点开始后请等它录完，不要切走页面。生成后点下载按钮保存到相册；如果你的浏览器不支持网页录视频，会提示你改用 GIF。</p>
       <div class="gif-result" id="gifResult" hidden>
         <img id="gifPreview" alt="带名字和祝福的圣诞树动图预览" />
         <p class="gif-tip">你的圣诞树 GIF 生成好了：点下面按钮下载，或长按上面的动图保存到手机相册。</p>
@@ -830,7 +934,7 @@
       var ornamentsVisible = true;
       /* 树顶挂件：五选一（ginger 姜饼人 / ball 彩球 / star 星星 / gift 礼物 / heart 爱心），默认星星，换造型、调亮光都不重置 */
       var topperKey = 'star';
-      /* 挂件十种：环绕圣诞树的灯带（lightStrands = 圈数）+ 九种随机悬挂挂件（hangTypes 按顺序保留类型） */
+      /* 挂件十八种：环绕圣诞树的灯带（lightStrands = 圈数）+ 十七种悬挂挂件（hangTypes 按顺序保留类型） */
       var lightStrands = 1;
       var hangTypes = [];
       for (var di = 0; di < 14; di++) hangTypes.push('ball');
@@ -936,7 +1040,7 @@
             huePick: rand()
           });
         }
-        /* 悬挂挂件：九种，类型与数量按 hangTypes 保留，位置按当前造型重新安排；尺寸放大、更突出 */
+        /* 悬挂挂件：十七种，类型与数量按 hangTypes 保留，位置按当前造型重新安排；尺寸统一为彩球大小 */
         var ornColors = ['#ff5a52','#ffd34d','#6ec3ff','#ff9de2','#b8ff9d','#ffffff'];
         for (var j = 0; j < hangTypes.length; j++){
           var oc = shapeCoord();
@@ -958,10 +1062,12 @@
       var SHAPE_GLOW = {
         star:'rgba(255,183,49,.9)', ball:'rgba(255,90,82,.9)', gift:'rgba(255,211,77,.9)',
         heart:'rgba(255,95,126,.9)', ginger:'rgba(224,154,78,.9)', deer:'rgba(217,160,90,.9)',
-        santa:'rgba(255,107,94,.9)', hat:'rgba(255,90,82,.9)', ministar:'rgba(255,205,84,.95)'
+        santa:'rgba(255,107,94,.9)', hat:'rgba(255,90,82,.9)', ministar:'rgba(255,205,84,.95)',
+        sleigh:'rgba(255,120,90,.9)', turkey:'rgba(230,160,80,.9)', logcake:'rgba(220,170,100,.9)',
+        stocking:'rgba(255,90,82,.9)', bell:'rgba(255,190,60,.95)', snowman:'rgba(200,230,255,.9)',
+        cane:'rgba(255,110,110,.9)', bow:'rgba(255,110,90,.9)'
       };
-      /* 这四种人物挂件在树上画得比其他挂件大 1.5 倍 */
-      var BIG_ORNS = { ginger:1, santa:1, deer:1, hat:1 };
+      /* 所有挂件大小统一：和彩球同一个尺寸单位，不再有放大的种类 */
       function roundRectPath(c, x, y, w, h, r){
         c.beginPath();
         c.moveTo(x + r, y);
@@ -989,11 +1095,11 @@
           c.fillStyle = '#ffd34d'; c.fill();
           c.lineWidth = u * 0.07; c.strokeStyle = '#c9930a'; c.stroke();
         } else if (type === 'ministar'){
-          /* 小星星：金色五角星，比「星星」小一号，带高光点和四角小闪光，一眼能认出是颗小星星 */
+          /* 小星星：金色五角星，和其他挂件统一彩球大小，靠高光点和四角小闪光与「星星」区分 */
           c.beginPath();
           for (var mi = 0; mi < 10; mi++){
             var mang = -Math.PI / 2 + mi * Math.PI / 5;
-            var mrr = (mi % 2 === 0) ? u * 0.78 : u * 0.34;
+            var mrr = (mi % 2 === 0) ? u * 1.0 : u * 0.43;
             var mpx = Math.cos(mang) * mrr, mpy = Math.sin(mang) * mrr;
             if (mi === 0) c.moveTo(mpx, mpy); else c.lineTo(mpx, mpy);
           }
@@ -1100,6 +1206,171 @@
           c.fillStyle = '#f4f6f8';
           c.beginPath(); c.arc(u * 0.56, -u * 0.78, u * 0.21, 0, 6.2832); c.fill();
           roundRectPath(c, -u * 0.88, u * 0.34, u * 1.76, u * 0.36, u * 0.18); c.fill();
+        } else if (type === 'sleigh'){
+          /* 圣诞雪橇车：金色滑轨 + 红色车身 + 车上一个绿色礼物盒，一眼能认出 */
+          c.strokeStyle = '#d9a441'; c.lineCap = 'round';
+          c.lineWidth = u * 0.11;
+          c.beginPath(); c.moveTo(-u * 1.0, u * 0.88); c.quadraticCurveTo(0, u * 1.08, u * 0.9, u * 0.82); c.stroke();
+          c.beginPath(); c.moveTo(u * 0.9, u * 0.82); c.quadraticCurveTo(u * 1.1, u * 0.66, u * 0.96, u * 0.48); c.stroke();
+          c.lineWidth = u * 0.09;
+          c.beginPath(); c.moveTo(-u * 0.52, u * 0.6); c.lineTo(-u * 0.48, u * 0.92); c.stroke();
+          c.beginPath(); c.moveTo(u * 0.48, u * 0.6); c.lineTo(u * 0.52, u * 0.9); c.stroke();
+          c.fillStyle = '#3fae7a';
+          c.fillRect(-u * 0.36, -u * 0.82, u * 0.64, u * 0.52);
+          c.fillStyle = '#2f8f62';
+          c.fillRect(-u * 0.42, -u * 0.92, u * 0.76, u * 0.14);
+          c.fillStyle = '#ffd34d';
+          c.fillRect(-u * 0.07, -u * 0.92, u * 0.13, u * 0.62);
+          c.fillStyle = '#d64541';
+          c.beginPath();
+          c.moveTo(-u * 1.02, -u * 0.3);
+          c.quadraticCurveTo(-u * 1.04, u * 0.44, -u * 0.58, u * 0.58);
+          c.lineTo(u * 0.6, u * 0.58);
+          c.quadraticCurveTo(u * 0.98, u * 0.5, u * 1.02, -u * 0.02);
+          c.quadraticCurveTo(u * 1.03, -u * 0.26, u * 0.84, -u * 0.28);
+          c.lineTo(u * 0.5, -u * 0.06);
+          c.lineTo(-u * 0.68, -u * 0.06);
+          c.lineTo(-u * 0.76, -u * 0.3);
+          c.closePath(); c.fill();
+          c.fillStyle = '#ffd34d';
+          c.fillRect(-u * 1.02, -u * 0.36, u * 1.98, u * 0.1);
+        } else if (type === 'turkey'){
+          /* 火鸡腿：棕色肉球 + 露出的白骨头，斜着画更有食欲 */
+          c.save();
+          c.rotate(0.55);
+          c.fillStyle = '#f6f1e7';
+          c.fillRect(-u * 0.09, u * 0.24, u * 0.18, u * 0.52);
+          c.beginPath(); c.arc(-u * 0.14, u * 0.84, u * 0.17, 0, 6.2832); c.fill();
+          c.beginPath(); c.arc(u * 0.14, u * 0.84, u * 0.17, 0, 6.2832); c.fill();
+          c.fillStyle = '#a35a24';
+          c.beginPath(); c.ellipse(0, -u * 0.2, u * 0.62, u * 0.74, 0, 0, 6.2832); c.fill();
+          c.fillStyle = '#c07a35';
+          c.beginPath(); c.ellipse(-u * 0.18, -u * 0.38, u * 0.3, u * 0.4, -0.4, 0, 6.2832); c.fill();
+          c.restore();
+        } else if (type === 'logcake'){
+          /* 树干蛋糕：棕色蛋糕卷 + 奶油螺旋切面 + 顶部奶油和樱桃 */
+          c.fillStyle = '#7a4a26';
+          roundRectPath(c, -u * 1.0, -u * 0.4, u * 1.74, u * 0.82, u * 0.3); c.fill();
+          c.strokeStyle = 'rgba(46,26,12,.55)'; c.lineWidth = u * 0.06; c.lineCap = 'round';
+          c.beginPath(); c.moveTo(-u * 0.88, -u * 0.13); c.lineTo(u * 0.48, -u * 0.13); c.stroke();
+          c.beginPath(); c.moveTo(-u * 0.88, u * 0.15); c.lineTo(u * 0.4, u * 0.15); c.stroke();
+          c.fillStyle = '#f3e2c2';
+          c.beginPath(); c.arc(u * 0.74, u * 0.01, u * 0.41, 0, 6.2832); c.fill();
+          c.strokeStyle = '#b07a3f'; c.lineWidth = u * 0.07;
+          c.beginPath(); c.arc(u * 0.74, u * 0.01, u * 0.26, 0.3, 4.6); c.stroke();
+          c.beginPath(); c.arc(u * 0.74, u * 0.01, u * 0.11, 2.2, 6.4); c.stroke();
+          c.fillStyle = '#fff7ea';
+          c.beginPath(); c.ellipse(-u * 0.22, -u * 0.42, u * 0.55, u * 0.14, 0, 0, 6.2832); c.fill();
+          c.fillStyle = '#d63a45';
+          c.beginPath(); c.arc(-u * 0.22, -u * 0.58, u * 0.13, 0, 6.2832); c.fill();
+        } else if (type === 'stocking'){
+          /* 圣诞袜：红色袜身 + 白色袜口和脚尖，袜筒上一个小雪花点 */
+          c.fillStyle = '#d64541';
+          c.beginPath();
+          c.moveTo(-u * 0.4, -u * 0.5);
+          c.lineTo(u * 0.4, -u * 0.5);
+          c.lineTo(u * 0.4, u * 0.3);
+          c.quadraticCurveTo(u * 0.4, u * 0.5, u * 0.62, u * 0.58);
+          c.quadraticCurveTo(u * 1.02, u * 0.72, u * 0.9, u * 0.92);
+          c.quadraticCurveTo(u * 0.78, u * 1.08, u * 0.3, u * 0.95);
+          c.lineTo(-u * 0.05, u * 0.82);
+          c.quadraticCurveTo(-u * 0.4, u * 0.7, -u * 0.4, u * 0.3);
+          c.closePath(); c.fill();
+          c.fillStyle = '#f4f6f8';
+          roundRectPath(c, -u * 0.5, -u * 0.8, u * 1.0, u * 0.32, u * 0.14); c.fill();
+          c.beginPath(); c.ellipse(u * 0.76, u * 0.84, u * 0.17, u * 0.12, 0.5, 0, 6.2832); c.fill();
+          c.fillStyle = 'rgba(255,255,255,.9)';
+          c.beginPath(); c.arc(0, u * 0.08, u * 0.07, 0, 6.2832); c.fill();
+          c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = u * 0.045; c.lineCap = 'round';
+          c.beginPath();
+          c.moveTo(0, -u * 0.06); c.lineTo(0, u * 0.22);
+          c.moveTo(-u * 0.13, u * 0.08); c.lineTo(u * 0.13, u * 0.08);
+          c.stroke();
+        } else if (type === 'bell'){
+          /* 圣诞铃铛：金色铃身 + 红色蝴蝶结 + 铃口和铃舌 */
+          c.fillStyle = '#d63a45';
+          c.beginPath(); c.ellipse(-u * 0.26, -u * 0.84, u * 0.21, u * 0.11, -0.5, 0, 6.2832); c.fill();
+          c.beginPath(); c.ellipse(u * 0.26, -u * 0.84, u * 0.21, u * 0.11, 0.5, 0, 6.2832); c.fill();
+          c.fillStyle = '#f2b63c';
+          c.beginPath();
+          c.moveTo(-u * 0.62, u * 0.4);
+          c.quadraticCurveTo(-u * 0.6, -u * 0.52, 0, -u * 0.64);
+          c.quadraticCurveTo(u * 0.6, -u * 0.52, u * 0.62, u * 0.4);
+          c.closePath(); c.fill();
+          c.fillStyle = '#d9932c';
+          c.fillRect(-u * 0.68, u * 0.34, u * 1.36, u * 0.18);
+          c.fillStyle = '#b97a1e';
+          c.beginPath(); c.arc(0, u * 0.68, u * 0.15, 0, 6.2832); c.fill();
+          c.fillStyle = 'rgba(255,255,255,.75)';
+          c.beginPath(); c.ellipse(-u * 0.28, -u * 0.22, u * 0.11, u * 0.2, 0.3, 0, 6.2832); c.fill();
+        } else if (type === 'snowman'){
+          /* 小雪人：两团雪球 + 胡萝卜鼻子 + 红围巾 + 树枝手臂 */
+          c.strokeStyle = '#7a4e2c'; c.lineWidth = u * 0.06; c.lineCap = 'round';
+          c.beginPath(); c.moveTo(-u * 0.44, u * 0.36); c.lineTo(-u * 0.8, u * 0.1); c.stroke();
+          c.beginPath(); c.moveTo(u * 0.44, u * 0.36); c.lineTo(u * 0.8, u * 0.1); c.stroke();
+          c.fillStyle = '#f7fafc';
+          c.beginPath(); c.arc(0, u * 0.48, u * 0.52, 0, 6.2832); c.fill();
+          c.beginPath(); c.arc(0, -u * 0.38, u * 0.36, 0, 6.2832); c.fill();
+          c.fillStyle = '#2b2b2b';
+          c.beginPath(); c.arc(-u * 0.12, -u * 0.44, u * 0.045, 0, 6.2832); c.fill();
+          c.beginPath(); c.arc(u * 0.12, -u * 0.44, u * 0.045, 0, 6.2832); c.fill();
+          c.beginPath(); c.arc(0, u * 0.38, u * 0.05, 0, 6.2832); c.fill();
+          c.beginPath(); c.arc(0, u * 0.64, u * 0.05, 0, 6.2832); c.fill();
+          c.fillStyle = '#e8821e';
+          c.beginPath();
+          c.moveTo(-u * 0.02, -u * 0.35);
+          c.lineTo(u * 0.36, -u * 0.26);
+          c.lineTo(-u * 0.02, -u * 0.19);
+          c.closePath(); c.fill();
+          c.fillStyle = '#d64541';
+          c.fillRect(-u * 0.37, -u * 0.15, u * 0.74, u * 0.16);
+          c.fillRect(u * 0.15, -u * 0.03, u * 0.16, u * 0.36);
+        } else if (type === 'cane'){
+          /* 圣诞手杖：红白条纹拐杖糖，斜挂着 */
+          c.save();
+          c.rotate(0.5);
+          c.lineCap = 'round';
+          c.strokeStyle = '#f7f3ea'; c.lineWidth = u * 0.34;
+          c.beginPath();
+          c.moveTo(0, u * 0.95);
+          c.lineTo(0, -u * 0.3);
+          c.arc(u * 0.33, -u * 0.3, u * 0.33, Math.PI, 0, false);
+          c.lineTo(u * 0.66, -u * 0.04);
+          c.stroke();
+          c.strokeStyle = '#d63a45'; c.lineWidth = u * 0.35;
+          try { c.setLineDash([u * 0.24, u * 0.38]); } catch (e) {}
+          c.beginPath();
+          c.moveTo(0, u * 0.95);
+          c.lineTo(0, -u * 0.3);
+          c.arc(u * 0.33, -u * 0.3, u * 0.33, Math.PI, 0, false);
+          c.lineTo(u * 0.66, -u * 0.04);
+          c.stroke();
+          try { c.setLineDash([]); } catch (e) {}
+          c.restore();
+        } else if (type === 'bow'){
+          /* 圣诞蝴蝶结：两个红环 + 两条飘带 + 中间结 */
+          c.fillStyle = '#e0492f';
+          c.beginPath(); c.ellipse(-u * 0.48, -u * 0.2, u * 0.5, u * 0.3, -0.5, 0, 6.2832); c.fill();
+          c.beginPath(); c.ellipse(u * 0.48, -u * 0.2, u * 0.5, u * 0.3, 0.5, 0, 6.2832); c.fill();
+          c.beginPath();
+          c.moveTo(-u * 0.1, u * 0.02);
+          c.lineTo(-u * 0.52, u * 0.88);
+          c.lineTo(-u * 0.22, u * 0.8);
+          c.lineTo(-u * 0.04, u * 0.98);
+          c.lineTo(u * 0.04, u * 0.08);
+          c.closePath(); c.fill();
+          c.beginPath();
+          c.moveTo(u * 0.1, u * 0.02);
+          c.lineTo(u * 0.52, u * 0.88);
+          c.lineTo(u * 0.22, u * 0.8);
+          c.lineTo(u * 0.04, u * 0.98);
+          c.lineTo(-u * 0.04, u * 0.08);
+          c.closePath(); c.fill();
+          c.fillStyle = 'rgba(255,255,255,.35)';
+          c.beginPath(); c.ellipse(-u * 0.5, -u * 0.28, u * 0.2, u * 0.09, -0.5, 0, 6.2832); c.fill();
+          c.beginPath(); c.ellipse(u * 0.5, -u * 0.28, u * 0.2, u * 0.09, 0.5, 0, 6.2832); c.fill();
+          c.fillStyle = '#b8352a';
+          roundRectPath(c, -u * 0.17, -u * 0.34, u * 0.34, u * 0.42, u * 0.12); c.fill();
         }
         c.restore();
       }
@@ -1219,7 +1490,7 @@
         }
         ctx.globalAlpha = 1;
 
-        /* 挂件点缀：十种——环绕灯带 + 九种悬挂挂件，跟着造型走，可开关 */
+        /* 挂件点缀：十八种——环绕灯带 + 十七种悬挂挂件，跟着造型走，可开关 */
         if (ornamentsVisible){
           /* 环绕灯带：一串串小灯泡沿树身轮廓盘旋而上，跟着树一起转 */
           var BULB_COLORS = ['#ffd34d','#ff5a52','#6ec3ff','#ff9de2','#b8ff9d','#ffffff'];
@@ -1243,7 +1514,7 @@
           }
           ctx.shadowBlur = 0;
 
-          /* 悬挂挂件：九种，尺寸放大、带光晕，更突出 */
+          /* 悬挂挂件：十七种，尺寸统一为彩球大小、带光晕 */
           for (var o = 0; o < ornaments.length; o++){
             var orn = ornaments[o];
             var orad = orn.rFrac * maxR;
@@ -1272,12 +1543,11 @@
               ctx.beginPath();
               ctx.arc(ox - os * 0.35, oy - os * 0.35, os * 0.3, 0, 6.2832);
               ctx.fill();
-            } else { /* 姜饼人 / 星星 / 小星星 / 爱心 / 小麋鹿 / 小圣诞老人 / 小圣诞帽：统一画法，画成能认出的样子；
-                        姜饼人 / 小麋鹿 / 小圣诞老人 / 小圣诞帽画得比其他挂件大 1.5 倍 */
+            } else { /* 其余十六种：统一画法、统一彩球大小，画成能认出的样子 */
               ctx.save();
               ctx.translate(ox, oy);
               ctx.shadowColor = SHAPE_GLOW[orn.type] || orn.color;
-              paintShape(ctx, orn.type, BIG_ORNS[orn.type] ? os * 1.5 : os);
+              paintShape(ctx, orn.type, os);
               ctx.restore();
             }
           }
@@ -1402,7 +1672,7 @@
       });
       renderTopper();
 
-      /* ============ 挂件点缀：十种——灯带（圈数）+ 九种悬挂挂件，每种先选数量再按数量添加 ============ */
+      /* ============ 挂件点缀：十八种——灯带（圈数）+ 十七种悬挂挂件，每种先选数量再按数量添加 ============ */
       var ornamentBtn = document.getElementById('ornamentBtn');
       var clearOrnamentBtn = document.getElementById('clearOrnamentBtn');
       var ornamentName = document.getElementById('ornamentName');
@@ -1415,7 +1685,15 @@
         { key:'heart', name:'爱心' },
         { key:'deer', name:'小麋鹿' },
         { key:'santa', name:'小圣诞老人' },
-        { key:'hat', name:'小圣诞帽' }
+        { key:'hat', name:'小圣诞帽' },
+        { key:'sleigh', name:'圣诞雪橇车' },
+        { key:'turkey', name:'火鸡腿' },
+        { key:'logcake', name:'树干蛋糕' },
+        { key:'stocking', name:'圣诞袜' },
+        { key:'bell', name:'圣诞铃铛' },
+        { key:'snowman', name:'小雪人' },
+        { key:'cane', name:'圣诞手杖' },
+        { key:'bow', name:'圣诞蝴蝶结' }
       ];
       function capKey(k){ return k.charAt(0).toUpperCase() + k.slice(1); }
       function kindName(key){
@@ -1509,7 +1787,7 @@
         ornamentBtn.setAttribute('aria-pressed', ornamentsVisible ? 'true' : 'false');
         renderOrnamentLabel(null);
       });
-      /* 十种挂件共用一套添加逻辑：先把数字框里还没确认的输入校验一遍，合法才按这个数量一次加上去 */
+      /* 十八种挂件共用一套添加逻辑：先把数字框里还没确认的输入校验一遍，合法才按这个数量一次加上去 */
       document.querySelectorAll('[data-add]').forEach(function(btn){
         btn.addEventListener('click', function(){
           var key = btn.getAttribute('data-add');
@@ -1535,8 +1813,9 @@
       renderOrnamentLabel(null);
 
       /* ============ 随机圣诞树：点一下一次完成——随机换造型（不和当前重复）+ 树顶挂件随机换一个（不和当前重复）
-         + 灯带随机 1–4 圈
-         + 九种悬挂挂件里随机挑 3–6 种、每种随机 1–20 个；造型名、每种数量显示和汇总同步更新，
+         + 灯带随机 1–3 圈
+         + 十七种悬挂挂件里随机挑 7–10 种、每种随机 3–6 个（总数约 21–60 个，按排版疏密定的范围，
+           不拥挤也不稀疏）；造型名、每种数量显示和汇总同步更新，
          树的状态就是画布当前状态，GIF / 视频录制录到的也是这棵随机树 ============ */
       var randomBtn = document.getElementById('randomBtn');
       randomBtn.addEventListener('click', function(){
@@ -1560,16 +1839,16 @@
           b.setAttribute('aria-pressed', onTop ? 'true' : 'false');
         });
         renderTopper();
-        lightStrands = 1 + Math.floor(Math.random() * 4);
+        lightStrands = 1 + Math.floor(Math.random() * 3);
         var pool = HANG_KINDS.map(function(kd){ return kd.key; });
         for (var s = pool.length - 1; s > 0; s--){
           var r = Math.floor(Math.random() * (s + 1));
           var tmp = pool[s]; pool[s] = pool[r]; pool[r] = tmp;
         }
-        var pickCount = 3 + Math.floor(Math.random() * 4);
+        var pickCount = 7 + Math.floor(Math.random() * 4);
         hangTypes = [];
         for (var p = 0; p < pickCount; p++){
-          var n = 1 + Math.floor(Math.random() * 20);
+          var n = 3 + Math.floor(Math.random() * 4);
           for (var q = 0; q < n; q++) hangTypes.push(pool[p]);
         }
         ensureOrnamentsVisible();
@@ -2051,7 +2330,10 @@
         capture();
       });
 
-      /* ============ 铃声：多种可选，只取高潮段循环播放（Web Audio 合成铃铛） ============ */
+      /* ============ 铃声：多种可选，只取高潮段循环播放（Web Audio 现场合成，四层编曲） ============
+         这一版按网上经典圣诞铃声 / BGM 的拆解重做：大调 + 约 120 BPM + 摇摆八分音符；
+         主旋律用"大三度铃"泛音合成（弱化教堂钟的小三度泛音），底下垫弦乐和声、拨奏低音
+         和全程的雪橇铃噪声层——之前听着不欢乐，主要是只有单排铃音、没有伴奏层在撑 */
       var audioCtx = null, musicOn = false, musicTimer = null, noteIdx = 0;
       var musicBtn = document.getElementById('musicBtn');
       /* 铃声选择有两处：控制台「铃儿声」旁边的下拉 + 保存视频那边的下拉，
@@ -2117,8 +2399,46 @@
           [587.33,1],[659.25,1],[698.46,1],[659.25,1],[587.33,2],[587.33,1],[0,1]
         ]
       };
-      /* 试听拍速：恢复原来的 0.42 秒/拍，舒展不赶，欢乐来自旋律和音色而不是抢拍 */
-      var BEAT = 0.42;
+      /* 拍速：按圣诞 BGM 研究定的主档 120 BPM（每拍 0.5 秒）——热门圣诞歌速度中位约 115 BPM、
+         节日感区间 120–150 BPM，120 拍兼顾欢乐和不吵；抒情曲目单独放慢到温馨档 */
+      var BEAT = 0.5;
+      var SONG_TEMPO = { silent: 0.66, noel: 0.6, wish: 0.52, carol: 0.47 };
+      function beatSec(){
+        var v = bellSelect ? bellSelect.value : 'jingle';
+        return SONG_TEMPO[v] || BEAT;
+      }
+      /* ============ 四层编曲的和弦数据（按研究总结的圣诞和声进行） ============
+         每首歌一条进行、每小节一个和弦循环；和弦带 add9 / 6 / 7 扩展音，是"温暖"的来源。
+         bass = 拨奏低音的根音（MIDI），pad = 和声衬底的音（MIDI） */
+      function midiHz(m){ return 440 * Math.pow(2, (m - 69) / 12); }
+      var CHORD_LIB = {
+        C:  { bass:48, pad:[60, 64, 67, 62] },
+        F:  { bass:53, pad:[57, 60, 65, 62] },
+        G:  { bass:43, pad:[55, 59, 62, 64] },
+        G7: { bass:43, pad:[55, 59, 62, 65] },
+        D:  { bass:50, pad:[57, 62, 66] },
+        D7: { bass:50, pad:[57, 60, 62, 66] },
+        Em: { bass:52, pad:[59, 62, 64, 67] },
+        Am: { bass:45, pad:[57, 60, 64, 67] },
+        B7: { bass:47, pad:[59, 63, 66, 69] }
+      };
+      var PROGRESSIONS = {
+        jingle:   ['C','F','C','G7','C','F','C','G7'],
+        wish:     ['G','C','G','D7','G','C','D7','G'],
+        joy:      ['C','F','C','G7','C','F','G7','C'],
+        deck:     ['G','D7','G','C','G','D7','G','D7'],
+        silent:   ['G','D7','G','C','G','D7','G','D7'],
+        carol:    ['Em','Em','Am','B7','Em','Em','Am','B7'],
+        angels:   ['C','G7','F','C','C','G7','F','C'],
+        faithful: ['G','C','D7','G','G','C','D7','G'],
+        noel:     ['C','F','C','G7','C','F','G7','C'],
+        tree:     ['C','F','G7','C','C','F','G7','C']
+      };
+      function chordAt(bPos){
+        var key = bellSelect ? bellSelect.value : 'jingle';
+        var prog = PROGRESSIONS[key] || PROGRESSIONS.jingle;
+        return CHORD_LIB[prog[Math.floor(bPos / 4) % prog.length]] || CHORD_LIB.C;
+      }
       function currentMelody(){
         return BELL_MELODIES[bellSelect ? bellSelect.value : 'jingle'] || BELL_MELODIES.jingle;
       }
@@ -2148,18 +2468,22 @@
         }
         return masterBus;
       }
-      /* 混响脉冲：一段 2.2 秒指数衰减的噪声（双声道），程序生成、不加载任何音频文件，
-         给每个铃音拖出空间感和混响尾巴 */
+      /* 混响脉冲：一段 1.6 秒指数衰减的噪声（双声道），程序生成、不加载任何音频文件；
+         生成时过一遍一阶低通让尾巴越往后越暗（高频先死、低频留住），是研究里"温暖混响"的做法，
+         湿声约两成，只留混响一路、没有回声 */
       var impulseBuf = null;
       function getImpulse(){
         if (!impulseBuf){
           var rate = audioCtx.sampleRate;
-          var len = Math.floor(rate * 2.2);
+          var len = Math.floor(rate * 1.6);
           impulseBuf = audioCtx.createBuffer(2, len, rate);
           for (var c = 0; c < 2; c++){
             var d = impulseBuf.getChannelData(c);
+            var last = 0;
             for (var i = 0; i < len; i++){
-              d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6);
+              var white = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.4);
+              last = last + 0.34 * (white - last);
+              d[i] = last * 2.3;
             }
           }
         }
@@ -2177,55 +2501,54 @@
         return noiseBuf;
       }
       /* extraDest：录视频时把铃声同时送进录制流；不传则只从扬声器播。
-         音色做成饱满版，不再单薄：
-         · 泛音从六层加到九层：基频旁加一条微失谐层（合唱般的浮动感），中高频泛音更密；
-         · 和声衬底：每个音下面垫一个低八度（沉稳的根基）+ 五度微光；
-         · 混响：只有卷积混响拖出空间尾巴（按要求不加回声/反馈延迟，声音干净不糊）；
-         · 雪橇铃铛沙沙层：每个音头叠一小簇高频噪声脉冲，像真雪橇铃被晃了一下；
-         · 暖色处理：起音放柔（不再脆生生地砸出来）、刺耳的高频泛音压低、中频泛音抬厚，
-           再垫一层三角波的根音+三度+五度暖和声，低通滤掉锋芒，像冬夜里的一层暖光。
-         混响同样送进录制流，视频里的铃声和试听一样饱满温暖。 */
+         这一版铃声按网上经典圣诞 BGM 的拆解结论重做（不再是单排铃音）：
+         · 铃音本身换成"大三度铃"泛音列：真教堂钟的三度泛音是小三度（1.2），听感庄严偏冷；
+           这里改成大三度（1.25）并压到很弱，再按 hum 0.5 / 基音 1.0 / 五度 1.5 / 八度 2.0 /
+           大三度 2.5 / 十二度 3.0 / 双八度 4.0 的比例叠正弦，高频泛音先衰减、低频拖尾，
+           先清脆后温暖；每层带 ±4 音分随机失谐和 4 ms 柔起音，再加一小段噪声敲击音头；
+         · 伴奏补齐四层（见下面 scheduleAccomp）：弦乐和声衬底 + 拨奏低音 + 全程雪橇铃，
+           铃音只负责主旋律，不再一个人撑全场；
+         · 混响是程序生成的 1.6 秒暗尾脉冲、湿声约两成，只有混响、没有回声。 */
       function bell(freq, when, dur, extraDest){
         if (!audioCtx) return;
         var t = audioCtx.currentTime + when;
         var master = getMaster();
         var out = audioCtx.createGain();
-        out.gain.value = 0.85;
+        out.gain.value = 0.8;
         out.connect(master);
         if (extraDest) out.connect(extraDest);
-        var ring = Math.max(dur, 0.6);
+        var ring = Math.max(dur, 0.5);
 
-        /* 湿声：只留混响一路（混响的节点由基频振荡器的 onended 负责拆掉，不留常驻节点）。
-           没有回声/反馈延迟，铃音干净、温暖、不糊成一团 */
+        /* 湿声：只留混响一路（节点由基频振荡器的 onended 负责拆掉，不留常驻节点） */
         var conv = audioCtx.createConvolver();
         conv.buffer = getImpulse();
         var wet = audioCtx.createGain();
-        wet.gain.value = 0.42;
+        wet.gain.value = 0.34;
         out.connect(wet); wet.connect(conv);
         conv.connect(master);
         if (extraDest) conv.connect(extraDest);
 
-        /* [频率倍数, 相对音量, 衰减时长比例]：九层泛音，高频脆响衰减快、基频拖尾长 */
+        /* [频率倍数, 相对音量, 衰减秒数（ring=1 时）]：大三度铃泛音列，高频先走、低频留尾 */
         var partials = [
-          [1,     0.95, 1.0 ],
-          [1.003, 0.30, 0.85],
-          [2.0,   0.36, 0.78],
-          [2.76,  0.58, 0.58],
-          [3.76,  0.18, 0.42],
-          [4.07,  0.30, 0.36],
-          [5.40,  0.17, 0.26],
-          [6.79,  0.09, 0.18],
-          [8.90,  0.06, 0.13]
+          [0.5,  0.14, 3.2 ],
+          [1.0,  1.00, 2.0 ],
+          [1.25, 0.10, 1.0 ],
+          [1.5,  0.34, 1.4 ],
+          [2.0,  0.60, 1.2 ],
+          [2.5,  0.18, 0.65],
+          [3.0,  0.12, 0.5 ],
+          [4.0,  0.08, 0.32]
         ];
         var cleanupArmed = false;
         partials.forEach(function(p){
           var osc = audioCtx.createOscillator();
           osc.type = 'sine';
           osc.frequency.value = freq * p[0];
+          if (p[0] > 1) osc.detune.value = Math.random() * 8 - 4;
           var og = audioCtx.createGain();
-          var dec = Math.max(0.12, ring * p[2]);
+          var dec = Math.max(0.1, p[2] * Math.min(1.6, 0.55 + ring * 0.55));
           og.gain.setValueAtTime(0.0001, t);
-          og.gain.exponentialRampToValueAtTime(0.24 * p[1], t + 0.016);
+          og.gain.exponentialRampToValueAtTime(0.22 * p[1], t + 0.004);
           og.gain.exponentialRampToValueAtTime(0.0001, t + dec);
           osc.connect(og); og.connect(out);
           osc.start(t); osc.stop(t + dec + 0.05);
@@ -2236,76 +2559,139 @@
             };
           }
         });
-        /* 和声衬底一：低八度根基，音量低、拖尾长，让声音有厚度不飘 */
-        var sub = audioCtx.createOscillator();
-        sub.type = 'sine';
-        sub.frequency.value = freq / 2;
-        var sg = audioCtx.createGain();
-        var sdec = Math.max(0.2, ring * 1.15);
-        sg.gain.setValueAtTime(0.0001, t);
-        sg.gain.exponentialRampToValueAtTime(0.13, t + 0.02);
-        sg.gain.exponentialRampToValueAtTime(0.0001, t + sdec);
-        sub.connect(sg); sg.connect(out);
-        sub.start(t); sub.stop(t + sdec + 0.05);
-        /* 和声衬底二：五度微光，叠在音头让每个音更饱满、更节日 */
-        var fifth = audioCtx.createOscillator();
-        fifth.type = 'sine';
-        fifth.frequency.value = freq * 1.5;
-        var fg = audioCtx.createGain();
-        var fdec = Math.max(0.1, ring * 0.5);
-        fg.gain.setValueAtTime(0.0001, t);
-        fg.gain.exponentialRampToValueAtTime(0.07, t + 0.018);
-        fg.gain.exponentialRampToValueAtTime(0.0001, t + fdec);
-        fifth.connect(fg); fg.connect(out);
-        fifth.start(t); fifth.stop(t + fdec + 0.05);
-        /* 温暖和声衬底：三角波的根音 + 大三度 + 五度，低通滤掉锋芒，慢起音、长拖尾，
-           像冬夜里垫在铃声下面的一层暖光，让整体听起来欢快、轻松、不紧绷 */
+        /* 敲击音头：15 ms 的带通噪声，像小锤敲在铃上，只在起音一瞬 */
         try {
-          var padFilter = audioCtx.createBiquadFilter();
-          padFilter.type = 'lowpass'; padFilter.frequency.value = 1150; padFilter.Q.value = 0.4;
-          var padGain = audioCtx.createGain();
-          var pdec = Math.max(0.3, ring * 1.35);
-          padGain.gain.setValueAtTime(0.0001, t);
-          padGain.gain.exponentialRampToValueAtTime(0.16, t + 0.045);
-          padGain.gain.exponentialRampToValueAtTime(0.0001, t + pdec);
-          padFilter.connect(padGain); padGain.connect(out);
-          [[1, 0.5], [1.25, 0.30], [1.5, 0.36]].forEach(function(pt){
-            var po = audioCtx.createOscillator();
-            po.type = 'triangle';
-            po.frequency.value = freq * pt[0];
-            var pg = audioCtx.createGain();
-            pg.gain.value = pt[1];
-            po.connect(pg); pg.connect(padFilter);
-            po.start(t); po.stop(t + pdec + 0.05);
-          });
-        } catch (e) {}
-        /* 雪橇铃铛沙沙层：带通滤过的高频噪声，用一串快速起伏的包络模拟铃铛被晃动的沙沙声 */
-        try {
-          var shaker = audioCtx.createBufferSource();
-          shaker.buffer = getNoise();
-          shaker.loop = true;
-          var bp = audioCtx.createBiquadFilter();
-          bp.type = 'bandpass'; bp.frequency.value = 5600; bp.Q.value = 0.8;
-          var ng = audioCtx.createGain();
-          var curve = new Float32Array(28);
-          for (var ci = 0; ci < curve.length; ci++){
-            var ph = ci / (curve.length - 1);
-            curve[ci] = 0.05 * Math.pow(1 - ph, 1.6) * (0.55 + 0.45 * Math.sin(ph * 44));
-          }
-          ng.gain.setValueAtTime(0.0001, t);
-          ng.gain.setValueCurveAtTime(curve, t, 0.32);
-          shaker.connect(bp); bp.connect(ng); ng.connect(out);
-          shaker.start(t, Math.random() * 0.5); shaker.stop(t + 0.36);
+          var hit = audioCtx.createBufferSource();
+          hit.buffer = getNoise();
+          var hf = audioCtx.createBiquadFilter();
+          hf.type = 'bandpass';
+          hf.frequency.value = Math.max(1200, Math.min(6000, freq * 3));
+          hf.Q.value = 1.1;
+          var hg = audioCtx.createGain();
+          hg.gain.setValueAtTime(0.1, t);
+          hg.gain.exponentialRampToValueAtTime(0.0001, t + 0.045);
+          hit.connect(hf); hf.connect(hg); hg.connect(out);
+          hit.start(t, Math.random() * 0.4); hit.stop(t + 0.06);
         } catch (e) {}
       }
+      /* ============ 伴奏三层：和声衬底 + 拨奏低音 + 雪橇铃（和主旋律铃音凑齐四层编曲） ============ */
+      /* 和声衬底：三角波慢起音长音垫，每小节一个和弦，音量压在主旋律下面，只给温暖不抢戏 */
+      function padChord(chord, when, durSec, extraDest){
+        if (!audioCtx) return;
+        var t = audioCtx.currentTime + when;
+        var master = getMaster();
+        chord.pad.forEach(function(m){
+          var osc = audioCtx.createOscillator();
+          osc.type = 'triangle';
+          osc.frequency.value = midiHz(m);
+          var og = audioCtx.createGain();
+          og.gain.setValueAtTime(0.0001, t);
+          og.gain.exponentialRampToValueAtTime(0.02, t + 0.4);
+          og.gain.setValueAtTime(0.02, t + Math.max(0.4, durSec - 0.35));
+          og.gain.exponentialRampToValueAtTime(0.0001, t + durSec);
+          osc.connect(og); og.connect(master);
+          if (extraDest) og.connect(extraDest);
+          osc.start(t); osc.stop(t + durSec + 0.05);
+        });
+      }
+      /* 拨奏低音：正弦根音 + 八度三角波泛音，短促弹跳（oom-pah 的"嘣"） */
+      function bassNote(m, when, extraDest){
+        if (!audioCtx) return;
+        var t = audioCtx.currentTime + when;
+        var master = getMaster();
+        [[1, 'sine', 0.2], [2, 'triangle', 0.07]].forEach(function(cfg){
+          var osc = audioCtx.createOscillator();
+          osc.type = cfg[1];
+          osc.frequency.value = midiHz(m) * cfg[0];
+          var og = audioCtx.createGain();
+          og.gain.setValueAtTime(0.0001, t);
+          og.gain.exponentialRampToValueAtTime(cfg[2], t + 0.008);
+          og.gain.exponentialRampToValueAtTime(0.0001, t + 0.34);
+          osc.connect(og); og.connect(master);
+          if (extraDest) og.connect(extraDest);
+          osc.start(t); osc.stop(t + 0.4);
+        });
+      }
+      /* 雪橇铃：不是"一个铃音"，是高频噪声沙沙声 + 随机微碰撞——白噪声过 7 kHz 带通 + 4 kHz 高通，
+         做成 90 ms 的短脉冲，声像随机左右摆，音量比主旋律低一大截；偶尔叠一个极弱的高频小铃"叮" */
+      function sleighPulse(when, strength, extraDest){
+        if (!audioCtx) return;
+        var t = audioCtx.currentTime + when;
+        var master = getMaster();
+        try {
+          var src = audioCtx.createBufferSource();
+          src.buffer = getNoise();
+          src.loop = true;
+          var bp = audioCtx.createBiquadFilter();
+          bp.type = 'bandpass'; bp.frequency.value = 7000; bp.Q.value = 0.9;
+          var hp = audioCtx.createBiquadFilter();
+          hp.type = 'highpass'; hp.frequency.value = 4200;
+          var ng = audioCtx.createGain();
+          ng.gain.setValueAtTime(0.0001, t);
+          ng.gain.exponentialRampToValueAtTime(0.05 * strength, t + 0.005);
+          ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.1);
+          var last = ng;
+          try {
+            var pan = audioCtx.createStereoPanner();
+            pan.pan.value = Math.random() * 0.6 - 0.3;
+            ng.connect(pan); last = pan;
+          } catch (e) {}
+          src.connect(bp); bp.connect(hp); hp.connect(ng);
+          last.connect(master);
+          if (extraDest) last.connect(extraDest);
+          src.start(t, Math.random() * 0.6); src.stop(t + 0.14);
+        } catch (e) {}
+        if (Math.random() < 0.25){
+          try {
+            var ding = audioCtx.createOscillator();
+            ding.type = 'sine';
+            ding.frequency.value = 8400 + Math.random() * 3000;
+            var dg = audioCtx.createGain();
+            dg.gain.setValueAtTime(0.012, t);
+            dg.gain.exponentialRampToValueAtTime(0.0001, t + 0.06);
+            ding.connect(dg); dg.connect(master);
+            if (extraDest) dg.connect(extraDest);
+            ding.start(t); ding.stop(t + 0.08);
+          } catch (e) {}
+        }
+      }
+      /* 给一段旋律音符的时间跨度排伴奏：以半拍为格，
+         · 每小节第一拍起和声衬底（整小节长音）；
+         · 每拍一个拨奏低音，正拍根音、弱拍五音（oom-pah 弹跳感）；
+         · 雪橇铃每半拍一脉冲：弱拍按摇摆节奏推迟到拍内 2/3 处、整体再拖 15 ms（松弛的雪橇感），
+           音量带随机抖动，弱拍偶尔漏一击，模拟铃铛晃动的不均匀 */
+      function scheduleAccomp(bPos, durBeats, when0, extraDest){
+        if (!audioCtx) return;
+        var beat = beatSec();
+        for (var s = 0; s < durBeats - 0.001; s += 0.5){
+          var ab = bPos + s;
+          var isBeat = Math.abs(ab % 1) < 0.01;
+          var off = when0 + s * beat + (isBeat ? 0 : beat * 0.17);
+          var chord = chordAt(ab);
+          if (isBeat){
+            if (Math.floor(ab) % 4 === 0) padChord(chord, off, beat * 4, extraDest);
+            bassNote(chord.bass + (Math.floor(ab) % 2 === 1 ? 7 : 0), off, extraDest);
+          }
+          if (!isBeat && Math.random() < 0.12) continue;
+          sleighPulse(off + 0.015, (isBeat ? 1 : 0.7) * (0.85 + Math.random() * 0.3), extraDest);
+        }
+      }
+      var beatPos = 0;
       function scheduleStep(){
         if (!musicOn) return;
         var melody = currentMelody();
         var item = melody[noteIdx % melody.length];
+        var beat = beatSec();
+        /* 摇摆八分：落在半拍上的旋律音推迟到拍内约 2/3 处，"长—短"的舞动感 */
+        var sw = (Math.abs(beatPos % 1 - 0.5) < 0.01) ? beat * 0.16 : 0;
+        scheduleAccomp(beatPos, item[1], 0, null);
+        if (item[0] > 0) bell(item[0], sw, item[1] * beat, null);
+        beatPos += item[1];
         noteIdx++;
-        if (item[0] > 0) bell(item[0], 0, item[1] * BEAT, null);
-        musicTimer = setTimeout(scheduleStep, item[1] * BEAT * 1000);
+        if (noteIdx % melody.length === 0) beatPos = 0;
+        musicTimer = setTimeout(scheduleStep, item[1] * beat * 1000);
       }
+
       function stopMusic(){
         musicOn = false;
         clearTimeout(musicTimer);
@@ -2316,6 +2702,7 @@
         if (bellSelect) bellSelect.value = value;
         if (bellSelectDock) bellSelectDock.value = value;
         noteIdx = 0;
+        beatPos = 0;
         if (musicOn){ clearTimeout(musicTimer); scheduleStep(); }
       }
       if (bellSelect){
@@ -2329,7 +2716,7 @@
         musicOn = !musicOn;
         musicBtn.classList.toggle('on', musicOn);
         musicBtn.setAttribute('aria-pressed', musicOn ? 'true' : 'false');
-        if (musicOn){ noteIdx = 0; scheduleStep(); }
+        if (musicOn){ noteIdx = 0; beatPos = 0; scheduleStep(); }
         else { clearTimeout(musicTimer); }
       });
 
@@ -2352,6 +2739,188 @@
         });
       });
       var videoObjectUrl = null;
+      /* ============ 视频开场动画（2 秒）：和祝福视频同一套手绘画风、同一片夜空配色 ============
+         圣诞老人坐着麋鹿拉的雪橇从天上飞过，往下丢一个礼物盒；礼物落地后盒盖弹开、
+         金光和粒子散开，画面顺着这团光渐变（淡入）到圣诞树祝福画面——不硬切、不跳帧，
+         配色、画风、铃声都和后面连贯（铃声从第一秒就排满全程，见 scheduleClimaxLoop 调用处） */
+      var INTRO_SEC = 2;
+      function drawIntroFrame(octx, FW, FH, tt){
+        var groundY = FH * 0.8;
+        /* 夜空：和圣诞树画面同一组深蓝绿 */
+        var grad = octx.createLinearGradient(0, 0, 0, FH);
+        grad.addColorStop(0, '#04070c');
+        grad.addColorStop(0.72, '#08131f');
+        grad.addColorStop(1, '#071510');
+        octx.fillStyle = grad;
+        octx.fillRect(0, 0, FW, FH);
+        /* 星星：和舞台同一种伪随机排布 + 闪烁 */
+        octx.fillStyle = '#fff';
+        for (var s = 0; s < 50; s++){
+          var sx = (s * 197.3) % FW, sy = (s * 89.7) % (FH * 0.55);
+          octx.globalAlpha = (0.25 + 0.55 * Math.abs(Math.sin(tt * 0.9 + s))) * 0.7;
+          octx.fillRect(sx, sy, 2, 2);
+        }
+        octx.globalAlpha = 1;
+        /* 月亮 */
+        octx.save();
+        octx.shadowColor = 'rgba(245,234,208,.8)';
+        octx.shadowBlur = 34;
+        octx.fillStyle = '#f5ead0';
+        octx.beginPath(); octx.arc(FW * 0.87, FH * 0.15, 30, 0, 6.2832); octx.fill();
+        octx.restore();
+        /* 远景松树剪影 + 雪地 */
+        octx.fillStyle = '#0d2b1e';
+        for (var pi = 0; pi < 7; pi++){
+          var px = 40 + pi * (FW / 6.4) + (pi % 2) * 26;
+          var ph = 44 + (pi % 3) * 16;
+          octx.beginPath();
+          octx.moveTo(px, groundY + 6);
+          octx.lineTo(px + 20, groundY + 6 - ph);
+          octx.lineTo(px + 40, groundY + 6);
+          octx.closePath(); octx.fill();
+        }
+        octx.fillStyle = 'rgba(216,233,246,.94)';
+        octx.beginPath();
+        octx.moveTo(0, groundY);
+        octx.quadraticCurveTo(FW * 0.5, groundY - 16, FW, groundY + 4);
+        octx.lineTo(FW, FH);
+        octx.lineTo(0, FH);
+        octx.closePath(); octx.fill();
+        /* 飘雪 */
+        octx.fillStyle = '#fff';
+        for (var fi = 0; fi < 36; fi++){
+          var fx0 = (fi * 167.3) % FW;
+          var fy0 = (fi * 97.7 + tt * (34 + (fi % 3) * 14)) % FH;
+          octx.globalAlpha = 0.35 + (fi % 5) * 0.1;
+          octx.beginPath(); octx.arc(fx0, fy0, 1.6 + (fi % 3) * 0.7, 0, 6.2832); octx.fill();
+        }
+        octx.globalAlpha = 1;
+
+        /* 雪橇队：0–1.3 秒从左飞到画面六成处，带上下浮动；麋鹿在前、雪橇在后，圣诞老人坐在车上 */
+        var fly = Math.min(tt / 1.3, 1);
+        var gx = (-0.16 + 0.82 * fly) * FW;
+        var gy = FH * 0.3 + Math.sin(fly * Math.PI) * FH * 0.05 + Math.sin(tt * 7) * 5;
+        octx.save();
+        octx.translate(gx, gy);
+        octx.strokeStyle = '#d9a441'; octx.lineWidth = 3; octx.lineCap = 'round';
+        octx.beginPath(); octx.moveTo(38, 8); octx.quadraticCurveTo(90, -2, 138, -2); octx.stroke();
+        /* 麋鹿（侧面）：身子、脖子头、鹿角、奔跑的腿、红鼻子 */
+        octx.save();
+        octx.translate(196, -4);
+        octx.strokeStyle = '#8a5a28'; octx.lineWidth = 7;
+        octx.beginPath(); octx.moveTo(30, 14); octx.lineTo(52, 40); octx.stroke();
+        octx.beginPath(); octx.moveTo(20, 16); octx.lineTo(24, 44); octx.stroke();
+        octx.beginPath(); octx.moveTo(-32, 14); octx.lineTo(-54, 38); octx.stroke();
+        octx.beginPath(); octx.moveTo(-24, 16); octx.lineTo(-18, 44); octx.stroke();
+        octx.fillStyle = '#b07a3f';
+        octx.beginPath(); octx.ellipse(0, 0, 52, 25, 0, 0, 6.2832); octx.fill();
+        octx.save();
+        octx.translate(48, -22); octx.rotate(-0.45);
+        octx.beginPath(); octx.ellipse(0, 0, 21, 12.5, 0, 0, 6.2832); octx.fill();
+        octx.restore();
+        octx.strokeStyle = '#8a5a28'; octx.lineWidth = 4;
+        octx.beginPath(); octx.moveTo(56, -34); octx.lineTo(64, -56); octx.stroke();
+        octx.beginPath(); octx.moveTo(60, -46); octx.lineTo(74, -52); octx.stroke();
+        octx.beginPath(); octx.moveTo(48, -32); octx.lineTo(44, -52); octx.stroke();
+        octx.fillStyle = '#2b1a10';
+        octx.beginPath(); octx.arc(56, -26, 2.6, 0, 6.2832); octx.fill();
+        octx.save();
+        octx.shadowColor = 'rgba(226,59,59,.95)'; octx.shadowBlur = 12;
+        octx.fillStyle = '#e23b3b';
+        octx.beginPath(); octx.arc(70, -20, 5, 0, 6.2832); octx.fill();
+        octx.restore();
+        octx.restore();
+        /* 雪橇 + 圣诞老人：和树上挂件同一套画法 */
+        octx.save();
+        octx.translate(0, 12);
+        octx.shadowColor = 'rgba(255,120,90,.55)'; octx.shadowBlur = 14;
+        paintShape(octx, 'sleigh', 54);
+        octx.restore();
+        octx.save();
+        octx.translate(-6, -44);
+        paintShape(octx, 'santa', 30);
+        octx.restore();
+        octx.restore();
+
+        /* 礼物：0.55 秒从雪橇上丢下，旋转着变大落向雪地 */
+        var dropT = 0.55;
+        var dropX = (-0.16 + 0.82 * (dropT / 1.3)) * FW;
+        var dropY = FH * 0.3 + Math.sin((dropT / 1.3) * Math.PI) * FH * 0.05 + 44;
+        var landY = groundY - 24;
+        if (tt > dropT && tt < 1.5){
+          var ft = Math.min((tt - dropT) / 0.75, 1);
+          var fy = dropY + (landY - dropY) * ft * ft;
+          var fx = dropX + ft * 30;
+          octx.save();
+          octx.translate(fx, fy);
+          octx.rotate(Math.sin(ft * 5) * 0.22 * (1 - ft));
+          octx.shadowColor = 'rgba(255,211,77,.7)'; octx.shadowBlur = 12;
+          paintShape(octx, 'gift', 15 + ft * 20);
+          octx.restore();
+        }
+        /* 落地礼物盒打开：1.3 秒落地，1.45 秒起盒盖弹开，金光、光芒和粒子从盒里散开 */
+        if (tt >= 1.3){
+          var lx = dropX + 30, ly = landY + 8, lu = 58;
+          var open = Math.max(0, Math.min((tt - 1.45) / 0.3, 1));
+          if (open > 0){
+            var og = octx.createRadialGradient(lx, ly - 12, 6, lx, ly - 12, 60 + open * 300);
+            og.addColorStop(0, 'rgba(255,224,150,' + (0.75 * open) + ')');
+            og.addColorStop(1, 'rgba(255,224,150,0)');
+            octx.fillStyle = og;
+            octx.fillRect(lx - 380, ly - 380, 760, 760);
+            octx.strokeStyle = 'rgba(255,214,120,' + (0.5 * open) + ')';
+            octx.lineWidth = 3; octx.lineCap = 'round';
+            for (var ri = 0; ri < 8; ri++){
+              var ra = ri * Math.PI / 4 + tt * 0.7;
+              octx.beginPath();
+              octx.moveTo(lx + Math.cos(ra) * 46, ly - 12 + Math.sin(ra) * 30);
+              octx.lineTo(lx + Math.cos(ra) * (70 + open * 90), ly - 12 + Math.sin(ra) * (52 + open * 62));
+              octx.stroke();
+            }
+          }
+          octx.save();
+          octx.translate(lx, ly);
+          octx.fillStyle = '#e0492f';
+          octx.fillRect(-lu * 0.92, -lu * 0.1, lu * 1.84, lu * 1.0);
+          octx.fillStyle = '#ffd34d';
+          octx.fillRect(-lu * 0.11, -lu * 0.1, lu * 0.22, lu * 1.0);
+          octx.save();
+          octx.translate(0, -lu * 0.42 - open * lu * 0.55);
+          octx.rotate(-open * 0.75);
+          octx.fillStyle = '#b8352a';
+          octx.fillRect(-lu * 1.02, -lu * 0.17, lu * 2.04, lu * 0.34);
+          octx.fillStyle = '#ffd34d';
+          octx.fillRect(-lu * 0.11, -lu * 0.17, lu * 0.22, lu * 0.34);
+          octx.restore();
+          octx.restore();
+          /* 打开后散开的粒子：金色光点向四周飞，拖到过渡结束 */
+          if (tt > 1.5){
+            var pt = tt - 1.5;
+            var PCOLORS = ['#ffd34d', '#ffe9ad', '#ffffff', '#ff5a52'];
+            for (var qi = 0; qi < 30; qi++){
+              var qa = qi * 2.399 + 0.4;
+              var qs = 130 + (qi % 7) * 52;
+              var qx = lx + Math.cos(qa) * qs * pt * 1.6;
+              var qy = ly - 16 + Math.sin(qa) * qs * pt * 1.6 + 120 * pt * pt;
+              octx.globalAlpha = Math.max(0, 0.95 - pt * 1.7);
+              octx.fillStyle = PCOLORS[qi % 4];
+              octx.beginPath(); octx.arc(qx, qy, 2.4 + (qi % 3), 0, 6.2832); octx.fill();
+            }
+            octx.globalAlpha = 1;
+          }
+        }
+        /* 过渡：1.55–2.0 秒，圣诞树祝福画面顺着光渐渐淡入盖上来，两段无缝衔接 */
+        if (tt > 1.55){
+          var pr = Math.min((tt - 1.55) / 0.45, 1);
+          pr = pr * pr * (3 - 2 * pr);
+          octx.save();
+          octx.globalAlpha = pr;
+          drawCardFrame(octx, FW, FH);
+          octx.restore();
+          octx.fillStyle = 'rgba(255,214,120,' + (Math.sin(pr * Math.PI) * 0.2) + ')';
+          octx.fillRect(0, 0, FW, FH);
+        }
+      }
       function pickVideoMime(){
         if (!window.MediaRecorder || !MediaRecorder.isTypeSupported) return '';
         var candidates = [
@@ -2369,18 +2938,23 @@
       /* 把当前铃声的高潮段按循环方式排满 durationSec 秒，送进录制流（同时从扬声器播出来让用户听见进度） */
       function scheduleClimaxLoop(dest, durationSec){
         var melody = currentMelody();
-        /* 拍速和试听统一：恢复原来的 0.42 秒/拍，不赶不抢、舒展温暖；
-           一段高潮比视频长就自然播到视频结束，比视频短就从头循环铺满整段时长 */
-        var beat = BEAT;
-        var offset = 0.05, idx2 = 0, guard = 0;
-        while (offset < durationSec && guard < 200){
+        /* 拍速和试听统一（主档 120 BPM，抒情曲目放慢）；旋律 + 四层伴奏一起排，
+           一段高潮比视频长就自然播到视频结束，比视频短就从头循环铺满整段时长（含开场 2 秒） */
+        var beat = beatSec();
+        var offset = 0.05, idx2 = 0, guard = 0, bPos = 0;
+        while (offset < durationSec && guard < 300){
           var item = melody[idx2 % melody.length];
           idx2++; guard++;
           var dur = item[1] * beat;
-          if (item[0] > 0) bell(item[0], offset, dur, dest);
+          scheduleAccomp(bPos, item[1], offset, dest);
+          if (item[0] > 0){
+            var sw = (Math.abs(bPos % 1 - 0.5) < 0.01) ? beat * 0.16 : 0;
+            bell(item[0], offset + sw, dur, dest);
+          }
+          bPos += item[1];
           offset += dur;
           /* 一整段高潮播完后从头再来，实现循环 */
-          if (idx2 % melody.length === 0) offset += 0.08;
+          if (idx2 % melody.length === 0){ offset += 0.08; bPos = 0; }
         }
       }
       if (videoBtn){
@@ -2401,12 +2975,13 @@
           stopMusic();
           videoBtn.disabled = true; gifBtn.disabled = true; pngBtn.disabled = true;
           videoResult.hidden = true;
-          copyStatus.textContent = '正在录制 ' + videoDurSec + ' 秒视频…别切走页面，铃声正在录进去。';
+          var totalSec = videoDurSec + INTRO_SEC;
+          copyStatus.textContent = '正在录制 ' + totalSec + ' 秒视频（前 2 秒是雪橇开场）…别切走页面，铃声正在录进去。';
 
           var vcanvas = document.createElement('canvas');
           vcanvas.width = VID_W; vcanvas.height = VID_H;
           var vctx = vcanvas.getContext('2d');
-          drawCardFrame(vctx, VID_W, VID_H);
+          drawIntroFrame(vctx, VID_W, VID_H, 0);
 
           var audioDest = null;
           try { audioDest = audioCtx.createMediaStreamDestination(); } catch (e) { audioDest = null; }
@@ -2447,21 +3022,23 @@
             var ext = isMp4 ? 'mp4' : 'webm';
             videoDownload.setAttribute('download', '圣诞树祝福视频.' + ext);
             videoTip.textContent = isMp4
-              ? '你的 ' + videoDurSec + ' 秒视频生成好了（带铃声，高潮段循环）：点下面按钮下载保存到相册，发到微信里点开就能听见铃声。'
-              : '你的 ' + videoDurSec + ' 秒视频生成好了（带铃声，高潮段循环）：当前浏览器录的是 WebM 格式，点下面按钮下载；发微信前如果打不开，建议用手机自带浏览器打开本页再录一次，会生成 MP4。';
+              ? '你的 ' + (videoDurSec + INTRO_SEC) + ' 秒视频生成好了（前 2 秒雪橇开场 + ' + videoDurSec + ' 秒圣诞树祝福，带铃声、高潮段循环）：点下面按钮下载保存到相册，发到微信里点开就能听见铃声。'
+              : '你的 ' + (videoDurSec + INTRO_SEC) + ' 秒视频生成好了（前 2 秒雪橇开场 + ' + videoDurSec + ' 秒圣诞树祝福，带铃声、高潮段循环）：当前浏览器录的是 WebM 格式，点下面按钮下载；发微信前如果打不开，建议用手机自带浏览器打开本页再录一次，会生成 MP4。';
             videoResult.hidden = false;
             copyStatus.textContent = '视频生成好了，下载就能存到相册。';
             videoResult.scrollIntoView({ behavior: 'smooth', block: 'center' });
             try { var pp = videoPreview.play(); if (pp && pp.catch) pp.catch(function(){}); } catch (e) {}
           };
 
-          /* 先排铃声，再开录，保证第一声就录进去 */
-          if (audioDest) scheduleClimaxLoop(audioDest, videoDurSec + 0.4);
+          /* 先排铃声，再开录，保证第一声就录进去；铃声排满开场 + 正片全程，开场也有声 */
+          if (audioDest) scheduleClimaxLoop(audioDest, totalSec + 0.4);
           var startedAt = performance.now();
           var rafId = 0;
           function drawLoop(){
-            drawCardFrame(vctx, VID_W, VID_H);
-            if (performance.now() - startedAt < videoDurSec * 1000 + 120) rafId = requestAnimationFrame(drawLoop);
+            var el = (performance.now() - startedAt) / 1000;
+            if (el < INTRO_SEC) drawIntroFrame(vctx, VID_W, VID_H, el);
+            else drawCardFrame(vctx, VID_W, VID_H);
+            if (performance.now() - startedAt < totalSec * 1000 + 120) rafId = requestAnimationFrame(drawLoop);
           }
           try { recorder.start(200); } catch (e) {
             videoBtn.disabled = false; gifBtn.disabled = false; pngBtn.disabled = false;
@@ -2473,7 +3050,7 @@
             cancelAnimationFrame(rafId);
             if (recorder.state !== 'inactive') recorder.stop();
             videoStream.getTracks().forEach(function(tr){ tr.stop(); });
-          }, videoDurSec * 1000);
+          }, totalSec * 1000);
         });
       }
     })();
