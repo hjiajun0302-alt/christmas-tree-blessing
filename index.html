@@ -243,33 +243,6 @@
         background:var(--panel); color:var(--ink); font-weight:700; font-size:15px;
       }
       .png-btn:active{ transform:scale(.97); }
-      /* 原视频 */
-      .video-shell{
-        max-width:340px; margin:0 auto;
-        border:1px solid rgba(233,196,118,.5); border-radius:18px;
-        overflow:hidden; background:#000;
-        aspect-ratio:9/16;
-      }
-      .video-shell iframe{ width:100%; height:100%; border:0; display:block; }
-      .douyin-card{
-        display:flex; align-items:center; gap:14px;
-        max-width:520px; margin:16px auto 0;
-        padding:16px 18px;
-        background:linear-gradient(135deg, #16283d, #0d1d2e);
-        border:1px solid var(--gold); border-radius:16px;
-        color:var(--ink); text-decoration:none;
-      }
-      .douyin-card:active{ transform:scale(.98); }
-      .douyin-card .play-badge{
-        flex:none; width:52px; height:52px; border-radius:50%;
-        background:var(--gold); color:#241a04;
-        display:grid; place-items:center;
-      }
-      .douyin-card .play-badge svg{ width:24px; height:24px; margin-left:3px; }
-      .douyin-card .dc-title{ font-weight:700; font-size:16px; line-height:1.45; margin:0; }
-      .douyin-card .dc-sub{ font-size:13.5px; color:var(--ink-dim); line-height:1.55; margin:3px 0 0; }
-      .douyin-card .dc-arrow{ flex:none; color:var(--gold); font-size:22px; }
-
       footer{
         max-width:880px; margin:0 auto;
         padding:28px 16px 44px;
@@ -364,11 +337,23 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="5"/><path d="M12 9V5M9 5h6"/></svg>
             挂件显示
           </button>
-          <button class="action-btn" id="addOrnamentBtn" type="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-            挂一个
+          <button class="action-btn" id="addLightsBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5c3 3 13 3 16 0M5 12c3.5 3 10.5 3 14 0M7 19c3 2.4 7 2.4 10 0"/><circle cx="8" cy="7.6" r="1.3" fill="currentColor" stroke="none"/><circle cx="15" cy="14.6" r="1.3" fill="currentColor" stroke="none"/></svg>
+            加灯带
           </button>
-          <span class="swatch-name" id="ornamentName">彩球 · 星星 · 小礼物，已挂 54 个</span>
+          <button class="action-btn" id="addBallBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="M12 8V5M9.5 5h5"/></svg>
+            加彩球
+          </button>
+          <button class="action-btn" id="addGiftBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="16" height="4"/><path d="M12 9v11M6 13v7h12v-7"/><path d="M12 9s-4 .2-4-2.2C8 4.6 11 4.4 12 9zM12 9s4 .2 4-2.2C16 4.6 13 4.4 12 9z"/></svg>
+            加小礼物
+          </button>
+          <button class="action-btn" id="clearOrnamentBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/></svg>
+            清空
+          </button>
+          <span class="swatch-name" id="ornamentName">灯带 1 圈 · 彩球 14 个 · 小礼物 7 个</span>
         </div>
       </div>
     </div>
@@ -418,23 +403,6 @@
         <p class="gif-tip">你的圣诞树图片生成好了：点下面按钮下载，或长按上面的图片选「保存到相册」。</p>
         <a class="gif-download" id="pngDownload" href="#" download="圣诞树祝福.png">下载图片</a>
       </div>
-    </section>
-
-    <!-- ======== 原视频 ======== -->
-    <section class="section" aria-labelledby="originTitle">
-      <h2 id="originTitle">原视频</h2>
-      <p class="lede">这棵树的灵感来自抖音作者 4682B4 的 26 秒粒子圣诞树视频。下面是嵌入的播放框，能播就直接点开看；要是抖音不让在网页里播，点下面的金色卡片跳到抖音看原视频。</p>
-      <div class="video-shell">
-        <iframe src="https://open.douyin.com/player/video?vid=7712751381547679386" title="抖音原视频：粒子圣诞树（作者 4682B4）" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" allow="fullscreen; encrypted-media; picture-in-picture"></iframe>
-      </div>
-      <a class="douyin-card" href="https://www.douyin.com/video/7712751381547679386" target="_blank" rel="noopener">
-        <span class="play-badge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
-        <span>
-          <span class="dc-title">在抖音打开原视频</span>
-          <span class="dc-sub" style="display:block">作者 4682B4 · 26 秒粒子圣诞树 · 点这里跳转抖音观看</span>
-        </span>
-        <span class="dc-arrow" aria-hidden="true">›</span>
-      </a>
     </section>
 
     <footer>
@@ -490,6 +458,7 @@
       /* ============ 十二种圣诞树造型 ============ */
       var SHAPES = [
         { key:'spiral', name:'螺旋光带' },
+        { key:'original', name:'原视频同款' },
         { key:'cone',   name:'经典松塔' },
         { key:'tiers',  name:'层层叠翠' },
         { key:'double', name:'双星缠绕' },
@@ -499,7 +468,6 @@
         { key:'plump',  name:'圆润雪松' },
         { key:'rings',  name:'层层光环' },
         { key:'zigzag', name:'之字缎带' },
-        { key:'branch', name:'分枝松针' },
         { key:'diamond', name:'菱格编织' }
       ];
       var shapeKey = 'spiral';
@@ -509,9 +477,11 @@
       var glowKey = 'mid';
       var glowFactor = 1;
       var ornamentsVisible = true;
-      var extraOrnamentTypes = [];   // 用户点「挂一个」加的挂件类型，按顺序保留
-      var ORN_TYPES = ['ball', 'star', 'gift'];
-      var ORN_TYPE_NAMES = { ball:'彩球', star:'星星', gift:'小礼物' };
+      /* 挂件只有三种：环绕圣诞树的灯带（lightStrands = 圈数）+ 随机挂的彩球 / 小礼物（hangTypes 按顺序保留类型） */
+      var lightStrands = 1;
+      var hangTypes = [];
+      for (var di = 0; di < 14; di++) hangTypes.push('ball');
+      for (var dg = 0; dg < 7; dg++) hangTypes.push('gift');
 
       /* 按造型给一个点安排位置：t=纵向(0顶1底) ang=角度 rFrac=半径比例 droop=下垂量 */
       function shapeCoord(){
@@ -560,13 +530,15 @@
           c.t = Math.pow(rand(), 0.85);
           c.ang = c.t * Math.PI * 2 * 4 + Math.sin(c.t * Math.PI * 10) * 1.05 + (rand() - 0.5) * 0.35;
           c.rFrac = c.t * (0.74 + rand() * 0.34);
-        } else if (shapeKey === 'branch'){ /* 分枝松针：沿几根斜枝向外伸 */
-          var branch = Math.floor(rand() * 7);           // 枝层
-          var u = rand();                                // 沿枝位置 0=枝根 1=枝梢
-          c.t = clamp01(0.16 + branch * 0.115 + u * 0.1);
-          c.rFrac = u * (0.42 + branch * 0.1) * (0.85 + rand() * 0.3);
-          c.ang = branch * (Math.PI * 2 / 7) + (rand() - 0.5) * 0.55;
-          c.droop = u * 0.1;
+        } else if (shapeKey === 'original'){ /* 原视频同款：粒子锥面 + 一条盘旋而上的光带 */
+          c.t = Math.pow(rand(), 0.88);
+          if (rand() < 0.42){ /* 光带粒子：沿螺旋紧贴锥面 */
+            c.ang = c.t * Math.PI * 2 * 5 + (rand() - 0.5) * 0.5;
+            c.rFrac = c.t * (0.84 + rand() * 0.28);
+          } else { /* 锥面粒子：铺满整棵树的轮廓 */
+            c.ang = rand() * Math.PI * 2;
+            c.rFrac = c.t * (0.3 + rand() * 0.76);
+          }
         } else if (shapeKey === 'diamond'){ /* 菱格编织：点落在交错的菱格节点附近 */
           var row = Math.floor(rand() * 9);
           c.t = clamp01(0.1 + row * 0.1 + (rand() - 0.5) * 0.05);
@@ -579,6 +551,18 @@
           c.rFrac = c.t * (0.72 + rand() * 0.42);
         }
         return c;
+      }
+
+      /* 当前造型在高度 t 处的轮廓半径比例，灯带绕树时贴着它走 */
+      function silhouette(t){
+        if (shapeKey === 'drop') return Math.pow(Math.sin(Math.PI * (0.16 + 0.72 * t)), 0.7);
+        if (shapeKey === 'plump') return Math.pow(Math.sin(Math.PI * (0.1 + 0.82 * t)), 0.55);
+        if (shapeKey === 'tiers'){
+          var tier = Math.max(0, Math.min(3, Math.floor((t - 0.06) / 0.24)));
+          return (0.34 + tier * 0.22) * 1.04;
+        }
+        if (shapeKey === 'slim') return t * 0.58;
+        return t * 1.02;
       }
 
       var particles = [], ornaments = [], flakes = [], bursts = [];
@@ -599,32 +583,18 @@
             huePick: rand()
           });
         }
-        var M = 54;
+        /* 悬挂挂件：只有彩球和小礼物，类型与数量按 hangTypes 保留，位置按当前造型重新安排；尺寸放大、更突出 */
         var ornColors = ['#ff5a52','#ffd34d','#6ec3ff','#ff9de2','#b8ff9d','#ffffff'];
-        for (var j = 0; j < M; j++){
+        for (var j = 0; j < hangTypes.length; j++){
           var oc = shapeCoord();
           ornaments.push({
             t: clamp01(0.1 + oc.t * 0.88),
             ang: oc.ang,
             rFrac: oc.rFrac * 0.95,
             droop: oc.droop,
-            size: 2.4 + rand() * 2.6,
+            size: 4.6 + rand() * 3.4,
             color: ornColors[Math.floor(rand() * ornColors.length)],
-            type: ORN_TYPES[Math.floor(rand() * ORN_TYPES.length)],
-            phase: rand() * Math.PI * 2
-          });
-        }
-        /* 用户手动加的挂件：数量与类型保留，位置按当前造型重新安排 */
-        for (var k = 0; k < extraOrnamentTypes.length; k++){
-          var ec = shapeCoord();
-          ornaments.push({
-            t: clamp01(0.1 + ec.t * 0.88),
-            ang: ec.ang,
-            rFrac: ec.rFrac * 0.95,
-            droop: ec.droop,
-            size: 3.4 + rand() * 2.4,
-            color: ornColors[Math.floor(rand() * ornColors.length)],
-            type: extraOrnamentTypes[k],
+            type: hangTypes[j],
             phase: rand() * Math.PI * 2
           });
         }
@@ -745,45 +715,58 @@
         }
         ctx.globalAlpha = 1;
 
-        /* 挂件点缀：彩球 / 星星 / 小礼物，跟着造型走，可开关 */
+        /* 挂件点缀：只有三种——环绕灯带、彩球、小礼物，跟着造型走，可开关 */
         if (ornamentsVisible){
+          /* 环绕灯带：一串串小灯泡沿树身轮廓盘旋而上，跟着树一起转 */
+          var BULB_COLORS = ['#ffd34d','#ff5a52','#6ec3ff','#ff9de2','#b8ff9d','#ffffff'];
+          for (var ls = 0; ls < lightStrands; ls++){
+            var NB = 46;
+            for (var bi = 0; bi < NB; bi++){
+              var bt = 0.05 + (bi / (NB - 1)) * 0.92;
+              var bang = bt * Math.PI * 2 * 4.5 + ls * (Math.PI * 2 / Math.max(lightStrands, 1)) + rot * (0.55 + bt * 0.5);
+              var bx = cx + Math.cos(bang) * silhouette(bt) * maxR * 1.04;
+              var by = topY + bt * treeH;
+              var bcol = BULB_COLORS[(bi + ls * 2) % BULB_COLORS.length];
+              var bpulse = 0.7 + 0.3 * Math.sin(time * 2.6 + bi * 0.9 + ls * 1.7);
+              ctx.globalAlpha = Math.min(1, 0.95 * (0.7 + glowFactor * 0.3));
+              ctx.fillStyle = bcol;
+              ctx.shadowColor = bcol;
+              ctx.shadowBlur = 15 * bpulse * glowFactor;
+              ctx.beginPath();
+              ctx.arc(bx, by, (2.6 + bt * 1.5) * (0.8 + bpulse * 0.35), 0, 6.2832);
+              ctx.fill();
+            }
+          }
+          ctx.shadowBlur = 0;
+
+          /* 悬挂挂件：彩球与小礼物，尺寸放大、带光晕，更突出 */
           for (var o = 0; o < ornaments.length; o++){
             var orn = ornaments[o];
             var orad = orn.rFrac * maxR;
             var oa = orn.ang + rot * (0.55 + orn.t * 0.5);
             var ox = cx + Math.cos(oa) * orad;
             var oy = topY + Math.min(orn.t + (orn.droop || 0), 1) * treeH;
-            var pulse = 0.75 + 0.25 * Math.sin(time * 2 + orn.phase);
+            var pulse = 0.8 + 0.2 * Math.sin(time * 2 + orn.phase);
             var os = orn.size * pulse;
-            ctx.globalAlpha = Math.min(1, 0.9 * (0.7 + glowFactor * 0.3));
+            ctx.globalAlpha = Math.min(1, 0.95 * (0.7 + glowFactor * 0.3));
             ctx.fillStyle = orn.color;
             ctx.shadowColor = orn.color;
-            ctx.shadowBlur = 12 * pulse * glowFactor;
-            if (orn.type === 'star'){
-              ctx.beginPath();
-              for (var sp = 0; sp < 10; sp++){
-                var sr = sp % 2 === 0 ? os * 1.25 : os * 0.55;
-                var sang = -Math.PI / 2 + sp * Math.PI / 5;
-                var sx2 = ox + Math.cos(sang) * sr, sy2 = oy + Math.sin(sang) * sr;
-                if (sp === 0) ctx.moveTo(sx2, sy2); else ctx.lineTo(sx2, sy2);
-              }
-              ctx.closePath();
-              ctx.fill();
-            } else if (orn.type === 'gift'){
+            ctx.shadowBlur = 16 * pulse * glowFactor;
+            if (orn.type === 'gift'){
               ctx.fillRect(ox - os, oy - os * 0.8, os * 2, os * 1.6);
               ctx.shadowBlur = 0;
-              ctx.fillStyle = 'rgba(255,255,255,.9)';
-              ctx.fillRect(ox - os * 0.16, oy - os * 0.8, os * 0.32, os * 1.6);
-              ctx.fillRect(ox - os, oy - os * 0.16, os * 2, os * 0.32);
+              ctx.fillStyle = 'rgba(255,255,255,.92)';
+              ctx.fillRect(ox - os * 0.17, oy - os * 0.8, os * 0.34, os * 1.6);
+              ctx.fillRect(ox - os, oy - os * 0.17, os * 2, os * 0.34);
             } else { /* ball 彩球 */
               ctx.beginPath();
               ctx.arc(ox, oy, os, 0, 6.2832);
               ctx.fill();
               ctx.shadowBlur = 0;
-              ctx.globalAlpha = 0.85;
-              ctx.fillStyle = 'rgba(255,255,255,.85)';
+              ctx.globalAlpha = 0.9;
+              ctx.fillStyle = 'rgba(255,255,255,.9)';
               ctx.beginPath();
-              ctx.arc(ox - os * 0.35, oy - os * 0.35, os * 0.28, 0, 6.2832);
+              ctx.arc(ox - os * 0.35, oy - os * 0.35, os * 0.3, 0, 6.2832);
               ctx.fill();
             }
           }
@@ -877,15 +860,36 @@
         });
       });
 
-      /* ============ 挂件点缀：开关显示 + 逐个加挂 ============ */
+      /* ============ 挂件点缀：只有灯带 / 彩球 / 小礼物三种，加哪种由用户点选 ============ */
       var ornamentBtn = document.getElementById('ornamentBtn');
-      var addOrnamentBtn = document.getElementById('addOrnamentBtn');
+      var addLightsBtn = document.getElementById('addLightsBtn');
+      var addBallBtn = document.getElementById('addBallBtn');
+      var addGiftBtn = document.getElementById('addGiftBtn');
+      var clearOrnamentBtn = document.getElementById('clearOrnamentBtn');
       var ornamentName = document.getElementById('ornamentName');
-      function renderOrnamentLabel(lastType){
-        var total = 54 + extraOrnamentTypes.length;
-        ornamentName.textContent = ornamentsVisible
-          ? ('彩球 · 星星 · 小礼物，已挂 ' + total + ' 个' + (lastType ? '，刚挂上一个' + ORN_TYPE_NAMES[lastType] : ''))
-          : '挂件已隐藏，点「挂件显示」重新打开';
+      function countType(t){
+        var n = 0;
+        for (var i = 0; i < hangTypes.length; i++) if (hangTypes[i] === t) n++;
+        return n;
+      }
+      function renderOrnamentLabel(lastText){
+        if (!ornamentsVisible){
+          ornamentName.textContent = '挂件已隐藏，点「挂件显示」重新打开';
+          return;
+        }
+        ornamentName.textContent = '灯带 ' + lightStrands + ' 圈 · 彩球 ' + countType('ball') + ' 个 · 小礼物 ' + countType('gift') + ' 个'
+          + (lastText ? '，' + lastText : '');
+      }
+      function ensureOrnamentsVisible(){
+        if (!ornamentsVisible){
+          ornamentsVisible = true;
+          ornamentBtn.classList.add('on');
+          ornamentBtn.setAttribute('aria-pressed', 'true');
+        }
+      }
+      function ornamentBurst(){
+        var rect = stage.getBoundingClientRect();
+        burst(rect.width / 2, rect.height * 0.55, 22);
       }
       ornamentBtn.addEventListener('click', function(){
         ornamentsVisible = !ornamentsVisible;
@@ -893,18 +897,32 @@
         ornamentBtn.setAttribute('aria-pressed', ornamentsVisible ? 'true' : 'false');
         renderOrnamentLabel(null);
       });
-      addOrnamentBtn.addEventListener('click', function(){
-        var type = ORN_TYPES[Math.floor(Math.random() * ORN_TYPES.length)];
-        extraOrnamentTypes.push(type);
-        if (!ornamentsVisible){
-          ornamentsVisible = true;
-          ornamentBtn.classList.add('on');
-          ornamentBtn.setAttribute('aria-pressed', 'true');
-        }
+      addLightsBtn.addEventListener('click', function(){
+        if (lightStrands >= 4){ renderOrnamentLabel('灯带最多绕 4 圈'); return; }
+        lightStrands++;
+        ensureOrnamentsVisible();
+        renderOrnamentLabel('刚绕上一圈灯带');
+        ornamentBurst();
+      });
+      addBallBtn.addEventListener('click', function(){
+        hangTypes.push('ball');
+        ensureOrnamentsVisible();
         buildTree();
-        renderOrnamentLabel(type);
-        var rect = stage.getBoundingClientRect();
-        burst(rect.width / 2, rect.height * 0.55, 22);
+        renderOrnamentLabel('刚挂上一颗彩球');
+        ornamentBurst();
+      });
+      addGiftBtn.addEventListener('click', function(){
+        hangTypes.push('gift');
+        ensureOrnamentsVisible();
+        buildTree();
+        renderOrnamentLabel('刚挂上一个小礼物');
+        ornamentBurst();
+      });
+      clearOrnamentBtn.addEventListener('click', function(){
+        lightStrands = 0;
+        hangTypes = [];
+        buildTree();
+        renderOrnamentLabel('挂件已清空，挑喜欢的重新加');
       });
       renderOrnamentLabel(null);
 
