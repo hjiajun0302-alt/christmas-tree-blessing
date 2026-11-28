@@ -347,6 +347,54 @@
       body.layout-desktop .section{ grid-column:2; grid-row:2; max-width:none; padding:32px 24px 8px; }
       body.layout-desktop footer{ grid-column:2; grid-row:3; max-width:none; padding:28px 24px 44px; }
 
+      /* ---------- 手机版布局：整体收紧，按钮变小、一排多个，段间距缩小 ---------- */
+      body:not(.layout-desktop) button,
+      body:not(.layout-desktop) select{ min-height:2.25rem; }
+      body:not(.layout-desktop) input{ min-height:2.5rem; }
+
+      body:not(.layout-desktop) .stage-head{ padding-top:50px; }
+      body:not(.layout-desktop) .countdown-chip{ margin-top:9px; padding:4px 11px; font-size:12px; }
+      body:not(.layout-desktop) #stage{ height:min(56vh, 560px); min-height:340px; }
+      body:not(.layout-desktop) .star-btn{ width:54px; height:54px; }
+      body:not(.layout-desktop) .star-btn svg{ width:38px; height:38px; }
+      body:not(.layout-desktop) .stage-hint{ font-size:12px; bottom:7px; }
+
+      body:not(.layout-desktop) .dock{ padding:12px 12px 4px; }
+      body:not(.layout-desktop) .dock-row{ gap:7px; margin-bottom:9px; }
+      body:not(.layout-desktop) .dock-label{ width:auto; font-size:12px; }
+      body:not(.layout-desktop) .swatch{ width:36px; height:36px; min-height:36px; padding:2px; }
+      body:not(.layout-desktop) .swatch-name{ font-size:12px; }
+
+      body:not(.layout-desktop) .action-btn{ padding:0 12px; font-size:13.5px; gap:6px; }
+      body:not(.layout-desktop) .action-btn svg{ width:15px; height:15px; }
+      body:not(.layout-desktop) .dock-select{ flex:1 1 150px; padding:0 10px; font-size:13px; }
+      body:not(.layout-desktop) .seg button{ padding:0 11px; font-size:13px; min-height:2.1rem; }
+
+      body:not(.layout-desktop) .orn-note{ font-size:12.5px; line-height:1.55; margin-bottom:9px; }
+      body:not(.layout-desktop) .orn-grid{ gap:8px; margin-bottom:9px; }
+      body:not(.layout-desktop) .orn-item{ padding:8px 10px; gap:8px; border-radius:10px; }
+      body:not(.layout-desktop) .orn-head{ flex-basis:104px; min-width:104px; gap:7px; }
+      body:not(.layout-desktop) .orn-head svg{ width:19px; height:19px; }
+      body:not(.layout-desktop) .orn-name{ font-size:14px; }
+      body:not(.layout-desktop) .orn-count{ font-size:11.5px; }
+      body:not(.layout-desktop) .step-btn{ width:34px; font-size:18px; }
+      body:not(.layout-desktop) .step-val{ font-size:15px; }
+
+      body:not(.layout-desktop) .section{ padding:22px 14px 6px; }
+      body:not(.layout-desktop) .section h2{ font-size:20px; }
+      body:not(.layout-desktop) .section .lede{ font-size:14px; margin-bottom:12px; }
+      body:not(.layout-desktop) .form-grid{ gap:10px; }
+      body:not(.layout-desktop) .copy-row{ gap:8px; margin-top:12px; }
+      body:not(.layout-desktop) .copy-btn,
+      body:not(.layout-desktop) .gif-btn,
+      body:not(.layout-desktop) .png-btn,
+      body:not(.layout-desktop) .video-btn{ padding:0 14px; font-size:13.5px; }
+      body:not(.layout-desktop) .bell-row{ gap:8px; margin-top:10px; }
+      body:not(.layout-desktop) .bell-row select{ min-height:2.25rem; }
+      body:not(.layout-desktop) .gif-download{ min-height:2.25rem; padding:0 16px; font-size:14px; }
+      body:not(.layout-desktop) footer{ padding:20px 14px 32px; }
+      body:not(.layout-desktop) .layout-switch button{ min-height:1.9rem; padding:0 10px; font-size:12.5px; }
+
       @media (prefers-reduced-motion: reduce){
         .star-btn svg{ animation:none; }
         html{ scroll-behavior:auto; }
