@@ -68,13 +68,12 @@
         font-size:clamp(15px, 4vw, 19px);
         color:var(--ink);
         min-height:1.6em;
-        /* 正式书面排版：左对齐、行距拉开，送给行/正文/落款分行（结构见下面三类） */
+        /* 祝福语三行格式：第一行祝福人、第二行祝福语（首行缩进两字符）、第三行落款 */
         text-align:left;
-        line-height:2;
+        line-height:1.9;
       }
       .greeting-line .greet-to{ display:block; }
-      .greeting-line .greet-clause{ display:block; }
-      .greeting-line .greet-first{ text-indent:2em; }
+      .greeting-line .greet-body{ display:block; text-indent:2em; }
       .greeting-line .greet-sign{ display:block; text-align:right; color:var(--ink-dim); font-size:.86em; }
       .greeting-line .to-name{ color:var(--gold); font-weight:700; }
       .greeting-line .from-name{ color:var(--ink-dim); font-size:.86em; }
@@ -1552,33 +1551,14 @@
         }
         return wishSelect.value;
       }
-      /* 祝福按标点断句：逗号、句号、分号、感叹号、问号、顿号处断开，每句单独一行（页面与录制画面共用同一规则） */
-      function splitClauses(text){
-        var parts = [], buf = '';
-        var src = String(text || '');
-        for (var i = 0; i < src.length; i++){
-          var ch = src[i];
-          buf += ch;
-          if ('，。；！？、,.;!?'.indexOf(ch) !== -1){ parts.push(buf); buf = ''; }
-        }
-        if (buf) parts.push(buf);
-        var out = [];
-        for (var j = 0; j < parts.length; j++){
-          var t = parts[j].replace(/^\s+|\s+$/g, '');
-          if (t) out.push(t);
-        }
-        return out.length ? out : ['圣诞快乐。'];
-      }
-      /* 页面上的祝福语用正式书面排版：送给行单独一行，正文每句一行、首行缩进两字，落款单独一行右对齐 */
+      /* 页面上的祝福语：三行格式——第一行「祝福人：收礼人名字」，
+         第二行祝福语正文（首行缩进两字符），第三行落款（录制画面用同一规则） */
       function renderGreeting(){
         var to = toName.value.trim();
         var from = fromName.value.trim();
-        var clauses = splitClauses(currentWish());
         var html = '';
-        if (to) html += '<span class="greet-to">送给 <span class="to-name">' + escapeHtml(to) + '</span>：</span>';
-        for (var i = 0; i < clauses.length; i++){
-          html += '<span class="greet-clause' + (i === 0 ? ' greet-first' : '') + '">' + escapeHtml(clauses[i]) + '</span>';
-        }
+        if (to) html += '<span class="greet-to">祝福人：<span class="to-name">' + escapeHtml(to) + '</span></span>';
+        html += '<span class="greet-body">' + escapeHtml(currentWish()) + '</span>';
         if (from) html += '<span class="greet-sign">—— ' + escapeHtml(from) + '</span>';
         greetingLine.innerHTML = html;
       }
@@ -1728,29 +1708,39 @@
         octx.fillText('Merry Christmas', 54, 118);
         octx.shadowBlur = 0;
 
-        /* 名字 + 祝福 + 落款：正式书面排版（与页面上一致）——送给行单独一行，
-           祝福按标点断行、每句一行、首行缩进两字、行距拉开，落款单独一行右对齐 */
+        /* 名字 + 祝福 + 落款：与页面一致的三行格式——
+           第一行「祝福人：收礼人名字」，第二行祝福语正文（首行缩进两字符，其余行不缩进），
+           第三行落款右对齐。正文太长时按宽度折行（不按标点断） */
         var to = toName.value.trim();
         var from = fromName.value.trim();
         octx.fillStyle = '#eef4f8';
         octx.font = '31px "Noto Serif SC", serif';
         octx.textAlign = 'left';
-        var colX = 56, colW = FW * 0.30, lineH = 62, y = 212;
+        var colX = 56, colW = FW * 0.30, lineH = 60, y = 212;
         if (to){
-          octx.fillText('送给 ' + to + '：', colX, y);
+          octx.fillText('祝福人：' + to, colX, y);
           y += lineH;
         }
-        var indent = '　　';
-        var indW = octx.measureText(indent).width;
-        var clauses = splitClauses(currentWish());
+        var indW = octx.measureText('　　').width;
+        var bodyText = currentWish();
         var bodyLines = [];
-        for (var ci = 0; ci < clauses.length; ci++){
-          var segs = wrapLines(octx, clauses[ci], colW - (bodyLines.length === 0 ? indW : 0));
-          for (var si = 0; si < segs.length; si++) bodyLines.push(segs[si]);
+        var rest = bodyText;
+        var firstLine = true;
+        while (rest){
+          var avail = colW - (firstLine ? indW : 0);
+          if (octx.measureText(rest).width <= avail){ bodyLines.push(rest); rest = ''; }
+          else {
+            var segs = wrapLines(octx, rest, avail);
+            bodyLines.push(segs[0]);
+            rest = rest.slice(segs[0].length);
+          }
+          firstLine = false;
+          if (bodyLines.length > 5) break;
         }
-        bodyLines = bodyLines.slice(0, from ? 6 : 7);
+        if (!bodyLines.length) bodyLines = [bodyText];
+        bodyLines = bodyLines.slice(0, from ? 5 : 6);
         for (var li = 0; li < bodyLines.length; li++){
-          octx.fillText((li === 0 ? indent : '') + bodyLines[li], colX, y);
+          octx.fillText(bodyLines[li], colX + (li === 0 ? indW : 0), y);
           y += lineH;
         }
         if (from){
@@ -2019,26 +2009,101 @@
         if (audioCtx.state === 'suspended') audioCtx.resume();
         return true;
       }
+      /* 主输出链：所有铃声先汇到这里过一道压缩再出去，多个音叠在一起也不爆音、更浑厚 */
+      var masterBus = null;
+      function getMaster(){
+        if (!masterBus){
+          var comp = audioCtx.createDynamicsCompressor();
+          comp.threshold.value = -18;
+          comp.knee.value = 18;
+          comp.ratio.value = 4;
+          comp.attack.value = 0.003;
+          comp.release.value = 0.24;
+          comp.connect(audioCtx.destination);
+          masterBus = audioCtx.createGain();
+          masterBus.gain.value = 0.95;
+          masterBus.connect(comp);
+        }
+        return masterBus;
+      }
+      /* 混响脉冲：一段 2.2 秒指数衰减的噪声（双声道），程序生成、不加载任何音频文件，
+         给每个铃音拖出空间感和回声尾巴 */
+      var impulseBuf = null;
+      function getImpulse(){
+        if (!impulseBuf){
+          var rate = audioCtx.sampleRate;
+          var len = Math.floor(rate * 2.2);
+          impulseBuf = audioCtx.createBuffer(2, len, rate);
+          for (var c = 0; c < 2; c++){
+            var d = impulseBuf.getChannelData(c);
+            for (var i = 0; i < len; i++){
+              d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6);
+            }
+          }
+        }
+        return impulseBuf;
+      }
+      /* 雪橇铃铛的沙沙声用的白噪声缓冲（1 秒，循环取片段） */
+      var noiseBuf = null;
+      function getNoise(){
+        if (!noiseBuf){
+          var rate = audioCtx.sampleRate;
+          noiseBuf = audioCtx.createBuffer(1, rate, rate);
+          var d = noiseBuf.getChannelData(0);
+          for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+        }
+        return noiseBuf;
+      }
       /* extraDest：录视频时把铃声同时送进录制流；不传则只从扬声器播。
-         音色改成欢庆版：六层非谐泛音叠出明亮清脆的铃铛声——高频泛音衰减快（脆响），
-         基频拖尾长（亮堂），起音压到 4 毫秒（干脆）；再叠一个五度微光让每个音更饱满。 */
+         音色做成饱满版，不再单薄：
+         · 泛音从六层加到九层：基频旁加一条微失谐层（合唱般的浮动感），中高频泛音更密；
+         · 和声衬底：每个音下面垫一个低八度（沉稳的根基）+ 五度微光；
+         · 混响：卷积混响拖出空间尾巴，再加一路带反馈的延迟做回声；
+         · 雪橇铃铛沙沙层：每个音头叠一小簇高频噪声脉冲，像真雪橇铃被晃了一下。
+         混响和回声同时送进录制流，视频里的铃声和试听一样饱满。 */
       function bell(freq, when, dur, extraDest){
         if (!audioCtx) return;
         var t = audioCtx.currentTime + when;
+        var master = getMaster();
         var out = audioCtx.createGain();
-        out.gain.value = 0.9;
-        out.connect(audioCtx.destination);
+        out.gain.value = 0.85;
+        out.connect(master);
         if (extraDest) out.connect(extraDest);
         var ring = Math.max(dur, 0.6);
-        /* [频率倍数, 相对音量, 衰减时长比例] */
+
+        /* 湿声：混响 + 回声（回声的反馈环路由基频振荡器的 onended 负责拆掉，不留常驻节点） */
+        var conv = audioCtx.createConvolver();
+        conv.buffer = getImpulse();
+        var wet = audioCtx.createGain();
+        wet.gain.value = 0.38;
+        out.connect(wet); wet.connect(conv);
+        conv.connect(master);
+        if (extraDest) conv.connect(extraDest);
+        var dly = audioCtx.createDelay(1);
+        dly.delayTime.value = 0.27;
+        var fbFilter = audioCtx.createBiquadFilter();
+        fbFilter.type = 'lowpass'; fbFilter.frequency.value = 2600;
+        var fb = audioCtx.createGain();
+        fb.gain.value = 0.32;
+        var echoOut = audioCtx.createGain();
+        echoOut.gain.value = 0.16;
+        out.connect(dly); dly.connect(fbFilter); fbFilter.connect(fb); fb.connect(dly);
+        dly.connect(echoOut); echoOut.connect(master);
+        if (extraDest) echoOut.connect(extraDest);
+
+        /* [频率倍数, 相对音量, 衰减时长比例]：九层泛音，高频脆响衰减快、基频拖尾长 */
         var partials = [
-          [1,    0.95, 1.0 ],
-          [2.0,  0.22, 0.7 ],
-          [2.76, 0.50, 0.5 ],
-          [4.07, 0.30, 0.34],
-          [5.40, 0.22, 0.26],
-          [8.90, 0.10, 0.16]
+          [1,     0.95, 1.0 ],
+          [1.003, 0.30, 0.85],
+          [2.0,   0.26, 0.75],
+          [2.76,  0.55, 0.55],
+          [3.76,  0.18, 0.42],
+          [4.07,  0.32, 0.36],
+          [5.40,  0.24, 0.28],
+          [6.79,  0.14, 0.20],
+          [8.90,  0.11, 0.15]
         ];
+        var cleanupArmed = false;
         partials.forEach(function(p){
           var osc = audioCtx.createOscillator();
           osc.type = 'sine';
@@ -2050,18 +2115,53 @@
           og.gain.exponentialRampToValueAtTime(0.0001, t + dec);
           osc.connect(og); og.connect(out);
           osc.start(t); osc.stop(t + dec + 0.05);
+          if (!cleanupArmed){
+            cleanupArmed = true;
+            osc.onended = function(){
+              try { dly.disconnect(); fb.disconnect(); fbFilter.disconnect(); echoOut.disconnect(); conv.disconnect(); wet.disconnect(); } catch (e) {}
+            };
+          }
         });
-        /* 五度微光：音头叠一个低音量的五度音，听起来更饱满、更节日 */
+        /* 和声衬底一：低八度根基，音量低、拖尾长，让声音有厚度不飘 */
+        var sub = audioCtx.createOscillator();
+        sub.type = 'sine';
+        sub.frequency.value = freq / 2;
+        var sg = audioCtx.createGain();
+        var sdec = Math.max(0.2, ring * 1.15);
+        sg.gain.setValueAtTime(0.0001, t);
+        sg.gain.exponentialRampToValueAtTime(0.11, t + 0.006);
+        sg.gain.exponentialRampToValueAtTime(0.0001, t + sdec);
+        sub.connect(sg); sg.connect(out);
+        sub.start(t); sub.stop(t + sdec + 0.05);
+        /* 和声衬底二：五度微光，叠在音头让每个音更饱满、更节日 */
         var fifth = audioCtx.createOscillator();
         fifth.type = 'sine';
         fifth.frequency.value = freq * 1.5;
         var fg = audioCtx.createGain();
         var fdec = Math.max(0.1, ring * 0.5);
         fg.gain.setValueAtTime(0.0001, t);
-        fg.gain.exponentialRampToValueAtTime(0.05, t + 0.004);
+        fg.gain.exponentialRampToValueAtTime(0.07, t + 0.004);
         fg.gain.exponentialRampToValueAtTime(0.0001, t + fdec);
         fifth.connect(fg); fg.connect(out);
         fifth.start(t); fifth.stop(t + fdec + 0.05);
+        /* 雪橇铃铛沙沙层：带通滤过的高频噪声，用一串快速起伏的包络模拟铃铛被晃动的沙沙声 */
+        try {
+          var shaker = audioCtx.createBufferSource();
+          shaker.buffer = getNoise();
+          shaker.loop = true;
+          var bp = audioCtx.createBiquadFilter();
+          bp.type = 'bandpass'; bp.frequency.value = 6200; bp.Q.value = 0.8;
+          var ng = audioCtx.createGain();
+          var curve = new Float32Array(28);
+          for (var ci = 0; ci < curve.length; ci++){
+            var ph = ci / (curve.length - 1);
+            curve[ci] = 0.05 * Math.pow(1 - ph, 1.6) * (0.55 + 0.45 * Math.sin(ph * 44));
+          }
+          ng.gain.setValueAtTime(0.0001, t);
+          ng.gain.setValueCurveAtTime(curve, t, 0.32);
+          shaker.connect(bp); bp.connect(ng); ng.connect(out);
+          shaker.start(t, Math.random() * 0.5); shaker.stop(t + 0.36);
+        } catch (e) {}
       }
       function scheduleStep(){
         if (!musicOn) return;
