@@ -381,7 +381,7 @@
       body:not(.layout-desktop) select{ min-height:2.25rem; }
       body:not(.layout-desktop) input{ min-height:2.5rem; }
 
-      body:not(.layout-desktop) .stage-head{ padding-top:50px; }
+      body:not(.layout-desktop) .stage-head{ padding-top:10px; }
       body:not(.layout-desktop) .countdown-chip{ margin-top:9px; padding:4px 11px; font-size:12px; }
       body:not(.layout-desktop) #stage{ height:min(56vh, 560px); min-height:340px; }
       body:not(.layout-desktop) .star-btn{ width:54px; height:54px; }
@@ -424,6 +424,51 @@
       body:not(.layout-desktop) .share-save-btn{ min-height:2.25rem; padding:0 16px; font-size:14px; }
       body:not(.layout-desktop) footer{ padding:20px 14px 32px; }
       body:not(.layout-desktop) .layout-switch button{ min-height:1.9rem; padding:0 10px; font-size:12.5px; }
+
+      /* ---------- 手机版布局优化：切换开关进顶部栏 / 提示行移到树外 / 挂件两列 / 说明折叠 ---------- */
+      /* 切换开关不再悬浮：手机版时回到页面流里，排在最上方，滚动时跟着页面走，不遮挡任何内容 */
+      body:not(.layout-desktop) .layout-switch{
+        position:static;
+        display:flex;
+        width:fit-content;
+        margin:10px 12px 2px auto;
+        box-shadow:0 4px 14px rgba(0,0,0,.35);
+      }
+      /* 树下提示行移到舞台外：舞台底部留出一条空带，提示行落在空带里，不再被树底挂件盖住 */
+      body:not(.layout-desktop) .stage-wrap{ padding-bottom:36px; }
+      body:not(.layout-desktop) .stage-hint{
+        top:calc(100% + 8px); bottom:auto;
+        padding:0 10px;
+      }
+      /* 玩法行：铃声下拉单独占一行，五个玩法按钮连排在前，不再被任何东西遮挡 */
+      body:not(.layout-desktop) .play-row .dock-select{ order:9; flex:1 1 100%; }
+
+      /* 挂件卡片改两列小卡：名字占一行，步进器和添加按钮挤在第二行，一屏能看约两倍种数 */
+      body:not(.layout-desktop) .orn-grid{ grid-template-columns:repeat(2, minmax(0, 1fr)); gap:7px; }
+      body:not(.layout-desktop) .orn-item{ padding:8px 9px; gap:6px 7px; }
+      body:not(.layout-desktop) .orn-head{ flex:1 1 100%; min-width:0; }
+      body:not(.layout-desktop) .step-btn{ width:27px; }
+      body:not(.layout-desktop) input.step-val{ width:3.4ch; padding:4px 0; font-size:14px; }
+      body:not(.layout-desktop) .orn-add{ margin-left:auto; padding:0 11px; font-size:13px; }
+
+      /* 长说明折叠：电脑端照旧直接显示；手机版默认收起，点「查看说明」展开 */
+      .fold-toggle{ display:none; }
+      body:not(.layout-desktop) .fold-toggle{
+        display:inline-flex; align-items:center; gap:5px;
+        min-height:2rem; padding:0 12px;
+        border:1px solid var(--panel-line); border-radius:999px;
+        background:transparent; color:var(--gold); font-size:12.5px;
+        margin:0 0 8px;
+      }
+      body:not(.layout-desktop) .bell-row .fold-toggle{ margin:0; }
+      body:not(.layout-desktop) .fold-toggle svg{ width:13px; height:13px; flex:none; transition:transform .2s ease; }
+      body:not(.layout-desktop) .fold-toggle[aria-expanded="true"] svg{ transform:rotate(180deg); }
+      body:not(.layout-desktop) .fold-body{ display:none; }
+      body:not(.layout-desktop) .fold-toggle[aria-expanded="true"] ~ .fold-body{ display:block; }
+
+      /* 手机版整体间距再收紧一点 */
+      body:not(.layout-desktop) .dock{ padding-top:10px; }
+      body:not(.layout-desktop) .section{ padding-top:18px; }
 
       @media (prefers-reduced-motion: reduce){
         .star-btn svg{ animation:none; }
@@ -483,7 +528,7 @@
           <span class="swatch-name" id="themeName">经典金</span>
         </div>
 
-        <div class="dock-row">
+        <div class="dock-row play-row">
           <span class="dock-label">玩法</span>
           <button class="action-btn" id="musicBtn" type="button" aria-pressed="false">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
@@ -558,7 +603,8 @@
           <span class="swatch-name" id="ornamentName">灯带 1 圈 · 彩球 14 个 · 小礼物 7 个</span>
         </div>
 
-        <p class="orn-note">备注：数量不限，想加多少都可以，中间的数字框点一下就能直接输入。下面只是建议范围 —— <b>建议灯带选 1–3 圈，其余每种挂件选 2–6 个，整棵树的挂件总数在 40–70 个左右</b>，疏密最合适；挂太多会显得挤，太少又显得空，看着舒服最重要。</p>
+        <button type="button" class="fold-toggle" aria-expanded="false"><span class="fold-label">查看说明</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <p class="orn-note fold-body">备注：数量不限，想加多少都可以，中间的数字框点一下就能直接输入。下面只是建议范围 —— <b>建议灯带选 1–3 圈，其余每种挂件选 2–6 个，整棵树的挂件总数在 40–70 个左右</b>，疏密最合适；挂太多会显得挤，太少又显得空，看着舒服最重要。</p>
         <div class="orn-grid">
           <div class="orn-item">
             <span class="orn-head">
@@ -846,7 +892,8 @@
             <option value="noel">第一个圣诞 The First Noel · 高潮段</option>
             <option value="tree">圣诞树颂 O Christmas Tree · 高潮段</option>
         </select>
-        <span class="swatch-name">选好铃声再点上面「保存视频」，铃声会录进视频里；这个选择和控制台「铃儿声」旁边的铃声选择是同一个，改哪边都一样，点「铃儿声」可以先试听当前选的这一段。新版铃声按经典圣诞 BGM 的四层编曲重做：铃音主旋律 + 弦乐和声 + 拨奏低音 + 全程雪橇铃，摇摆节奏、约 120 拍，欢乐温暖不单薄。</span>
+        <button type="button" class="fold-toggle" aria-expanded="false"><span class="fold-label">查看说明</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <span class="swatch-name fold-body">选好铃声再点上面「保存视频」，铃声会录进视频里；这个选择和控制台「铃儿声」旁边的铃声选择是同一个，改哪边都一样，点「铃儿声」可以先试听当前选的这一段。新版铃声按经典圣诞 BGM 的四层编曲重做：铃音主旋律 + 弦乐和声 + 拨奏低音 + 全程雪橇铃，摇摆节奏、约 120 拍，欢乐温暖不单薄。</span>
       </div>
       <div class="bell-row">
         <label>视频 / GIF 时长</label>
@@ -855,10 +902,12 @@
           <button type="button" data-vdur="8" aria-pressed="true">8 秒</button>
           <button type="button" data-vdur="10" aria-pressed="false">10 秒</button>
         </span>
-        <span class="swatch-name">视频和 GIF 共用这一档：总时长都是所选时长再加 2 秒开场。时长越长，视频越能听完一整段完整的铃声高潮；选好后点上面「保存视频」或「保存 GIF」都按这个时长录。</span>
+        <button type="button" class="fold-toggle" aria-expanded="false"><span class="fold-label">查看说明</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <span class="swatch-name fold-body">视频和 GIF 共用这一档：总时长都是所选时长再加 2 秒开场。时长越长，视频越能听完一整段完整的铃声高潮；选好后点上面「保存视频」或「保存 GIF」都按这个时长录。</span>
       </div>
-      <p class="gif-note">写好名字和祝福后点「保存 GIF 到相册」：GIF 和视频是同规格——横屏 1280×720，时长用下面同一档选择（6 / 8 / 10 秒），总时长同样是所选时长再加 2 秒：前面 2 秒同样是圣诞老人坐着麋鹿拉的雪橇从天上飞过、往下丢出礼物，礼物盒打开时金光散开，画面顺着光渐变到圣诞树祝福画面（不硬切）；后面就是放大铺满的圣诞树、全部挂件和你的名字祝福，和视频里录到的内容一样，只是 GIF 没有声音。帧率取每秒 5 帧、画面用了差分压缩，文件大小控制在微信能正常发送的范围内。生成就在手机本地完成，录的时候请等它录完，不要切走页面。生成后点下载按钮保存，或长按动图选「保存到相册」。要是动图生成失败，就点「保存图片到相册」，保存当前这棵树的静态图片（同样是横屏），一样带名字和祝福。</p>
-      <p class="gif-note">想要带声音的，先在上面选好视频时长（6 / 8 / 10 秒），再点「保存视频（带铃声）」：视频总时长是你选的时长再加 2 秒——开头先有 2 秒开场动画：圣诞老人坐着麋鹿拉的雪橇从天上飞过、往下丢出礼物，礼物盒打开时金光散开，画面顺着光渐变到圣诞树祝福画面（不硬切）；后面就是你选时长的圣诞树祝福，画面和 GIF 一样是 1280×720 横屏、带名字和祝福，树也是放大铺满的。声音是上面选好的铃声高潮段，从开场第一秒就响、四层伴奏一起录进去，循环铺满全程，视频在相册或微信里循环播放时铃声也跟着循环。录制就在手机本地完成，点开始后请等它录完，不要切走页面。生成后点下载按钮保存；iPhone 上下载只会存到「文件」，想直接存进相册就点视频下方的「分享保存到相册」，在分享面板里选「存储视频」即可，不用再经过微信或 QQ 中转；如果你的浏览器不支持网页录视频，会提示你改用 GIF。</p>
+      <button type="button" class="fold-toggle" aria-expanded="false"><span class="fold-label">查看说明</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <p class="gif-note fold-body">写好名字和祝福后点「保存 GIF 到相册」：GIF 和视频是同规格——横屏 1280×720，时长用下面同一档选择（6 / 8 / 10 秒），总时长同样是所选时长再加 2 秒：前面 2 秒同样是圣诞老人坐着麋鹿拉的雪橇从天上飞过、往下丢出礼物，礼物盒打开时金光散开，画面顺着光渐变到圣诞树祝福画面（不硬切）；后面就是放大铺满的圣诞树、全部挂件和你的名字祝福，和视频里录到的内容一样，只是 GIF 没有声音。帧率取每秒 5 帧、画面用了差分压缩，文件大小控制在微信能正常发送的范围内。生成就在手机本地完成，录的时候请等它录完，不要切走页面。生成后点下载按钮保存，或长按动图选「保存到相册」。要是动图生成失败，就点「保存图片到相册」，保存当前这棵树的静态图片（同样是横屏），一样带名字和祝福。</p>
+      <p class="gif-note fold-body">想要带声音的，先在上面选好视频时长（6 / 8 / 10 秒），再点「保存视频（带铃声）」：视频总时长是你选的时长再加 2 秒——开头先有 2 秒开场动画：圣诞老人坐着麋鹿拉的雪橇从天上飞过、往下丢出礼物，礼物盒打开时金光散开，画面顺着光渐变到圣诞树祝福画面（不硬切）；后面就是你选时长的圣诞树祝福，画面和 GIF 一样是 1280×720 横屏、带名字和祝福，树也是放大铺满的。声音是上面选好的铃声高潮段，从开场第一秒就响、四层伴奏一起录进去，循环铺满全程，视频在相册或微信里循环播放时铃声也跟着循环。录制就在手机本地完成，点开始后请等它录完，不要切走页面。生成后点下载按钮保存；iPhone 上下载只会存到「文件」，想直接存进相册就点视频下方的「分享保存到相册」，在分享面板里选「存储视频」即可，不用再经过微信或 QQ 中转；如果你的浏览器不支持网页录视频，会提示你改用 GIF。</p>
       <div class="gif-result" id="gifResult" hidden>
         <img id="gifPreview" alt="带名字和祝福的圣诞树动图预览" />
         <p class="gif-tip" id="gifTip">你的圣诞树 GIF 生成好了：点下面按钮下载，或长按上面的动图保存到手机相册。</p>
@@ -3172,6 +3221,19 @@
       desktopBtn.addEventListener('click', function(){ setLayout(true); });
       /* 打开页面时按屏幕宽度给个默认：大屏默认电脑端，小屏默认手机版，之后随时可点右上角切换 */
       if (window.innerWidth >= 1024) setLayout(true);
+
+      /* 长说明折叠（手机版默认收起）：点「查看说明」展开 / 收起紧跟其后的说明文字；
+         电脑端按钮本身不显示、说明照旧直接展示，这段逻辑在电脑端点不到、无影响 */
+      var foldToggles = document.querySelectorAll('.fold-toggle');
+      for (var fi = 0; fi < foldToggles.length; fi++){
+        (function(btn){
+          btn.addEventListener('click', function(){
+            var open = btn.getAttribute('aria-expanded') === 'true';
+            btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+            btn.querySelector('.fold-label').textContent = open ? '查看说明' : '收起说明';
+          });
+        })(foldToggles[fi]);
+      }
     })();
     </script>
   </body>
