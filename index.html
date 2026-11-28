@@ -209,8 +209,10 @@
         color:var(--gold); font-size:20px; line-height:1;
       }
       .step-btn:active{ background:#1a2f44; }
-      .step-val{ min-width:2.2ch; text-align:center; font-size:16px; font-weight:700; }
+      .step-val{ min-width:3ch; padding:0 4px; text-align:center; font-size:16px; font-weight:700; }
       .orn-add{ margin-left:auto; border-color:var(--gold-deep); color:var(--gold); font-weight:700; }
+      .orn-note{ font-size:13.5px; color:var(--ink-faint); line-height:1.7; margin:0 0 12px; }
+      .orn-note b{ color:var(--gold); font-weight:500; }
 
       /* ---------- Sections ---------- */
       .section{ max-width:880px; margin:0 auto; padding:34px 16px 8px; }
@@ -248,10 +250,23 @@
       .gif-btn:disabled{ opacity:.55; cursor:wait; }
       .gif-note{ font-size:13.5px; color:var(--ink-faint); line-height:1.7; margin:10px 0 0; }
       .gif-result{ margin-top:18px; text-align:center; }
-      .gif-result img{
+      .gif-result img, .gif-result video{
         width:min(100%, 320px); height:auto;
         border:1px solid rgba(233,196,118,.5); border-radius:var(--radius);
         background:#05090f;
+      }
+      .video-btn{
+        border:1px solid var(--red); border-radius:999px; padding:0 22px;
+        background:rgba(214,69,65,.14); color:#ffb3b0; font-weight:700; font-size:15px;
+      }
+      .video-btn:active{ transform:scale(.97); }
+      .video-btn:disabled{ opacity:.55; cursor:wait; }
+      .bell-row{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:14px; }
+      .bell-row label{ font-size:13px; color:var(--ink-faint); letter-spacing:.08em; }
+      .bell-row select{
+        flex:1 1 220px; min-height:2.75rem;
+        background:var(--panel); border:1px solid var(--panel-line); border-radius:10px;
+        color:var(--ink); padding:0 14px; font-size:16px; font-family:inherit;
       }
       .gif-result .gif-tip{ font-size:14px; color:var(--ink-dim); line-height:1.7; margin:12px 0 10px; }
       .gif-download{
@@ -370,6 +385,7 @@
           <span class="swatch-name" id="ornamentName">灯带 1 圈 · 彩球 14 个 · 小礼物 7 个</span>
         </div>
 
+        <p class="orn-note">备注：数量不限，想加多少都可以。下面只是建议范围 —— <b>建议灯带选 1–4 圈，彩球和小礼物选 1–20 个</b>，加太多树会显得挤，看着舒服最重要。</p>
         <div class="orn-grid">
           <div class="orn-item">
             <span class="orn-head">
@@ -445,9 +461,22 @@
         <button class="copy-btn" id="copyBtn" type="button">复制祝福卡文案</button>
         <button class="gif-btn" id="gifBtn" type="button">保存 GIF 到相册</button>
         <button class="png-btn" id="pngBtn" type="button">保存图片到相册</button>
+        <button class="video-btn" id="videoBtn" type="button">保存 3 秒视频（带铃声）</button>
         <span class="copy-status" id="copyStatus" role="status"></span>
       </div>
+      <div class="bell-row">
+        <label for="bellSelect">视频铃声（只取高潮段，循环播放）</label>
+        <select id="bellSelect" aria-label="选择视频铃声，只播放高潮部分并循环">
+          <option value="jingle" selected>铃儿响叮当 · 高潮段</option>
+          <option value="wish">圣诞祝福 We Wish You · 高潮段</option>
+          <option value="joy">普世欢腾 Joy to the World · 高潮段</option>
+          <option value="deck">装饰大厅 Fa La La · 高潮段</option>
+          <option value="silent">平安夜 Silent Night · 高潮段</option>
+        </select>
+        <span class="swatch-name">选好铃声再点上面「保存 3 秒视频」，铃声会录进视频里；点控制台「铃儿声」可以先试听当前选的这一段。</span>
+      </div>
       <p class="gif-note">写好名字和祝福后点「保存 GIF 到相册」：会把正在下雪、变色的整棵圣诞树连同你的名字和祝福录成一段约 2 秒、1080×1440 的高清循环动图，尺寸够大，发到微信里显示得更大、更清楚；帧数和压缩都控制过，文件不会大到发不出去。上下左右都留了边距，底部的彩球和小礼物不会被裁掉，生成就在手机本地完成，不用联网。生成后点下载按钮保存，或长按动图选「保存到相册」。要是动图生成失败，就点「保存图片到相册」，保存当前这棵树的静态图片，一样带名字和祝福。</p>
+      <p class="gif-note">想要带声音的，点「保存 3 秒视频（带铃声）」：会录一段正好 3 秒的视频，画面和 GIF 一样带名字和祝福，声音是上面选好的铃声高潮段——只截高潮那几句、循环铺满 3 秒，视频在相册或微信里循环播放时铃声也跟着循环。录制就在手机本地完成，点开始后请等它录完 3 秒，不要切走页面。生成后点下载按钮保存到相册；如果你的浏览器不支持网页录视频，会提示你改用 GIF。</p>
       <div class="gif-result" id="gifResult" hidden>
         <img id="gifPreview" alt="带名字和祝福的圣诞树动图预览" />
         <p class="gif-tip">你的圣诞树 GIF 生成好了：点下面按钮下载，或长按上面的动图保存到手机相册。</p>
@@ -457,6 +486,11 @@
         <img id="pngPreview" alt="带名字和祝福的圣诞树静态图片预览" />
         <p class="gif-tip">你的圣诞树图片生成好了：点下面按钮下载，或长按上面的图片选「保存到相册」。</p>
         <a class="gif-download" id="pngDownload" href="#" download="圣诞树祝福.png">下载图片</a>
+      </div>
+      <div class="gif-result" id="videoResult" hidden>
+        <video id="videoPreview" controls loop playsinline aria-label="带铃声的圣诞树祝福视频预览"></video>
+        <p class="gif-tip" id="videoTip">你的 3 秒视频生成好了（带铃声）：点下面按钮下载保存到相册，发到微信里点开就能听见铃声。</p>
+        <a class="gif-download" id="videoDownload" href="#" download="圣诞树祝福视频.mp4">下载视频</a>
       </div>
     </section>
 
@@ -925,9 +959,8 @@
       var countLights = document.getElementById('countLights');
       var countBall = document.getElementById('countBall');
       var countGift = document.getElementById('countGift');
-      /* 每种挂件“这次加几个”的选择：灯带 1–4 圈，彩球 / 小礼物 1–20 个 */
+      /* 每种挂件“这次加几个”的选择：数量不限，多少都可以（建议灯带 1–4 圈、彩球/小礼物 1–20 个，见上方备注） */
       var addQty = { lights:1, ball:1, gift:1 };
-      var ADD_QTY_MAX = { lights:4, ball:20, gift:20 };
       var qtyEls = {
         lights: document.getElementById('qtyLights'),
         ball: document.getElementById('qtyBall'),
@@ -937,7 +970,7 @@
         btn.addEventListener('click', function(){
           var key = btn.getAttribute('data-qty');
           var delta = parseInt(btn.getAttribute('data-step'), 10);
-          addQty[key] = Math.max(1, Math.min(ADD_QTY_MAX[key], addQty[key] + delta));
+          addQty[key] = Math.max(1, addQty[key] + delta);
           qtyEls[key].textContent = addQty[key];
         });
       });
@@ -975,12 +1008,9 @@
         renderOrnamentLabel(null);
       });
       addLightsBtn.addEventListener('click', function(){
-        var room = 4 - lightStrands;
-        if (room <= 0){ renderOrnamentLabel('灯带最多绕 4 圈'); return; }
-        var addL = Math.min(addQty.lights, room);
-        lightStrands += addL;
+        lightStrands += addQty.lights;
         ensureOrnamentsVisible();
-        renderOrnamentLabel('刚绕上 ' + addL + ' 圈灯带' + (addL < addQty.lights ? '，灯带最多 4 圈' : ''));
+        renderOrnamentLabel('刚绕上 ' + addQty.lights + ' 圈灯带');
         ornamentBurst();
       });
       addBallBtn.addEventListener('click', function(){
@@ -1150,14 +1180,14 @@
         if (line) lines.push(line);
         return lines;
       }
-      function drawGifFrame(octx){
-        var S = GIF_W / 720; /* 相对 720×960 基准的缩放比，布局数值都按它等比放大 */
-        var grad = octx.createLinearGradient(0, 0, 0, GIF_H);
+      function drawCardFrame(octx, FW, FH){
+        var S = FW / 720; /* 相对 720×960 基准的缩放比，布局数值都按它等比放大 */
+        var grad = octx.createLinearGradient(0, 0, 0, FH);
         grad.addColorStop(0, '#04070c');
         grad.addColorStop(0.78, '#08131f');
         grad.addColorStop(1, '#071510');
         octx.fillStyle = grad;
-        octx.fillRect(0, 0, GIF_W, GIF_H);
+        octx.fillRect(0, 0, FW, FH);
 
         octx.textAlign = 'center';
         octx.textBaseline = 'alphabetic';
@@ -1165,12 +1195,12 @@
         octx.shadowBlur = 24 * S;
         octx.fillStyle = '#e9c476';
         octx.font = (78 * S) + 'px "Great Vibes", cursive';
-        octx.fillText('Merry Christmas', GIF_W / 2, 108 * S);
+        octx.fillText('Merry Christmas', FW / 2, 108 * S);
         octx.shadowBlur = 0;
 
         /* 把舞台画布按 contain 方式完整放进中间区域：整棵树（含树顶星星、
            树干和底部彩球/小礼物）全部拍进去，不裁切，四周留出边距 */
-        var dx = 36 * S, dy = 132 * S, dw = GIF_W - 72 * S, dh = 624 * S;
+        var dx = 36 * S, dy = 132 * S, dw = FW - 72 * S, dh = 624 * S;
         var sw = canvas.width, sh = canvas.height;
         var scale = Math.min(dw / sw, dh / sh);
         var rw = sw * scale, rh = sh * scale;
@@ -1183,17 +1213,18 @@
         var text = (to ? '送给 ' + to + '：' : '') + currentWish() + (from ? ' —— ' + from : '');
         octx.fillStyle = '#eef4f8';
         octx.font = (30 * S) + 'px "Noto Serif SC", serif';
-        var lines = wrapLines(octx, text, GIF_W - 108 * S).slice(0, 3);
+        var lines = wrapLines(octx, text, FW - 108 * S).slice(0, 3);
         var y = 824 * S;
         for (var li = 0; li < lines.length; li++){
-          octx.fillText(lines[li], GIF_W / 2, y);
+          octx.fillText(lines[li], FW / 2, y);
           y += 46 * S;
         }
 
         octx.strokeStyle = 'rgba(233,196,118,.45)';
         octx.lineWidth = 3 * S;
-        octx.strokeRect(10 * S, 10 * S, GIF_W - 20 * S, GIF_H - 20 * S);
+        octx.strokeRect(10 * S, 10 * S, FW - 20 * S, FH - 20 * S);
       }
+      function drawGifFrame(octx){ drawCardFrame(octx, GIF_W, GIF_H); }
 
       /* ===== 内嵌 GIF 编码器（纯本地代码，无外部组件、不用联网） =====
          固定 256 色（3-3-2）调色板 + GIF LZW 压缩 + GIF89a 组装。
@@ -1345,6 +1376,7 @@
       gifBtn.addEventListener('click', function(){
         gifBtn.disabled = true;
         pngBtn.disabled = true;
+        if (videoBtn) videoBtn.disabled = true;
         gifResult.hidden = true;
         copyStatus.textContent = '正在录制圣诞树…';
         var off = document.createElement('canvas');
@@ -1358,6 +1390,7 @@
         function fail(e){
           gifBtn.disabled = false;
           pngBtn.disabled = false;
+          if (videoBtn) videoBtn.disabled = false;
           saveStaticImage(true);
         }
         function capture(){
@@ -1377,6 +1410,7 @@
             }, function(blob){
               gifBtn.disabled = false;
               pngBtn.disabled = false;
+              if (videoBtn) videoBtn.disabled = false;
               if (!blob || !blob.size){ fail(new Error('empty gif')); return; }
               if (gifObjectUrl) URL.revokeObjectURL(gifObjectUrl);
               gifObjectUrl = URL.createObjectURL(blob);
@@ -1391,28 +1425,67 @@
         capture();
       });
 
-      /* ============ 铃儿声（Web Audio 合成铃铛版 Jingle Bells） ============ */
+      /* ============ 铃声：多种可选，只取高潮段循环播放（Web Audio 合成铃铛） ============ */
       var audioCtx = null, musicOn = false, musicTimer = null, noteIdx = 0;
       var musicBtn = document.getElementById('musicBtn');
-      // Jingle Bells 副歌：[音高Hz, 拍数]，0 = 休止
-      var MELODY = [
-        [329.63,1],[329.63,1],[329.63,2],[329.63,1],[329.63,1],[329.63,2],
-        [329.63,1],[392,1],[261.63,1.5],[293.66,0.5],[329.63,4],
-        [349.23,1],[349.23,1],[349.23,1.5],[349.23,0.5],[349.23,1],[329.63,1],[329.63,1],[329.63,0.5],[329.63,0.5],
-        [329.63,1],[293.66,1],[329.63,1],[293.66,2],[392,2],
-        [329.63,1],[329.63,1],[329.63,2],[329.63,1],[329.63,1],[329.63,2],
-        [329.63,1],[392,1],[261.63,1.5],[293.66,0.5],[329.63,4],
-        [349.23,1],[349.23,1],[349.23,1.5],[349.23,0.5],[349.23,1],[329.63,1],[329.63,1],[329.63,0.5],[329.63,0.5],
-        [392,1],[392,1],[349.23,1],[293.66,1],[261.63,4],[0,2]
-      ];
+      var bellSelect = document.getElementById('bellSelect');
+      /* 每种铃声只保留最热闹的高潮一句/副歌段：[音高Hz, 拍数]，0 = 休止。播放与录视频时都只循环这一段，不播全曲。 */
+      var BELL_MELODIES = {
+        /* 铃儿响叮当：副歌 "Jingle bells, jingle bells, jingle all the way" */
+        jingle: [
+          [329.63,1],[329.63,1],[329.63,2],[329.63,1],[329.63,1],[329.63,2],
+          [329.63,1],[392,1],[261.63,1.5],[293.66,0.5],[329.63,3],[0,1],
+          [349.23,1],[349.23,1],[349.23,1],[349.23,1],[329.63,1],[329.63,1],[329.63,0.5],[329.63,0.5],
+          [329.63,1],[293.66,1],[329.63,1],[293.66,2],[392,2],[0,1]
+        ],
+        /* 圣诞祝福：副歌 "We wish you a merry Christmas" */
+        wish: [
+          [392,1],[523.25,1],[523.25,0.5],[587.33,0.5],[523.25,0.5],[493.88,0.5],[440,2],
+          [440,1],[587.33,1],[587.33,0.5],[659.25,0.5],[587.33,0.5],[523.25,0.5],[493.88,2],
+          [392,1],[659.25,1],[659.25,0.5],[698.46,0.5],[659.25,0.5],[587.33,0.5],[523.25,1],[493.88,1],[392,2],[0,1]
+        ],
+        /* 普世欢腾：开头高潮 "Joy to the world" 下行旋律 */
+        joy: [
+          [523.25,2],[493.88,1],[440,1],[392,2],[349.23,1],[329.63,1],
+          [293.66,1.5],[261.63,2.5],[293.66,1],[329.63,1],[349.23,1.5],[329.63,0.5],[329.63,2],
+          [329.63,1],[349.23,1],[392,1],[440,1],[493.88,0.5],[523.25,0.5],[493.88,1],[440,1],[392,2],[0,1]
+        ],
+        /* 装饰大厅：高潮 "Fa la la la la, la la la la" */
+        deck: [
+          [523.25,1],[493.88,1],[440,1],[392,1],[440,1],[493.88,1],[440,1],[392,1],
+          [349.23,1],[392,1],[440,1],[392,1],[440,0.5],[493.88,0.5],[523.25,1],[440,1],
+          [493.88,1],[440,1],[392,1],[349.23,1],[329.63,1],[349.23,1],[293.66,2],[0,1]
+        ],
+        /* 平安夜：高潮 "Silent night, holy night" */
+        silent: [
+          [392,1.5],[440,0.5],[392,1],[329.63,3],[392,1.5],[440,0.5],[392,1],[329.63,3],
+          [587.33,2],[587.33,1],[493.88,3],[523.25,2],[523.25,1],[329.63,3],
+          [440,2],[440,1],[523.25,1.5],[493.88,0.5],[440,1],[392,1.5],[440,0.5],[392,1],[329.63,3],[0,1]
+        ]
+      };
       var BEAT = 0.42;
-      function bell(freq, when, dur){
+      function currentMelody(){
+        return BELL_MELODIES[bellSelect ? bellSelect.value : 'jingle'] || BELL_MELODIES.jingle;
+      }
+      function ensureAudio(){
+        if (!audioCtx){
+          var AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return false;
+          audioCtx = new AC();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        return true;
+      }
+      /* extraDest：录视频时把铃声同时送进录制流；不传则只从扬声器播 */
+      function bell(freq, when, dur, extraDest){
+        if (!audioCtx) return;
         var t = audioCtx.currentTime + when;
         var gain = audioCtx.createGain();
         gain.gain.setValueAtTime(0.0001, t);
         gain.gain.exponentialRampToValueAtTime(0.22, t + 0.012);
         gain.gain.exponentialRampToValueAtTime(0.0001, t + Math.max(dur, 0.7));
         gain.connect(audioCtx.destination);
+        if (extraDest) gain.connect(extraDest);
         [1, 2.76, 5.4].forEach(function(mult, i){
           var osc = audioCtx.createOscillator();
           osc.type = 'sine';
@@ -1425,24 +1498,163 @@
       }
       function scheduleStep(){
         if (!musicOn) return;
-        var item = MELODY[noteIdx % MELODY.length];
+        var melody = currentMelody();
+        var item = melody[noteIdx % melody.length];
         noteIdx++;
-        if (item[0] > 0) bell(item[0], 0, item[1] * BEAT);
+        if (item[0] > 0) bell(item[0], 0, item[1] * BEAT, null);
         musicTimer = setTimeout(scheduleStep, item[1] * BEAT * 1000);
       }
+      function stopMusic(){
+        musicOn = false;
+        clearTimeout(musicTimer);
+        musicBtn.classList.remove('on');
+        musicBtn.setAttribute('aria-pressed', 'false');
+      }
+      if (bellSelect){
+        bellSelect.addEventListener('change', function(){
+          noteIdx = 0;
+          if (musicOn){ clearTimeout(musicTimer); scheduleStep(); }
+        });
+      }
       musicBtn.addEventListener('click', function(){
-        if (!audioCtx){
-          var AC = window.AudioContext || window.webkitAudioContext;
-          if (!AC){ copyStatus.textContent = ''; return; }
-          audioCtx = new AC();
-        }
-        if (audioCtx.state === 'suspended') audioCtx.resume();
+        if (!ensureAudio()){ copyStatus.textContent = '这个浏览器不支持播放铃声。'; return; }
         musicOn = !musicOn;
         musicBtn.classList.toggle('on', musicOn);
         musicBtn.setAttribute('aria-pressed', musicOn ? 'true' : 'false');
         if (musicOn){ noteIdx = 0; scheduleStep(); }
         else { clearTimeout(musicTimer); }
       });
+
+      /* ============ 保存 3 秒视频：画面 + 铃声高潮段一起录（MediaRecorder，纯本地） ============ */
+      var videoBtn = document.getElementById('videoBtn');
+      var videoResult = document.getElementById('videoResult');
+      var videoPreview = document.getElementById('videoPreview');
+      var videoDownload = document.getElementById('videoDownload');
+      var videoTip = document.getElementById('videoTip');
+      var VID_W = 720, VID_H = 960, VID_MS = 3000;
+      var videoObjectUrl = null;
+      function pickVideoMime(){
+        if (!window.MediaRecorder || !MediaRecorder.isTypeSupported) return '';
+        var candidates = [
+          'video/mp4;codecs="avc1.640028,mp4a.40.2"',
+          'video/mp4',
+          'video/webm;codecs=vp9,opus',
+          'video/webm;codecs=vp8,opus',
+          'video/webm'
+        ];
+        for (var i = 0; i < candidates.length; i++){
+          try { if (MediaRecorder.isTypeSupported(candidates[i])) return candidates[i]; } catch (e) {}
+        }
+        return '';
+      }
+      /* 把当前铃声的高潮段按循环方式排满 durationSec 秒，送进录制流（同时从扬声器播出来让用户听见进度） */
+      function scheduleClimaxLoop(dest, durationSec){
+        var melody = currentMelody();
+        var beat = 0.30; /* 视频里节奏稍快，保证 3 秒内能听清高潮句并至少循环一次开头 */
+        var offset = 0.05, idx2 = 0, guard = 0;
+        while (offset < durationSec && guard < 200){
+          var item = melody[idx2 % melody.length];
+          idx2++; guard++;
+          var dur = item[1] * beat;
+          if (item[0] > 0) bell(item[0], offset, dur, dest);
+          offset += dur;
+          /* 一整段高潮播完后从头再来，实现循环 */
+          if (idx2 % melody.length === 0) offset += 0.08;
+        }
+      }
+      if (videoBtn){
+        videoBtn.addEventListener('click', function(){
+          if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream){
+            copyStatus.textContent = '当前浏览器不支持网页录视频，请改用「保存 GIF 到相册」，或换 Safari / Chrome 打开再试。';
+            return;
+          }
+          if (!ensureAudio()){
+            copyStatus.textContent = '当前浏览器不支持录制铃声，请改用 GIF。';
+            return;
+          }
+          var mime = pickVideoMime();
+          if (!mime){
+            copyStatus.textContent = '当前浏览器不支持这种视频格式的录制，请改用 GIF，或换 Safari / Chrome 再试。';
+            return;
+          }
+          stopMusic();
+          videoBtn.disabled = true; gifBtn.disabled = true; pngBtn.disabled = true;
+          videoResult.hidden = true;
+          copyStatus.textContent = '正在录制 3 秒视频…别切走页面，铃声正在录进去。';
+
+          var vcanvas = document.createElement('canvas');
+          vcanvas.width = VID_W; vcanvas.height = VID_H;
+          var vctx = vcanvas.getContext('2d');
+          drawCardFrame(vctx, VID_W, VID_H);
+
+          var audioDest = null;
+          try { audioDest = audioCtx.createMediaStreamDestination(); } catch (e) { audioDest = null; }
+          var videoStream = vcanvas.captureStream(30);
+          var tracks = videoStream.getVideoTracks().slice();
+          if (audioDest && audioDest.stream.getAudioTracks().length) tracks = tracks.concat(audioDest.stream.getAudioTracks());
+          var combined = new MediaStream(tracks);
+
+          var chunks = [];
+          var recorder = null;
+          try {
+            recorder = new MediaRecorder(combined, { mimeType: mime, videoBitsPerSecond: 6000000, audioBitsPerSecond: 128000 });
+          } catch (e) {
+            try { recorder = new MediaRecorder(combined, { mimeType: mime }); }
+            catch (e2) {
+              videoBtn.disabled = false; gifBtn.disabled = false; pngBtn.disabled = false;
+              copyStatus.textContent = '视频录制启动失败，请改用 GIF。';
+              return;
+            }
+          }
+          recorder.ondataavailable = function(ev){ if (ev.data && ev.data.size) chunks.push(ev.data); };
+          recorder.onerror = function(){
+            videoBtn.disabled = false; gifBtn.disabled = false; pngBtn.disabled = false;
+            copyStatus.textContent = '视频录制失败，请改用 GIF。';
+          };
+          recorder.onstop = function(){
+            videoBtn.disabled = false; gifBtn.disabled = false; pngBtn.disabled = false;
+            var isMp4 = mime.indexOf('mp4') !== -1;
+            var blob = new Blob(chunks, { type: isMp4 ? 'video/mp4' : 'video/webm' });
+            if (!blob.size){
+              copyStatus.textContent = '视频没录成功，请再试一次，或改用 GIF。';
+              return;
+            }
+            if (videoObjectUrl) URL.revokeObjectURL(videoObjectUrl);
+            videoObjectUrl = URL.createObjectURL(blob);
+            videoPreview.src = videoObjectUrl;
+            videoDownload.href = videoObjectUrl;
+            var ext = isMp4 ? 'mp4' : 'webm';
+            videoDownload.setAttribute('download', '圣诞树祝福视频.' + ext);
+            videoTip.textContent = isMp4
+              ? '你的 3 秒视频生成好了（带铃声，高潮段循环）：点下面按钮下载保存到相册，发到微信里点开就能听见铃声。'
+              : '你的 3 秒视频生成好了（带铃声，高潮段循环）：当前浏览器录的是 WebM 格式，点下面按钮下载；发微信前如果打不开，建议用手机自带浏览器打开本页再录一次，会生成 MP4。';
+            videoResult.hidden = false;
+            copyStatus.textContent = '视频生成好了，下载就能存到相册。';
+            videoResult.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            try { var pp = videoPreview.play(); if (pp && pp.catch) pp.catch(function(){}); } catch (e) {}
+          };
+
+          /* 先排铃声，再开录，保证第一声就录进去 */
+          if (audioDest) scheduleClimaxLoop(audioDest, VID_MS / 1000 + 0.4);
+          var startedAt = performance.now();
+          var rafId = 0;
+          function drawLoop(){
+            drawCardFrame(vctx, VID_W, VID_H);
+            if (performance.now() - startedAt < VID_MS + 120) rafId = requestAnimationFrame(drawLoop);
+          }
+          try { recorder.start(200); } catch (e) {
+            videoBtn.disabled = false; gifBtn.disabled = false; pngBtn.disabled = false;
+            copyStatus.textContent = '视频录制启动失败，请改用 GIF。';
+            return;
+          }
+          drawLoop();
+          setTimeout(function(){
+            cancelAnimationFrame(rafId);
+            if (recorder.state !== 'inactive') recorder.stop();
+            videoStream.getTracks().forEach(function(tr){ tr.stop(); });
+          }, VID_MS);
+        });
+      }
     })();
     </script>
   </body>
