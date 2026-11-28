@@ -68,7 +68,14 @@
         font-size:clamp(15px, 4vw, 19px);
         color:var(--ink);
         min-height:1.6em;
+        /* 正式书面排版：左对齐、行距拉开，送给行/正文/落款分行（结构见下面三类） */
+        text-align:left;
+        line-height:2;
       }
+      .greeting-line .greet-to{ display:block; }
+      .greeting-line .greet-clause{ display:block; }
+      .greeting-line .greet-first{ text-indent:2em; }
+      .greeting-line .greet-sign{ display:block; text-align:right; color:var(--ink-dim); font-size:.86em; }
       .greeting-line .to-name{ color:var(--gold); font-weight:700; }
       .greeting-line .from-name{ color:var(--ink-dim); font-size:.86em; }
       .countdown-chip{
@@ -215,6 +222,13 @@
       }
       .step-btn:active{ background:#1a2f44; }
       .step-val{ min-width:3ch; padding:0 4px; text-align:center; font-size:16px; font-weight:700; }
+      input.step-val{
+        width:4.5ch; border:0; background:transparent; color:var(--ink);
+        font:inherit; font-size:16px; font-weight:700; text-align:center;
+        padding:6px 2px; -moz-appearance:textfield; appearance:textfield;
+      }
+      input.step-val::-webkit-outer-spin-button, input.step-val::-webkit-inner-spin-button{ -webkit-appearance:none; margin:0; }
+      input.step-val:focus{ outline:none; background:rgba(233,196,118,.12); border-radius:6px; }
       .orn-add{ margin-left:auto; border-color:var(--gold-deep); color:var(--gold); font-weight:700; }
       .orn-note{ font-size:13.5px; color:var(--ink-faint); line-height:1.7; margin:0 0 12px; }
       .orn-note b{ color:var(--gold); font-weight:500; }
@@ -435,7 +449,7 @@
           <button class="wish-close" id="wishClose" type="button">收好了</button>
         </div>
 
-        <p class="stage-hint">点一点 <b>树身</b> 爆金光 · 点 <b>树顶星星</b> 许愿 · 往下有 <b>拆礼物</b></p>
+        <p class="stage-hint">点一点 <b>树身</b> 爆金光 · 点 <b>树顶挂件</b> 许愿 · 往下有 <b>拆礼物</b></p>
       </div>
     </div>
 
@@ -497,6 +511,16 @@
         </div>
 
         <div class="dock-row">
+          <span class="dock-label">树顶挂件</span>
+          <button class="action-btn topper-btn" type="button" data-topper="ginger" aria-pressed="false">姜饼人</button>
+          <button class="action-btn topper-btn" type="button" data-topper="ball" aria-pressed="false">彩球</button>
+          <button class="action-btn topper-btn on" type="button" data-topper="star" aria-pressed="true">星星</button>
+          <button class="action-btn topper-btn" type="button" data-topper="gift" aria-pressed="false">礼物</button>
+          <button class="action-btn topper-btn" type="button" data-topper="heart" aria-pressed="false">爱心</button>
+          <span class="swatch-name" id="topperName">树顶：星星</span>
+        </div>
+
+        <div class="dock-row">
           <span class="dock-label">挂件</span>
           <button class="action-btn on" id="ornamentBtn" type="button" aria-pressed="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="5"/><path d="M12 9V5M9 5h6"/></svg>
@@ -509,19 +533,19 @@
           <span class="swatch-name" id="ornamentName">灯带 1 圈 · 彩球 14 个 · 小礼物 7 个</span>
         </div>
 
-        <p class="orn-note">备注：数量不限，想加多少都可以。下面只是建议范围 —— <b>建议灯带选 1–4 圈，彩球和小礼物选 1–20 个</b>，加太多树会显得挤，看着舒服最重要。</p>
+        <p class="orn-note">备注：数量不限，想加多少都可以，中间的数字框点一下就能直接输入。下面只是建议范围 —— <b>建议灯带选 1–4 圈，其余每种挂件选 1–20 个</b>，加太多树会显得挤，看着舒服最重要。</p>
         <div class="orn-grid">
           <div class="orn-item">
             <span class="orn-head">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5c3 3 13 3 16 0M5 12c3.5 3 10.5 3 14 0M7 19c3 2.4 7 2.4 10 0"/><circle cx="8" cy="7.6" r="1.3" fill="currentColor" stroke="none"/><circle cx="15" cy="14.6" r="1.3" fill="currentColor" stroke="none"/></svg>
-              <span class="orn-text"><span class="orn-name">环绕灯带</span><span class="orn-count" id="countLights">当前 1 圈</span></span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5.4" r="2.7"/><path d="M12 8.5v4.5M6.8 10.8h10.4M9.6 13l-2.1 6.5M14.4 13l2.1 6.5"/></svg>
+              <span class="orn-text"><span class="orn-name">姜饼人</span><span class="orn-count" id="countGinger">当前 0 个</span></span>
             </span>
-            <span class="stepper" role="group" aria-label="这次加几圈灯带">
-              <button class="step-btn" type="button" data-qty="lights" data-step="-1" aria-label="灯带数量减一">−</button>
-              <span class="step-val" id="qtyLights">1</span>
-              <button class="step-btn" type="button" data-qty="lights" data-step="1" aria-label="灯带数量加一">+</button>
+            <span class="stepper" role="group" aria-label="这次加几个姜饼人">
+              <button class="step-btn" type="button" data-qty="ginger" data-step="-1" aria-label="姜饼人数量减一">−</button>
+              <input class="step-val" id="qtyGinger" type="number" inputmode="numeric" min="1" step="1" value="1" aria-label="这次加几个姜饼人，可直接输入数字" />
+              <button class="step-btn" type="button" data-qty="ginger" data-step="1" aria-label="姜饼人数量加一">+</button>
             </span>
-            <button class="action-btn orn-add" id="addLightsBtn" type="button">添加</button>
+            <button class="action-btn orn-add" type="button" data-add="ginger">添加</button>
           </div>
 
           <div class="orn-item">
@@ -531,10 +555,23 @@
             </span>
             <span class="stepper" role="group" aria-label="这次加几颗彩球">
               <button class="step-btn" type="button" data-qty="ball" data-step="-1" aria-label="彩球数量减一">−</button>
-              <span class="step-val" id="qtyBall">1</span>
+              <input class="step-val" id="qtyBall" type="number" inputmode="numeric" min="1" step="1" value="1" aria-label="这次加几颗彩球，可直接输入数字" />
               <button class="step-btn" type="button" data-qty="ball" data-step="1" aria-label="彩球数量加一">+</button>
             </span>
-            <button class="action-btn orn-add" id="addBallBtn" type="button">添加</button>
+            <button class="action-btn orn-add" type="button" data-add="ball">添加</button>
+          </div>
+
+          <div class="orn-item">
+            <span class="orn-head">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6l2.5 5.3 5.8.6-4.3 3.9 1.2 5.7L12 16.2l-5.2 2.9L8 13.4 3.7 9.5l5.8-.6z"/></svg>
+              <span class="orn-text"><span class="orn-name">星星</span><span class="orn-count" id="countStar">当前 0 个</span></span>
+            </span>
+            <span class="stepper" role="group" aria-label="这次加几颗星星">
+              <button class="step-btn" type="button" data-qty="star" data-step="-1" aria-label="星星数量减一">−</button>
+              <input class="step-val" id="qtyStar" type="number" inputmode="numeric" min="1" step="1" value="1" aria-label="这次加几颗星星，可直接输入数字" />
+              <button class="step-btn" type="button" data-qty="star" data-step="1" aria-label="星星数量加一">+</button>
+            </span>
+            <button class="action-btn orn-add" type="button" data-add="star">添加</button>
           </div>
 
           <div class="orn-item">
@@ -544,10 +581,75 @@
             </span>
             <span class="stepper" role="group" aria-label="这次加几个小礼物">
               <button class="step-btn" type="button" data-qty="gift" data-step="-1" aria-label="小礼物数量减一">−</button>
-              <span class="step-val" id="qtyGift">1</span>
+              <input class="step-val" id="qtyGift" type="number" inputmode="numeric" min="1" step="1" value="1" aria-label="这次加几个小礼物，可直接输入数字" />
               <button class="step-btn" type="button" data-qty="gift" data-step="1" aria-label="小礼物数量加一">+</button>
             </span>
-            <button class="action-btn orn-add" id="addGiftBtn" type="button">添加</button>
+            <button class="action-btn orn-add" type="button" data-add="gift">添加</button>
+          </div>
+
+          <div class="orn-item">
+            <span class="orn-head">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.2S4 15.4 4 10.2C4 7.3 6.1 5.4 8.4 5.4c1.5 0 2.9.8 3.6 2 .7-1.2 2.1-2 3.6-2 2.3 0 4.4 1.9 4.4 4.8 0 5.2-8 10-8 10z"/></svg>
+              <span class="orn-text"><span class="orn-name">爱心</span><span class="orn-count" id="countHeart">当前 0 个</span></span>
+            </span>
+            <span class="stepper" role="group" aria-label="这次加几颗爱心">
+              <button class="step-btn" type="button" data-qty="heart" data-step="-1" aria-label="爱心数量减一">−</button>
+              <input class="step-val" id="qtyHeart" type="number" inputmode="numeric" min="1" step="1" value="1" aria-label="这次加几颗爱心，可直接输入数字" />
+              <button class="step-btn" type="button" data-qty="heart" data-step="1" aria-label="爱心数量加一">+</button>
+            </span>
+            <button class="action-btn orn-add" type="button" data-add="heart">添加</button>
+          </div>
+
+          <div class="orn-item">
+            <span class="orn-head">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5c3 3 13 3 16 0M5 12c3.5 3 10.5 3 14 0M7 19c3 2.4 7 2.4 10 0"/><circle cx="8" cy="7.6" r="1.3" fill="currentColor" stroke="none"/><circle cx="15" cy="14.6" r="1.3" fill="currentColor" stroke="none"/></svg>
+              <span class="orn-text"><span class="orn-name">环绕灯带</span><span class="orn-count" id="countLights">当前 1 圈</span></span>
+            </span>
+            <span class="stepper" role="group" aria-label="这次加几圈灯带">
+              <button class="step-btn" type="button" data-qty="lights" data-step="-1" aria-label="灯带数量减一">−</button>
+              <input class="step-val" id="qtyLights" type="number" inputmode="numeric" min="1" step="1" value="1" aria-label="这次加几圈灯带，可直接输入数字" />
+              <button class="step-btn" type="button" data-qty="lights" data-step="1" aria-label="灯带数量加一">+</button>
+            </span>
+            <button class="action-btn orn-add" type="button" data-add="lights">添加</button>
+          </div>
+
+          <div class="orn-item">
+            <span class="orn-head">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.2 10C6.8 7.6 6.6 5 7.4 3.2M15.8 10c1.4-2.4 1.6-5 .8-6.8"/><circle cx="12" cy="14.5" r="5.6"/><circle cx="12" cy="16.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+              <span class="orn-text"><span class="orn-name">小麋鹿</span><span class="orn-count" id="countDeer">当前 0 个</span></span>
+            </span>
+            <span class="stepper" role="group" aria-label="这次加几只小麋鹿">
+              <button class="step-btn" type="button" data-qty="deer" data-step="-1" aria-label="小麋鹿数量减一">−</button>
+              <input class="step-val" id="qtyDeer" type="number" inputmode="numeric" min="1" step="1" value="1" aria-label="这次加几只小麋鹿，可直接输入数字" />
+              <button class="step-btn" type="button" data-qty="deer" data-step="1" aria-label="小麋鹿数量加一">+</button>
+            </span>
+            <button class="action-btn orn-add" type="button" data-add="deer">添加</button>
+          </div>
+
+          <div class="orn-item">
+            <span class="orn-head">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.2 10.2C7.6 6.6 10 4.6 13 4.4c2 .8 3.4 2.4 3.8 4.4"/><circle cx="12" cy="14.8" r="5.2"/><path d="M9 19.4c.9 1 2 1.5 3 1.5s2.1-.5 3-1.5"/></svg>
+              <span class="orn-text"><span class="orn-name">小圣诞老人</span><span class="orn-count" id="countSanta">当前 0 个</span></span>
+            </span>
+            <span class="stepper" role="group" aria-label="这次加几个小圣诞老人">
+              <button class="step-btn" type="button" data-qty="santa" data-step="-1" aria-label="小圣诞老人数量减一">−</button>
+              <input class="step-val" id="qtySanta" type="number" inputmode="numeric" min="1" step="1" value="1" aria-label="这次加几个小圣诞老人，可直接输入数字" />
+              <button class="step-btn" type="button" data-qty="santa" data-step="1" aria-label="小圣诞老人数量加一">+</button>
+            </span>
+            <button class="action-btn orn-add" type="button" data-add="santa">添加</button>
+          </div>
+
+          <div class="orn-item">
+            <span class="orn-head">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.2 14.8C6.8 9.6 9.8 6.4 14.5 5.4c1.9 1.3 2.9 3.4 3.1 5.6"/><circle cx="17.6" cy="5.6" r="1.9"/><rect x="4.4" y="14.8" width="15.2" height="3.8" rx="1.9"/></svg>
+              <span class="orn-text"><span class="orn-name">小圣诞帽</span><span class="orn-count" id="countHat">当前 0 个</span></span>
+            </span>
+            <span class="stepper" role="group" aria-label="这次加几顶小圣诞帽">
+              <button class="step-btn" type="button" data-qty="hat" data-step="-1" aria-label="小圣诞帽数量减一">−</button>
+              <input class="step-val" id="qtyHat" type="number" inputmode="numeric" min="1" step="1" value="1" aria-label="这次加几顶小圣诞帽，可直接输入数字" />
+              <button class="step-btn" type="button" data-qty="hat" data-step="1" aria-label="小圣诞帽数量加一">+</button>
+            </span>
+            <button class="action-btn orn-add" type="button" data-add="hat">添加</button>
           </div>
         </div>
       </div>
@@ -699,7 +801,9 @@
       var glowKey = 'mid';
       var glowFactor = 1;
       var ornamentsVisible = true;
-      /* 挂件只有三种：环绕圣诞树的灯带（lightStrands = 圈数）+ 随机挂的彩球 / 小礼物（hangTypes 按顺序保留类型） */
+      /* 树顶挂件：五选一（ginger 姜饼人 / ball 彩球 / star 星星 / gift 礼物 / heart 爱心），默认星星，换造型、调亮光都不重置 */
+      var topperKey = 'star';
+      /* 挂件九种：环绕圣诞树的灯带（lightStrands = 圈数）+ 八种随机悬挂挂件（hangTypes 按顺序保留类型） */
       var lightStrands = 1;
       var hangTypes = [];
       for (var di = 0; di < 14; di++) hangTypes.push('ball');
@@ -805,7 +909,7 @@
             huePick: rand()
           });
         }
-        /* 悬挂挂件：只有彩球和小礼物，类型与数量按 hangTypes 保留，位置按当前造型重新安排；尺寸放大、更突出 */
+        /* 悬挂挂件：八种，类型与数量按 hangTypes 保留，位置按当前造型重新安排；尺寸放大、更突出 */
         var ornColors = ['#ff5a52','#ffd34d','#6ec3ff','#ff9de2','#b8ff9d','#ffffff'];
         for (var j = 0; j < hangTypes.length; j++){
           var oc = shapeCoord();
@@ -820,6 +924,136 @@
             phase: rand() * Math.PI * 2
           });
         }
+      }
+      /* ============ 挂件图形画法（页面画布与录制画面共用）：以 (0,0) 为中心、u 为单位大小，
+         八种都画成一眼能认出的样子：姜饼人有头身手脚和糖霜纽扣、麋鹿有鹿角和红鼻子、
+         圣诞老人有红帽白胡子、圣诞帽有白边和绒球 ============ */
+      var SHAPE_GLOW = {
+        star:'rgba(255,183,49,.9)', ball:'rgba(255,90,82,.9)', gift:'rgba(255,211,77,.9)',
+        heart:'rgba(255,95,126,.9)', ginger:'rgba(224,154,78,.9)', deer:'rgba(217,160,90,.9)',
+        santa:'rgba(255,107,94,.9)', hat:'rgba(255,90,82,.9)'
+      };
+      function roundRectPath(c, x, y, w, h, r){
+        c.beginPath();
+        c.moveTo(x + r, y);
+        c.lineTo(x + w - r, y);
+        c.arcTo(x + w, y, x + w, y + r, r);
+        c.lineTo(x + w, y + h - r);
+        c.arcTo(x + w, y + h, x + w - r, y + h, r);
+        c.lineTo(x + r, y + h);
+        c.arcTo(x, y + h, x, y + h - r, r);
+        c.lineTo(x, y + r);
+        c.arcTo(x, y, x + r, y, r);
+        c.closePath();
+      }
+      function paintShape(c, type, u){
+        c.save();
+        if (type === 'star'){
+          c.beginPath();
+          for (var i = 0; i < 10; i++){
+            var ang = -Math.PI / 2 + i * Math.PI / 5;
+            var rr = (i % 2 === 0) ? u * 1.08 : u * 0.46;
+            var px = Math.cos(ang) * rr, py = Math.sin(ang) * rr;
+            if (i === 0) c.moveTo(px, py); else c.lineTo(px, py);
+          }
+          c.closePath();
+          c.fillStyle = '#ffd34d'; c.fill();
+          c.lineWidth = u * 0.07; c.strokeStyle = '#c9930a'; c.stroke();
+        } else if (type === 'ball'){
+          c.fillStyle = '#ffd34d';
+          c.fillRect(-u * 0.2, -u * 1.04, u * 0.4, u * 0.32);
+          c.fillStyle = '#ff5a52';
+          c.beginPath(); c.arc(0, u * 0.1, u * 0.92, 0, 6.2832); c.fill();
+          c.fillStyle = 'rgba(255,255,255,.88)';
+          c.beginPath(); c.arc(-u * 0.34, -u * 0.24, u * 0.24, 0, 6.2832); c.fill();
+        } else if (type === 'gift'){
+          c.fillStyle = '#e0492f';
+          c.fillRect(-u * 0.92, -u * 0.12, u * 1.84, u * 1.02);
+          c.fillStyle = '#b8352a';
+          c.fillRect(-u * 1.02, -u * 0.44, u * 2.04, u * 0.34);
+          c.fillStyle = '#ffd34d';
+          c.fillRect(-u * 0.11, -u * 0.44, u * 0.22, u * 1.34);
+          c.beginPath(); c.ellipse(-u * 0.3, -u * 0.62, u * 0.24, u * 0.13, -0.5, 0, 6.2832); c.fill();
+          c.beginPath(); c.ellipse(u * 0.3, -u * 0.62, u * 0.24, u * 0.13, 0.5, 0, 6.2832); c.fill();
+        } else if (type === 'heart'){
+          c.beginPath();
+          c.moveTo(0, u * 0.88);
+          c.bezierCurveTo(-u * 1.25, u * 0.05, -u * 0.82, -u * 0.98, 0, -u * 0.4);
+          c.bezierCurveTo(u * 0.82, -u * 0.98, u * 1.25, u * 0.05, 0, u * 0.88);
+          c.closePath();
+          c.fillStyle = '#ff5f7e'; c.fill();
+          c.lineWidth = u * 0.07; c.strokeStyle = '#d63a58'; c.stroke();
+          c.fillStyle = 'rgba(255,255,255,.75)';
+          c.beginPath(); c.ellipse(-u * 0.38, -u * 0.34, u * 0.16, u * 0.1, -0.6, 0, 6.2832); c.fill();
+        } else if (type === 'ginger'){
+          c.strokeStyle = '#b5722f'; c.fillStyle = '#b5722f'; c.lineCap = 'round';
+          c.lineWidth = u * 0.3;
+          c.beginPath(); c.moveTo(-u * 0.2, -u * 0.02); c.lineTo(-u * 0.8, u * 0.22); c.stroke();
+          c.beginPath(); c.moveTo(u * 0.2, -u * 0.02); c.lineTo(u * 0.8, u * 0.22); c.stroke();
+          c.beginPath(); c.moveTo(-u * 0.13, u * 0.5); c.lineTo(-u * 0.44, u * 1.02); c.stroke();
+          c.beginPath(); c.moveTo(u * 0.13, u * 0.5); c.lineTo(u * 0.44, u * 1.02); c.stroke();
+          c.beginPath(); c.ellipse(0, u * 0.12, u * 0.36, u * 0.5, 0, 0, 6.2832); c.fill();
+          c.beginPath(); c.arc(0, -u * 0.62, u * 0.35, 0, 6.2832); c.fill();
+          c.fillStyle = '#fff';
+          c.beginPath(); c.arc(-u * 0.12, -u * 0.66, u * 0.05, 0, 6.2832); c.fill();
+          c.beginPath(); c.arc(u * 0.12, -u * 0.66, u * 0.05, 0, 6.2832); c.fill();
+          c.beginPath(); c.arc(0, u * 0.02, u * 0.055, 0, 6.2832); c.fill();
+          c.beginPath(); c.arc(0, u * 0.28, u * 0.055, 0, 6.2832); c.fill();
+          c.strokeStyle = '#fff'; c.lineWidth = u * 0.05;
+          c.beginPath(); c.arc(0, -u * 0.58, u * 0.16, 0.35, Math.PI - 0.35); c.stroke();
+        } else if (type === 'deer'){
+          c.strokeStyle = '#8a5a28'; c.lineWidth = u * 0.13; c.lineCap = 'round';
+          [-1, 1].forEach(function(m){
+            c.beginPath(); c.moveTo(m * u * 0.28, -u * 0.52); c.lineTo(m * u * 0.5, -u * 1.08); c.stroke();
+            c.beginPath(); c.moveTo(m * u * 0.4, -u * 0.8); c.lineTo(m * u * 0.72, -u * 0.92); c.stroke();
+          });
+          c.fillStyle = '#a06a35';
+          c.beginPath(); c.ellipse(-u * 0.6, -u * 0.3, u * 0.2, u * 0.11, 0.6, 0, 6.2832); c.fill();
+          c.beginPath(); c.ellipse(u * 0.6, -u * 0.3, u * 0.2, u * 0.11, -0.6, 0, 6.2832); c.fill();
+          c.fillStyle = '#b07a3f';
+          c.beginPath(); c.ellipse(0, u * 0.05, u * 0.58, u * 0.68, 0, 0, 6.2832); c.fill();
+          c.fillStyle = '#eecfa5';
+          c.beginPath(); c.ellipse(0, u * 0.4, u * 0.33, u * 0.25, 0, 0, 6.2832); c.fill();
+          c.fillStyle = '#2b1a10';
+          c.beginPath(); c.arc(-u * 0.24, -u * 0.1, u * 0.065, 0, 6.2832); c.fill();
+          c.beginPath(); c.arc(u * 0.24, -u * 0.1, u * 0.065, 0, 6.2832); c.fill();
+          c.fillStyle = '#e23b3b';
+          c.beginPath(); c.arc(0, u * 0.3, u * 0.13, 0, 6.2832); c.fill();
+          c.fillStyle = 'rgba(255,255,255,.8)';
+          c.beginPath(); c.arc(-u * 0.04, u * 0.26, u * 0.04, 0, 6.2832); c.fill();
+        } else if (type === 'santa'){
+          c.fillStyle = '#f4f6f8';
+          c.beginPath(); c.ellipse(0, u * 0.45, u * 0.52, u * 0.52, 0, 0, 6.2832); c.fill();
+          c.fillStyle = '#f6c79b';
+          c.beginPath(); c.arc(0, -u * 0.1, u * 0.44, 0, 6.2832); c.fill();
+          c.fillStyle = '#d63a45';
+          c.beginPath();
+          c.moveTo(-u * 0.47, -u * 0.3);
+          c.quadraticCurveTo(-u * 0.1, -u * 1.02, u * 0.42, -u * 0.88);
+          c.quadraticCurveTo(u * 0.5, -u * 0.55, u * 0.47, -u * 0.3);
+          c.closePath(); c.fill();
+          c.fillStyle = '#f4f6f8';
+          c.beginPath(); c.arc(u * 0.46, -u * 0.86, u * 0.15, 0, 6.2832); c.fill();
+          roundRectPath(c, -u * 0.52, -u * 0.42, u * 1.04, u * 0.24, u * 0.12); c.fill();
+          c.fillStyle = '#2b1a10';
+          c.beginPath(); c.arc(-u * 0.16, -u * 0.12, u * 0.05, 0, 6.2832); c.fill();
+          c.beginPath(); c.arc(u * 0.16, -u * 0.12, u * 0.05, 0, 6.2832); c.fill();
+          c.fillStyle = '#f2a18c';
+          c.beginPath(); c.arc(0, u * 0.03, u * 0.075, 0, 6.2832); c.fill();
+          c.fillStyle = '#f4f6f8';
+          c.beginPath(); c.ellipse(0, u * 0.17, u * 0.27, u * 0.1, 0, 0, 6.2832); c.fill();
+        } else if (type === 'hat'){
+          c.fillStyle = '#d63a45';
+          c.beginPath();
+          c.moveTo(-u * 0.78, u * 0.42);
+          c.quadraticCurveTo(-u * 0.55, -u * 0.5, u * 0.5, -u * 0.8);
+          c.quadraticCurveTo(u * 0.85, -u * 0.1, u * 0.78, u * 0.42);
+          c.closePath(); c.fill();
+          c.fillStyle = '#f4f6f8';
+          c.beginPath(); c.arc(u * 0.56, -u * 0.78, u * 0.21, 0, 6.2832); c.fill();
+          roundRectPath(c, -u * 0.88, u * 0.34, u * 1.76, u * 0.36, u * 0.18); c.fill();
+        }
+        c.restore();
       }
       function buildSnow(){
         flakes = [];
@@ -937,7 +1171,7 @@
         }
         ctx.globalAlpha = 1;
 
-        /* 挂件点缀：只有三种——环绕灯带、彩球、小礼物，跟着造型走，可开关 */
+        /* 挂件点缀：九种——环绕灯带 + 八种悬挂挂件，跟着造型走，可开关 */
         if (ornamentsVisible){
           /* 环绕灯带：一串串小灯泡沿树身轮廓盘旋而上，跟着树一起转 */
           var BULB_COLORS = ['#ffd34d','#ff5a52','#6ec3ff','#ff9de2','#b8ff9d','#ffffff'];
@@ -961,7 +1195,7 @@
           }
           ctx.shadowBlur = 0;
 
-          /* 悬挂挂件：彩球与小礼物，尺寸放大、带光晕，更突出 */
+          /* 悬挂挂件：八种，尺寸放大、带光晕，更突出 */
           for (var o = 0; o < ornaments.length; o++){
             var orn = ornaments[o];
             var orad = orn.rFrac * maxR;
@@ -980,7 +1214,7 @@
               ctx.fillStyle = 'rgba(255,255,255,.92)';
               ctx.fillRect(ox - os * 0.17, oy - os * 0.8, os * 0.34, os * 1.6);
               ctx.fillRect(ox - os, oy - os * 0.17, os * 2, os * 0.34);
-            } else { /* ball 彩球 */
+            } else if (orn.type === 'ball'){ /* 彩球 */
               ctx.beginPath();
               ctx.arc(ox, oy, os, 0, 6.2832);
               ctx.fill();
@@ -990,6 +1224,12 @@
               ctx.beginPath();
               ctx.arc(ox - os * 0.35, oy - os * 0.35, os * 0.3, 0, 6.2832);
               ctx.fill();
+            } else { /* 姜饼人 / 星星 / 爱心 / 小麋鹿 / 小圣诞老人 / 小圣诞帽：统一画法，画成能认出的样子 */
+              ctx.save();
+              ctx.translate(ox, oy);
+              ctx.shadowColor = SHAPE_GLOW[orn.type] || orn.color;
+              paintShape(ctx, orn.type, os);
+              ctx.restore();
             }
           }
         }
@@ -1082,29 +1322,101 @@
         });
       });
 
-      /* ============ 挂件点缀：只有灯带 / 彩球 / 小礼物三种，每种先选数量再按数量添加 ============ */
+      /* ============ 树顶挂件：五选一，点选即换；换造型、调亮光都不重置，录制画面里也画选中的这一种 ============ */
+      var TOPPERS = { ginger:'姜饼人', ball:'彩球', star:'星星', gift:'礼物', heart:'爱心' };
+      var TOPPER_SVGS = {
+        star: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffd34d" stroke="#c9930a" stroke-width=".8" d="M12 1.8l3.1 6.9 7.5.7-5.6 5 1.6 7.4L12 18.2l-6.6 3.6L7 14.4 1.4 9.4l7.5-.7z"/></svg>',
+        ball: '<svg viewBox="0 0 24 24" aria-hidden="true" style="filter:drop-shadow(0 0 10px rgba(255,90,82,.95)) drop-shadow(0 0 26px rgba(255,90,82,.5))"><rect x="9.7" y="3" width="4.6" height="3.6" rx="1" fill="#ffd34d"/><circle cx="12" cy="14" r="7.6" fill="#ff5a52"/><circle cx="9.4" cy="11" r="2.3" fill="rgba(255,255,255,.85)"/></svg>',
+        gift: '<svg viewBox="0 0 24 24" aria-hidden="true" style="filter:drop-shadow(0 0 10px rgba(255,211,77,.9)) drop-shadow(0 0 26px rgba(224,73,47,.55))"><rect x="3.4" y="6.4" width="17.2" height="3.6" rx=".8" fill="#b8352a"/><rect x="4.6" y="10" width="14.8" height="10" rx=".8" fill="#e0492f"/><rect x="10.9" y="6.4" width="2.2" height="13.6" fill="#ffd34d"/><path d="M12 6.4C10 3.4 6.6 3.8 7.2 6c.4 1.6 2.8 1.4 4.8.4zM12 6.4c2-3 5.4-2.6 4.8-.4-.4 1.6-2.8 1.4-4.8.4z" fill="#ffd34d"/></svg>',
+        heart: '<svg viewBox="0 0 24 24" aria-hidden="true" style="filter:drop-shadow(0 0 10px rgba(255,95,126,.95)) drop-shadow(0 0 26px rgba(255,95,126,.5))"><path d="M12 20.6S3.6 15.3 3.6 9.9C3.6 6.8 5.9 4.8 8.3 4.8c1.6 0 3 .8 3.7 2.1.7-1.3 2.1-2.1 3.7-2.1 2.4 0 4.7 2 4.7 5.1 0 5.4-8.4 10.7-8.4 10.7z" fill="#ff5f7e" stroke="#d63a58" stroke-width=".8"/><ellipse cx="8.2" cy="9" rx="1.7" ry="1.1" transform="rotate(-24 8.2 9)" fill="rgba(255,255,255,.8)"/></svg>',
+        ginger: '<svg viewBox="0 0 24 24" aria-hidden="true" style="filter:drop-shadow(0 0 10px rgba(224,154,78,.95)) drop-shadow(0 0 26px rgba(224,154,78,.5))"><g stroke="#b5722f" stroke-width="2.7" stroke-linecap="round" fill="none"><path d="M9.8 10.8L5.4 13.4M14.2 10.8l4.4 2.6M10.4 16.8l-2.2 4M13.6 16.8l2.2 4"/></g><ellipse cx="12" cy="13" rx="3.5" ry="4.7" fill="#b5722f"/><circle cx="12" cy="5.4" r="3.1" fill="#b5722f"/><g fill="#fff"><circle cx="10.9" cy="5" r=".55"/><circle cx="13.1" cy="5" r=".55"/><circle cx="12" cy="11.6" r=".6"/><circle cx="12" cy="14.4" r=".6"/></g><path d="M10.8 6.6a1.7 1.7 0 0 0 2.4 0" stroke="#fff" stroke-width=".7" fill="none" stroke-linecap="round"/></svg>'
+      };
+      var starBtn = document.getElementById('starBtn');
+      var topperNameEl = document.getElementById('topperName');
+      function renderTopper(){
+        starBtn.innerHTML = TOPPER_SVGS[topperKey];
+        starBtn.setAttribute('aria-label', '点树顶' + TOPPERS[topperKey] + '许愿');
+        if (topperNameEl) topperNameEl.textContent = '树顶：' + TOPPERS[topperKey];
+      }
+      document.querySelectorAll('[data-topper]').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          topperKey = btn.getAttribute('data-topper');
+          document.querySelectorAll('[data-topper]').forEach(function(b){
+            var on = b === btn;
+            b.classList.toggle('on', on);
+            b.setAttribute('aria-pressed', on ? 'true' : 'false');
+          });
+          renderTopper();
+          var rect = stage.getBoundingClientRect();
+          burst(rect.width / 2, rect.height * 0.095, 26);
+        });
+      });
+      renderTopper();
+
+      /* ============ 挂件点缀：九种——灯带（圈数）+ 八种悬挂挂件，每种先选数量再按数量添加 ============ */
       var ornamentBtn = document.getElementById('ornamentBtn');
-      var addLightsBtn = document.getElementById('addLightsBtn');
-      var addBallBtn = document.getElementById('addBallBtn');
-      var addGiftBtn = document.getElementById('addGiftBtn');
       var clearOrnamentBtn = document.getElementById('clearOrnamentBtn');
       var ornamentName = document.getElementById('ornamentName');
-      var countLights = document.getElementById('countLights');
-      var countBall = document.getElementById('countBall');
-      var countGift = document.getElementById('countGift');
-      /* 每种挂件“这次加几个”的选择：数量不限，多少都可以（建议灯带 1–4 圈、彩球/小礼物 1–20 个，见上方备注） */
-      var addQty = { lights:1, ball:1, gift:1 };
-      var qtyEls = {
-        lights: document.getElementById('qtyLights'),
-        ball: document.getElementById('qtyBall'),
-        gift: document.getElementById('qtyGift')
-      };
+      var HANG_KINDS = [
+        { key:'ginger', name:'姜饼人' },
+        { key:'ball', name:'彩球' },
+        { key:'star', name:'星星' },
+        { key:'gift', name:'小礼物' },
+        { key:'heart', name:'爱心' },
+        { key:'deer', name:'小麋鹿' },
+        { key:'santa', name:'小圣诞老人' },
+        { key:'hat', name:'小圣诞帽' }
+      ];
+      function capKey(k){ return k.charAt(0).toUpperCase() + k.slice(1); }
+      function kindName(key){
+        for (var i = 0; i < HANG_KINDS.length; i++) if (HANG_KINDS[i].key === key) return HANG_KINDS[i].name;
+        return key;
+      }
+      /* 每种挂件“这次加几个”：− / + 加减，或点中间数字框直接输入；数量不限（建议范围见上方备注） */
+      var addQty = { lights:1 };
+      var qtyEls = { lights: document.getElementById('qtyLights') };
+      var countEls = { lights: document.getElementById('countLights') };
+      HANG_KINDS.forEach(function(kd){
+        addQty[kd.key] = 1;
+        qtyEls[kd.key] = document.getElementById('qty' + capKey(kd.key));
+        countEls[kd.key] = document.getElementById('count' + capKey(kd.key));
+      });
+      var ornHintTimer = null;
+      function showOrnHint(text){
+        ornamentName.textContent = text;
+        clearTimeout(ornHintTimer);
+        ornHintTimer = setTimeout(function(){ renderOrnamentLabel(null); }, 2600);
+      }
+      /* 数字框防呆：必须是 1 以上的整数；输 0、负数、小数或非数字都不生效，恢复原值并提示 */
+      function commitQty(key, silent){
+        var el = qtyEls[key];
+        if (!el) return true;
+        var raw = String(el.value).trim();
+        var num = Number(raw);
+        if (raw === '' || !isFinite(num) || num < 1 || Math.floor(num) !== num){
+          el.value = addQty[key];
+          if (!silent) showOrnHint('数量要填 1 以上的整数哦，已帮你恢复成 ' + addQty[key]);
+          return false;
+        }
+        addQty[key] = num;
+        el.value = num;
+        return true;
+      }
+      Object.keys(qtyEls).forEach(function(key){
+        var el = qtyEls[key];
+        if (!el) return;
+        el.addEventListener('change', function(){ commitQty(key, false); });
+        el.addEventListener('keydown', function(e){
+          if (e.key === 'Enter'){ e.preventDefault(); el.blur(); }
+        });
+      });
       document.querySelectorAll('.step-btn').forEach(function(btn){
         btn.addEventListener('click', function(){
           var key = btn.getAttribute('data-qty');
           var delta = parseInt(btn.getAttribute('data-step'), 10);
+          commitQty(key, true);
           addQty[key] = Math.max(1, addQty[key] + delta);
-          qtyEls[key].textContent = addQty[key];
+          qtyEls[key].value = addQty[key];
         });
       });
       function countType(t){
@@ -1113,14 +1425,21 @@
         return n;
       }
       function renderOrnamentLabel(lastText){
-        countLights.textContent = '当前 ' + lightStrands + ' 圈';
-        countBall.textContent = '当前 ' + countType('ball') + ' 个';
-        countGift.textContent = '当前 ' + countType('gift') + ' 个';
+        countEls.lights.textContent = '当前 ' + lightStrands + ' 圈';
+        HANG_KINDS.forEach(function(kd){
+          countEls[kd.key].textContent = '当前 ' + countType(kd.key) + ' 个';
+        });
         if (!ornamentsVisible){
           ornamentName.textContent = '挂件已隐藏，点「挂件显示」重新打开';
           return;
         }
-        ornamentName.textContent = '灯带 ' + lightStrands + ' 圈 · 彩球 ' + countType('ball') + ' 个 · 小礼物 ' + countType('gift') + ' 个'
+        var parts = [];
+        if (lightStrands > 0) parts.push('灯带 ' + lightStrands + ' 圈');
+        HANG_KINDS.forEach(function(kd){
+          var n = countType(kd.key);
+          if (n > 0) parts.push(kd.name + ' ' + n + ' 个');
+        });
+        ornamentName.textContent = (parts.length ? parts.join(' · ') : '还没挂上挂件，挑喜欢的加上去')
           + (lastText ? '，' + lastText : '');
       }
       function ensureOrnamentsVisible(){
@@ -1140,25 +1459,22 @@
         ornamentBtn.setAttribute('aria-pressed', ornamentsVisible ? 'true' : 'false');
         renderOrnamentLabel(null);
       });
-      addLightsBtn.addEventListener('click', function(){
-        lightStrands += addQty.lights;
-        ensureOrnamentsVisible();
-        renderOrnamentLabel('刚绕上 ' + addQty.lights + ' 圈灯带');
-        ornamentBurst();
-      });
-      addBallBtn.addEventListener('click', function(){
-        for (var bi2 = 0; bi2 < addQty.ball; bi2++) hangTypes.push('ball');
-        ensureOrnamentsVisible();
-        buildTree();
-        renderOrnamentLabel('刚挂上 ' + addQty.ball + ' 颗彩球');
-        ornamentBurst();
-      });
-      addGiftBtn.addEventListener('click', function(){
-        for (var gi2 = 0; gi2 < addQty.gift; gi2++) hangTypes.push('gift');
-        ensureOrnamentsVisible();
-        buildTree();
-        renderOrnamentLabel('刚挂上 ' + addQty.gift + ' 个小礼物');
-        ornamentBurst();
+      /* 九种挂件共用一套添加逻辑：先把数字框里还没确认的输入校验一遍，合法才按这个数量一次加上去 */
+      document.querySelectorAll('[data-add]').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          var key = btn.getAttribute('data-add');
+          if (!commitQty(key, false)) return;
+          ensureOrnamentsVisible();
+          if (key === 'lights'){
+            lightStrands += addQty.lights;
+            renderOrnamentLabel('刚绕上 ' + addQty.lights + ' 圈灯带');
+          } else {
+            for (var ai = 0; ai < addQty[key]; ai++) hangTypes.push(key);
+            buildTree();
+            renderOrnamentLabel('刚挂上 ' + addQty[key] + ' 个' + kindName(key));
+          }
+          ornamentBurst();
+        });
       });
       clearOrnamentBtn.addEventListener('click', function(){
         lightStrands = 0;
@@ -1212,7 +1528,7 @@
       function doWish(){
         var rect = stage.getBoundingClientRect();
         burst(rect.width / 2, rect.height * 0.115, 70);
-        showCard('星 星 的 回 信', WISHES[Math.floor(Math.random() * WISHES.length)]);
+        showCard('树 顶 的 回 信', WISHES[Math.floor(Math.random() * WISHES.length)]);
       }
       document.getElementById('wishBtn').addEventListener('click', doWish);
       document.getElementById('starBtn').addEventListener('click', doWish);
@@ -1236,14 +1552,34 @@
         }
         return wishSelect.value;
       }
+      /* 祝福按标点断句：逗号、句号、分号、感叹号、问号、顿号处断开，每句单独一行（页面与录制画面共用同一规则） */
+      function splitClauses(text){
+        var parts = [], buf = '';
+        var src = String(text || '');
+        for (var i = 0; i < src.length; i++){
+          var ch = src[i];
+          buf += ch;
+          if ('，。；！？、,.;!?'.indexOf(ch) !== -1){ parts.push(buf); buf = ''; }
+        }
+        if (buf) parts.push(buf);
+        var out = [];
+        for (var j = 0; j < parts.length; j++){
+          var t = parts[j].replace(/^\s+|\s+$/g, '');
+          if (t) out.push(t);
+        }
+        return out.length ? out : ['圣诞快乐。'];
+      }
+      /* 页面上的祝福语用正式书面排版：送给行单独一行，正文每句一行、首行缩进两字，落款单独一行右对齐 */
       function renderGreeting(){
         var to = toName.value.trim();
         var from = fromName.value.trim();
-        var wish = currentWish();
+        var clauses = splitClauses(currentWish());
         var html = '';
-        if (to) html += '送给 <span class="to-name">' + escapeHtml(to) + '</span>：';
-        html += escapeHtml(wish);
-        if (from) html += ' <span class="from-name">—— ' + escapeHtml(from) + '</span>';
+        if (to) html += '<span class="greet-to">送给 <span class="to-name">' + escapeHtml(to) + '</span>：</span>';
+        for (var i = 0; i < clauses.length; i++){
+          html += '<span class="greet-clause' + (i === 0 ? ' greet-first' : '') + '">' + escapeHtml(clauses[i]) + '</span>';
+        }
+        if (from) html += '<span class="greet-sign">—— ' + escapeHtml(from) + '</span>';
         greetingLine.innerHTML = html;
       }
       function escapeHtml(s){
@@ -1350,6 +1686,38 @@
         var tyy = ty0 + (ty1 - ty0 - th) / 2;
         try { octx.drawImage(canvas, sx, sy, sw, sh, txx, tyy, tw, th); } catch (e) {}
 
+        /* 树顶挂件：页面上的树顶挂件是盖在画布之上的 HTML 按钮（点它许愿），画布本身并不画，
+           只截画布的 GIF / 视频 / 静态图里会丢。这里按它在舞台上的真实位置与大小，
+           把当前选中的那一种（姜饼人 / 彩球 / 星星 / 礼物 / 爱心）用和页面一致的画法补画到每一帧上，
+           呼吸脉动也和页面 CSS 动画同步。 */
+        (function(){
+          var topBtn = document.getElementById('starBtn');
+          var topSvg = document.querySelector('#starBtn svg');
+          if (!topBtn || !topSvg) return;
+          var cRect = canvas.getBoundingClientRect();
+          var bRect = topBtn.getBoundingClientRect();
+          if (!cRect.width || !cRect.height || !bRect.width) return;
+          /* 中心取按钮中心（与挂件中心重合，按钮本身没有动画，不受脉动影响）；
+             宽度取挂件 SVG 的 CSS 布局宽（getComputedStyle 不含动画变换，避免把脉动算重一遍） */
+          var svgCssW = parseFloat(getComputedStyle(topSvg).width) || 46;
+          var devX = (bRect.left + bRect.width / 2 - cRect.left) / cRect.width * cw;
+          var devY = (bRect.top + bRect.height / 2 - cRect.top) / cRect.height * ch;
+          var dstCx = txx + (devX - sx) * tScale;
+          var dstCy = tyy + (devY - sy) * tScale;
+          var dstW = svgCssW / cRect.width * cw * tScale;
+          if (!(dstW > 0)) return;
+          /* 与页面 CSS 动画 starPulse 同步：2.2 秒一轮，放大到 1.14 倍、微转 4° */
+          var ph = (performance.now() % 2200) / 2200;
+          var pulse = 0.5 - 0.5 * Math.cos(ph * 6.2832);
+          octx.save();
+          octx.translate(dstCx, dstCy);
+          octx.rotate(0.0698 * pulse);
+          octx.shadowColor = SHAPE_GLOW[topperKey] || 'rgba(255,183,49,.85)';
+          octx.shadowBlur = 16;
+          paintShape(octx, topperKey, dstW * 0.5 * (1 + 0.14 * pulse));
+          octx.restore();
+        })();
+
         /* 标题：左上角 */
         octx.textAlign = 'left';
         octx.textBaseline = 'alphabetic';
@@ -1360,17 +1728,35 @@
         octx.fillText('Merry Christmas', 54, 118);
         octx.shadowBlur = 0;
 
-        /* 名字 + 祝福 + 落款：标题下方左列排布，横屏里逐行往下排 */
+        /* 名字 + 祝福 + 落款：正式书面排版（与页面上一致）——送给行单独一行，
+           祝福按标点断行、每句一行、首行缩进两字、行距拉开，落款单独一行右对齐 */
         var to = toName.value.trim();
         var from = fromName.value.trim();
-        var text = (to ? '送给 ' + to + '：' : '') + currentWish() + (from ? ' —— ' + from : '');
         octx.fillStyle = '#eef4f8';
         octx.font = '31px "Noto Serif SC", serif';
-        var lines = wrapLines(octx, text, FW * 0.30).slice(0, 6);
-        var y = 212;
-        for (var li = 0; li < lines.length; li++){
-          octx.fillText(lines[li], 56, y);
-          y += 52;
+        octx.textAlign = 'left';
+        var colX = 56, colW = FW * 0.30, lineH = 62, y = 212;
+        if (to){
+          octx.fillText('送给 ' + to + '：', colX, y);
+          y += lineH;
+        }
+        var indent = '　　';
+        var indW = octx.measureText(indent).width;
+        var clauses = splitClauses(currentWish());
+        var bodyLines = [];
+        for (var ci = 0; ci < clauses.length; ci++){
+          var segs = wrapLines(octx, clauses[ci], colW - (bodyLines.length === 0 ? indW : 0));
+          for (var si = 0; si < segs.length; si++) bodyLines.push(segs[si]);
+        }
+        bodyLines = bodyLines.slice(0, from ? 6 : 7);
+        for (var li = 0; li < bodyLines.length; li++){
+          octx.fillText((li === 0 ? indent : '') + bodyLines[li], colX, y);
+          y += lineH;
+        }
+        if (from){
+          octx.textAlign = 'right';
+          octx.fillText('—— ' + from, colX + colW, y);
+          octx.textAlign = 'left';
         }
 
         octx.strokeStyle = 'rgba(233,196,118,.45)';
@@ -1619,7 +2005,8 @@
           [440,2],[440,1],[523.25,1.5],[493.88,0.5],[440,1],[392,1.5],[440,0.5],[392,1],[329.63,3],[0,1]
         ]
       };
-      var BEAT = 0.42;
+      /* 试听拍速：从原来的 0.42 秒/拍提到 0.30 秒/拍，节奏更欢快活泼 */
+      var BEAT = 0.30;
       function currentMelody(){
         return BELL_MELODIES[bellSelect ? bellSelect.value : 'jingle'] || BELL_MELODIES.jingle;
       }
@@ -1632,25 +2019,49 @@
         if (audioCtx.state === 'suspended') audioCtx.resume();
         return true;
       }
-      /* extraDest：录视频时把铃声同时送进录制流；不传则只从扬声器播 */
+      /* extraDest：录视频时把铃声同时送进录制流；不传则只从扬声器播。
+         音色改成欢庆版：六层非谐泛音叠出明亮清脆的铃铛声——高频泛音衰减快（脆响），
+         基频拖尾长（亮堂），起音压到 4 毫秒（干脆）；再叠一个五度微光让每个音更饱满。 */
       function bell(freq, when, dur, extraDest){
         if (!audioCtx) return;
         var t = audioCtx.currentTime + when;
-        var gain = audioCtx.createGain();
-        gain.gain.setValueAtTime(0.0001, t);
-        gain.gain.exponentialRampToValueAtTime(0.22, t + 0.012);
-        gain.gain.exponentialRampToValueAtTime(0.0001, t + Math.max(dur, 0.7));
-        gain.connect(audioCtx.destination);
-        if (extraDest) gain.connect(extraDest);
-        [1, 2.76, 5.4].forEach(function(mult, i){
+        var out = audioCtx.createGain();
+        out.gain.value = 0.9;
+        out.connect(audioCtx.destination);
+        if (extraDest) out.connect(extraDest);
+        var ring = Math.max(dur, 0.6);
+        /* [频率倍数, 相对音量, 衰减时长比例] */
+        var partials = [
+          [1,    0.95, 1.0 ],
+          [2.0,  0.22, 0.7 ],
+          [2.76, 0.50, 0.5 ],
+          [4.07, 0.30, 0.34],
+          [5.40, 0.22, 0.26],
+          [8.90, 0.10, 0.16]
+        ];
+        partials.forEach(function(p){
           var osc = audioCtx.createOscillator();
           osc.type = 'sine';
-          osc.frequency.value = freq * mult;
+          osc.frequency.value = freq * p[0];
           var og = audioCtx.createGain();
-          og.gain.value = i === 0 ? 1 : (i === 1 ? 0.35 : 0.12);
-          osc.connect(og); og.connect(gain);
-          osc.start(t); osc.stop(t + Math.max(dur, 0.7) + 0.05);
+          var dec = Math.max(0.12, ring * p[2]);
+          og.gain.setValueAtTime(0.0001, t);
+          og.gain.exponentialRampToValueAtTime(0.24 * p[1], t + 0.004);
+          og.gain.exponentialRampToValueAtTime(0.0001, t + dec);
+          osc.connect(og); og.connect(out);
+          osc.start(t); osc.stop(t + dec + 0.05);
         });
+        /* 五度微光：音头叠一个低音量的五度音，听起来更饱满、更节日 */
+        var fifth = audioCtx.createOscillator();
+        fifth.type = 'sine';
+        fifth.frequency.value = freq * 1.5;
+        var fg = audioCtx.createGain();
+        var fdec = Math.max(0.1, ring * 0.5);
+        fg.gain.setValueAtTime(0.0001, t);
+        fg.gain.exponentialRampToValueAtTime(0.05, t + 0.004);
+        fg.gain.exponentialRampToValueAtTime(0.0001, t + fdec);
+        fifth.connect(fg); fg.connect(out);
+        fifth.start(t); fifth.stop(t + fdec + 0.05);
       }
       function scheduleStep(){
         if (!musicOn) return;
@@ -1724,10 +2135,10 @@
       function scheduleClimaxLoop(dest, durationSec){
         var melody = currentMelody();
         /* 节奏按所选时长微调：一整段高潮的总拍数算出来，让一段完整高潮尽量刚好在视频时长内播完，
-           时长选得越长听得越完整；太短时也不会快到听不清（拍速夹在 0.24–0.36 秒之间） */
+           时长选得越长听得越完整；整体比旧版更快更欢快，拍速夹在 0.19–0.27 秒之间，不会快到听不清 */
         var totalBeats = 0;
         for (var tb = 0; tb < melody.length; tb++) totalBeats += melody[tb][1];
-        var beat = Math.max(0.24, Math.min(0.36, (durationSec - 0.3) / Math.max(totalBeats, 1)));
+        var beat = Math.max(0.19, Math.min(0.27, (durationSec - 0.3) / Math.max(totalBeats, 1)));
         var offset = 0.05, idx2 = 0, guard = 0;
         while (offset < durationSec && guard < 200){
           var item = melody[idx2 % melody.length];
