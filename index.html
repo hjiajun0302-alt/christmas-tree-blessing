@@ -1,0 +1,993 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>圣诞树祝福网页版</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#05090f;
+        --bg2:#08131f;
+        --panel:#0b1826;
+        --panel-line:#1d3247;
+        --ink:#eef4f8;
+        --ink-dim:#a9bdcc;
+        --ink-faint:#72899c;
+        --gold:#e9c476;
+        --gold-deep:#c99b3f;
+        --red:#d64541;
+        --green:#3fae7a;
+        --radius:14px;
+      }
+      *{ box-sizing:border-box; }
+      html{ scroll-behavior:smooth; }
+      body{
+        margin:0;
+        background:var(--bg);
+        color:var(--ink);
+        font-family:"Noto Sans SC", system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+        -webkit-font-smoothing:antialiased;
+      }
+      button, [role="button"], select, input{ min-height:2.75rem; }
+      button{ font:inherit; cursor:pointer; }
+      :focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+
+      /* ---------- Stage ---------- */
+      .stage-wrap{
+        position:relative;
+        background:
+          radial-gradient(1100px 480px at 50% 108%, rgba(63,174,122,.16), transparent 62%),
+          radial-gradient(760px 380px at 50% -60px, rgba(233,196,118,.10), transparent 65%),
+          linear-gradient(180deg, #04070c 0%, var(--bg2) 78%, #071510 100%);
+        overflow:hidden;
+      }
+      .stage-head{
+        position:relative; z-index:5;
+        text-align:center;
+        padding:26px 16px 0;
+        pointer-events:none;
+      }
+      .script-title{
+        font-family:"Great Vibes", cursive;
+        font-size:clamp(44px, 11vw, 84px);
+        line-height:1.05;
+        color:var(--gold);
+        text-shadow:0 0 22px rgba(233,196,118,.45), 0 2px 0 rgba(0,0,0,.35);
+        margin:0;
+        font-weight:400;
+      }
+      .greeting-line{
+        margin:8px auto 0;
+        max-width:34em;
+        font-family:"Noto Serif SC", serif;
+        font-size:clamp(15px, 4vw, 19px);
+        color:var(--ink);
+        min-height:1.6em;
+      }
+      .greeting-line .to-name{ color:var(--gold); font-weight:700; }
+      .greeting-line .from-name{ color:var(--ink-dim); font-size:.86em; }
+      .countdown-chip{
+        display:inline-block;
+        margin-top:12px;
+        padding:6px 14px;
+        border:1px solid rgba(233,196,118,.4);
+        border-radius:999px;
+        font-size:13px;
+        color:var(--gold);
+        background:rgba(5,9,15,.55);
+        letter-spacing:.04em;
+      }
+      #stage{
+        position:relative;
+        height:min(66vh, 640px);
+        min-height:420px;
+      }
+      #treeCanvas{
+        position:absolute; inset:0;
+        width:100%; height:100%;
+        display:block;
+        touch-action:manipulation;
+      }
+      .star-btn{
+        position:absolute;
+        left:50%; top:9.5%;
+        transform:translate(-50%,-50%);
+        z-index:6;
+        width:64px; height:64px;
+        padding:0; border:0; background:transparent;
+        display:grid; place-items:center;
+      }
+      .star-btn svg{
+        width:46px; height:46px;
+        filter:drop-shadow(0 0 10px rgba(255,205,84,.95)) drop-shadow(0 0 26px rgba(255,183,49,.55));
+        animation:starPulse 2.2s ease-in-out infinite;
+      }
+      @keyframes starPulse{
+        0%,100%{ transform:scale(1) rotate(0deg); }
+        50%{ transform:scale(1.14) rotate(4deg); }
+      }
+      .stage-hint{
+        position:absolute; left:0; right:0; bottom:10px; z-index:5;
+        text-align:center;
+        font-size:13px; color:var(--ink-dim);
+        pointer-events:none;
+        text-shadow:0 1px 6px rgba(0,0,0,.8);
+      }
+      .stage-hint b{ color:var(--gold); font-weight:500; }
+
+      /* wish card popover */
+      .wish-card{
+        position:absolute; z-index:8;
+        left:50%; bottom:52px;
+        transform:translate(-50%, 16px);
+        width:min(88%, 380px);
+        background:#0d1d2e;
+        border:1px solid rgba(233,196,118,.55);
+        border-radius:var(--radius);
+        padding:18px 18px 14px;
+        box-shadow:0 18px 50px rgba(0,0,0,.6);
+        opacity:0; pointer-events:none;
+        transition:opacity .25s ease, transform .25s ease;
+        text-align:center;
+      }
+      .wish-card.show{ opacity:1; pointer-events:auto; transform:translate(-50%,0); }
+      .wish-card .wish-label{ font-size:12px; letter-spacing:.28em; color:var(--gold); margin:0 0 8px; }
+      .wish-card .wish-text{
+        font-family:"Noto Serif SC", serif;
+        font-size:19px; line-height:1.65; margin:0 0 12px;
+      }
+      .wish-card .wish-close{
+        border:1px solid var(--panel-line); background:transparent; color:var(--ink-dim);
+        border-radius:999px; padding:0 20px; font-size:14px;
+      }
+
+      /* ---------- Dock ---------- */
+      .dock{
+        background:var(--bg);
+        border-top:1px solid var(--panel-line);
+        padding:16px 16px 8px;
+      }
+      .dock-inner{ max-width:880px; margin:0 auto; }
+      .dock-row{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:12px; }
+      .dock-label{ font-size:13px; color:var(--ink-faint); width:100%; letter-spacing:.12em; }
+      @media (min-width:640px){ .dock-label{ width:auto; } }
+      .swatch{
+        width:44px; height:44px; border-radius:50%;
+        border:2px solid transparent;
+        padding:3px; background:transparent;
+        min-height:44px;
+      }
+      .swatch .dot{ display:block; width:100%; height:100%; border-radius:50%; box-shadow:inset 0 0 8px rgba(255,255,255,.35), 0 0 10px rgba(0,0,0,.4); }
+      .swatch[aria-pressed="true"]{ border-color:var(--gold); }
+      .swatch-name{ font-size:13px; color:var(--ink-dim); margin-left:2px; }
+      .seg{
+        display:inline-flex; border:1px solid var(--panel-line); border-radius:999px; overflow:hidden;
+      }
+      .seg button{
+        border:0; background:transparent; color:var(--ink-dim);
+        padding:0 16px; font-size:14px; min-height:2.75rem;
+      }
+      .seg button[aria-pressed="true"]{ background:#1a2f44; color:var(--gold); }
+      .action-btn{
+        display:inline-flex; align-items:center; gap:8px;
+        border:1px solid var(--panel-line);
+        background:var(--panel);
+        color:var(--ink);
+        border-radius:999px;
+        padding:0 18px;
+        font-size:15px;
+      }
+      .action-btn svg{ width:18px; height:18px; flex:none; }
+      .action-btn.on{ border-color:var(--gold); color:var(--gold); }
+      .action-btn:active{ transform:scale(.97); }
+
+      /* ---------- Sections ---------- */
+      .section{ max-width:880px; margin:0 auto; padding:34px 16px 8px; }
+      .section h2{
+        font-family:"Noto Serif SC", serif;
+        font-size:24px; margin:0 0 6px; font-weight:900;
+      }
+      .section .lede{ color:var(--ink-dim); font-size:15px; line-height:1.7; margin:0 0 18px; }
+      .form-grid{ display:grid; gap:14px; }
+      @media (min-width:640px){ .form-grid{ grid-template-columns:1fr 1fr; } .form-grid .wide{ grid-column:1 / -1; } }
+      .field label{ display:block; font-size:13px; color:var(--ink-faint); letter-spacing:.08em; margin-bottom:6px; }
+      .field input, .field select{
+        width:100%;
+        background:var(--panel);
+        border:1px solid var(--panel-line);
+        border-radius:10px;
+        color:var(--ink);
+        padding:0 14px;
+        font-size:16px;
+        font-family:inherit;
+      }
+      .field input::placeholder{ color:var(--ink-faint); }
+      .copy-row{ display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; align-items:center; }
+      .copy-btn{
+        border:0; border-radius:999px; padding:0 22px;
+        background:var(--gold); color:#241a04; font-weight:700; font-size:15px;
+      }
+      .copy-btn:active{ transform:scale(.97); }
+      .copy-status{ font-size:14px; color:var(--green); min-height:1.4em; }
+      .gif-btn{
+        border:1px solid var(--gold); border-radius:999px; padding:0 22px;
+        background:transparent; color:var(--gold); font-weight:700; font-size:15px;
+      }
+      .gif-btn:active{ transform:scale(.97); }
+      .gif-btn:disabled{ opacity:.55; cursor:wait; }
+      .gif-note{ font-size:13.5px; color:var(--ink-faint); line-height:1.7; margin:10px 0 0; }
+      .gif-result{ margin-top:18px; text-align:center; }
+      .gif-result img{
+        width:min(100%, 320px); height:auto;
+        border:1px solid rgba(233,196,118,.5); border-radius:var(--radius);
+        background:#05090f;
+      }
+      .gif-result .gif-tip{ font-size:14px; color:var(--ink-dim); line-height:1.7; margin:12px 0 10px; }
+      .gif-download{
+        display:inline-flex; align-items:center; justify-content:center;
+        min-height:2.75rem; padding:0 22px;
+        border-radius:999px; background:var(--gold); color:#241a04;
+        font-weight:700; font-size:15px; text-decoration:none;
+      }
+      .creator-line{
+        text-align:center; font-size:14px; color:var(--gold); letter-spacing:.14em;
+        margin:0;
+      }
+
+      footer{
+        max-width:880px; margin:0 auto;
+        padding:28px 16px 44px;
+        color:var(--ink-faint); font-size:13px; line-height:1.8;
+      }
+      footer a{ color:var(--ink-dim); }
+      @media (prefers-reduced-motion: reduce){
+        .star-btn svg{ animation:none; }
+        html{ scroll-behavior:auto; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- ======== 互动圣诞树 ======== -->
+    <div class="stage-wrap" id="stageWrap">
+      <div class="stage-head">
+        <h1 class="script-title">Merry Christmas</h1>
+        <p class="greeting-line" id="greetingLine">愿你被这个世界温柔以待，圣诞快乐。</p>
+        <span class="countdown-chip" id="countdownChip">距离圣诞节还有 … 天</span>
+      </div>
+
+      <div id="stage">
+        <canvas id="treeCanvas" aria-label="会下雪的粒子圣诞树，点一点树身会爆开金色光点"></canvas>
+        <button class="star-btn" id="starBtn" type="button" aria-label="点星星许愿">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffd34d" stroke="#c9930a" stroke-width=".8" d="M12 1.8l3.1 6.9 7.5.7-5.6 5 1.6 7.4L12 18.2l-6.6 3.6L7 14.4 1.4 9.4l7.5-.7z"/></svg>
+        </button>
+
+        <div class="wish-card" id="wishCard" role="dialog" aria-live="polite" aria-label="祝福卡片" hidden>
+          <p class="wish-label" id="wishLabel">星 星 的 回 信</p>
+          <p class="wish-text" id="wishText"></p>
+          <button class="wish-close" id="wishClose" type="button">收好了</button>
+        </div>
+
+        <p class="stage-hint">点一点 <b>树身</b> 爆金光 · 点 <b>树顶星星</b> 许愿 · 往下有 <b>拆礼物</b></p>
+      </div>
+    </div>
+
+    <!-- ======== 控制台 ======== -->
+    <div class="dock">
+      <div class="dock-inner">
+        <div class="dock-row" role="group" aria-label="圣诞树主题颜色">
+          <span class="dock-label">主题</span>
+          <button class="swatch" type="button" data-theme="gold" aria-pressed="true" aria-label="经典金主题"><span class="dot" style="background:radial-gradient(circle at 35% 35%, #ffe9ad, #d9a441)"></span></button>
+          <button class="swatch" type="button" data-theme="pink" aria-pressed="false" aria-label="玫瑰粉主题"><span class="dot" style="background:radial-gradient(circle at 35% 35%, #ffe3ee, #e77fa8)"></span></button>
+          <button class="swatch" type="button" data-theme="ice" aria-pressed="false" aria-label="冰雪蓝主题"><span class="dot" style="background:radial-gradient(circle at 35% 35%, #e6f7ff, #5aa7d9)"></span></button>
+          <button class="swatch" type="button" data-theme="emerald" aria-pressed="false" aria-label="翡翠绿主题"><span class="dot" style="background:radial-gradient(circle at 35% 35%, #d9ffe9, #35a06b)"></span></button>
+          <button class="swatch" type="button" data-theme="redgold" aria-pressed="false" aria-label="红金主题"><span class="dot" style="background:radial-gradient(circle at 35% 35%, #ffd9a8, #c93a32)"></span></button>
+          <button class="swatch" type="button" data-theme="auto" aria-pressed="false" aria-label="自动变色巡演"><span class="dot" style="background:conic-gradient(#e9c476,#e77fa8,#5aa7d9,#35a06b,#e9c476)"></span></button>
+          <span class="swatch-name" id="themeName">经典金</span>
+        </div>
+
+        <div class="dock-row">
+          <span class="dock-label">玩法</span>
+          <button class="action-btn" id="musicBtn" type="button" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            铃儿声
+          </button>
+          <button class="action-btn" id="wishBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>
+            许个愿
+          </button>
+          <button class="action-btn" id="giftBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4"/><path d="M12 8v13M5 12v9h14v-9"/><path d="M12 8s-4.5.2-4.5-2.4C7.5 3.4 10.6 3 12 8zM12 8s4.5.2 4.5-2.4C16.5 3.4 13.4 3 12 8z"/></svg>
+            拆礼物
+          </button>
+          <button class="action-btn" id="shapeBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l4 6h-2.6L17 14h-3l4 6H6l4-6H7l3.6-5H8z"/><path d="M12 21v-3"/></svg>
+            换个造型
+          </button>
+          <span class="swatch-name" id="shapeName">螺旋光带</span>
+          <span class="seg" role="group" aria-label="雪量">
+            <button type="button" data-snow="40" aria-pressed="false">小雪</button>
+            <button type="button" data-snow="110" aria-pressed="true">适中</button>
+            <button type="button" data-snow="220" aria-pressed="false">大雪</button>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======== 专属定制 ======== -->
+    <section class="section" aria-labelledby="customTitle">
+      <h2 id="customTitle">把这棵树写上名字，送给 TA</h2>
+      <p class="lede">写上收礼人的名字、祝福和你的落款，树上的那行字会当场换成你的版本，再把祝福卡文案复制走，粘贴到微信里发给 TA 就行。</p>
+      <form class="form-grid" id="customForm">
+        <div class="field">
+          <label for="toName">送给谁</label>
+          <input id="toName" type="text" maxlength="12" placeholder="比如：小雨" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="fromName">你的落款</label>
+          <input id="fromName" type="text" maxlength="12" placeholder="比如：大黄" autocomplete="off" />
+        </div>
+        <div class="field wide">
+          <label for="wishSelect">挑一句祝福</label>
+          <select id="wishSelect">
+            <option value="平安喜乐，万事顺遂，圣诞快乐。">平安喜乐，万事顺遂，圣诞快乐。</option>
+            <option value="今年许下的愿望，明年一个一个实现。">今年许下的愿望，明年一个一个实现。</option>
+            <option value="好好吃饭，好好睡觉，好运自然会来。">好好吃饭，好好睡觉，好运自然会来。</option>
+            <option value="愿你新的一年，钱包鼓鼓，烦恼退散。">愿你新的一年，钱包鼓鼓，烦恼退散。</option>
+            <option value="custom">自己写一句…</option>
+          </select>
+        </div>
+        <div class="field wide" id="customWishWrap" hidden>
+          <label for="customWish">自己写的祝福</label>
+          <input id="customWish" type="text" maxlength="40" placeholder="写一句只说给 TA 听的话" autocomplete="off" />
+        </div>
+      </form>
+      <div class="copy-row">
+        <button class="copy-btn" id="copyBtn" type="button">复制祝福卡文案</button>
+        <button class="gif-btn" id="gifBtn" type="button">保存 GIF 到相册</button>
+        <span class="copy-status" id="copyStatus" role="status"></span>
+      </div>
+      <p class="gif-note">写好名字和祝福后点「保存 GIF 到相册」：会把正在下雪、变色的圣诞树连同你的名字和祝福录成一段约 2 秒的循环动图。生成后点下载按钮保存，或长按动图选「保存到相册」。</p>
+      <div class="gif-result" id="gifResult" hidden>
+        <img id="gifPreview" alt="带名字和祝福的圣诞树动图预览" />
+        <p class="gif-tip">你的圣诞树 GIF 生成好了：点下面按钮下载，或长按上面的动图保存到手机相册。</p>
+        <a class="gif-download" id="gifDownload" href="#" download="圣诞树祝福.gif">下载 GIF</a>
+      </div>
+    </section>
+
+    <footer>
+      <p class="creator-line">由hijaj创作</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gifshot/0.4.5/gifshot.min.js"></script>
+    <script>
+    (function(){
+      "use strict";
+
+      /* ============ 倒计时 ============ */
+      var chip = document.getElementById('countdownChip');
+      function tickCountdown(){
+        var now = new Date();
+        var year = now.getFullYear();
+        var xmas = new Date(year, 11, 25, 0, 0, 0);
+        if (now > new Date(year, 11, 26, 0, 0, 0)) xmas = new Date(year + 1, 11, 25, 0, 0, 0);
+        var diff = xmas - now;
+        if (diff <= 0 && now.getDate() === 25 && now.getMonth() === 11) {
+          chip.textContent = '今天就是圣诞节，圣诞快乐！';
+          return;
+        }
+        var days = Math.floor(diff / 86400000);
+        var hrs = Math.floor(diff % 86400000 / 3600000);
+        var min = Math.floor(diff % 3600000 / 60000);
+        var sec = Math.floor(diff % 60000 / 1000);
+        chip.textContent = '距离圣诞节还有 ' + days + ' 天 ' + hrs + ' 小时 ' + min + ' 分 ' + sec + ' 秒';
+      }
+      tickCountdown();
+      setInterval(tickCountdown, 1000);
+
+      /* ============ 画布：雪 + 粒子圣诞树 + 爆光 ============ */
+      var stage = document.getElementById('stage');
+      var canvas = document.getElementById('treeCanvas');
+      var ctx = canvas.getContext('2d');
+      var W = 0, H = 0, DPR = 1;
+
+      var THEMES = {
+        gold:    { name:'经典金', hues:[42, 50], sat:88, light:62 },
+        pink:    { name:'玫瑰粉', hues:[332, 348], sat:72, light:74 },
+        ice:     { name:'冰雪蓝', hues:[192, 208], sat:82, light:70 },
+        emerald: { name:'翡翠绿', hues:[132, 158], sat:66, light:58 },
+        redgold: { name:'红金双色', hues:[4, 46], sat:85, light:60 },
+        auto:    { name:'自动巡演', hues:[0, 360], sat:80, light:64 }
+      };
+      var themeKey = 'gold';
+      var snowTarget = 110;
+      var seed = 7;
+
+      function rand(){ seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+      function clamp01(v){ return Math.max(0.02, Math.min(0.98, v)); }
+
+      /* ============ 六种圣诞树造型 ============ */
+      var SHAPES = [
+        { key:'spiral', name:'螺旋光带' },
+        { key:'cone',   name:'经典松塔' },
+        { key:'tiers',  name:'层层叠翠' },
+        { key:'double', name:'双星缠绕' },
+        { key:'drop',   name:'水滴圆塔' },
+        { key:'willow', name:'垂枝流光' }
+      ];
+      var shapeKey = 'spiral';
+
+      /* 按造型给一个点安排位置：t=纵向(0顶1底) ang=角度 rFrac=半径比例 droop=下垂量 */
+      function shapeCoord(){
+        var c = { t:0, ang:0, rFrac:0, droop:0 };
+        if (shapeKey === 'cone'){
+          c.t = Math.pow(rand(), 0.9);
+          c.ang = rand() * Math.PI * 2;
+          c.rFrac = c.t * Math.sqrt(rand()) * 1.02;
+        } else if (shapeKey === 'tiers'){
+          var tier = Math.floor(rand() * 4);            // 0=最上层 3=最下层
+          var tierT = 0.18 + tier * 0.24;
+          c.t = clamp01(tierT + (rand() - 0.5) * 0.15);
+          var tierR = 0.34 + tier * 0.22;
+          c.rFrac = tierR * (0.45 + 0.55 * Math.sqrt(rand()));
+          c.ang = rand() * Math.PI * 2;
+        } else if (shapeKey === 'double'){
+          c.t = Math.pow(rand(), 0.82);
+          var strand = rand() < 0.5 ? 0 : Math.PI;
+          c.ang = c.t * Math.PI * 2 * 7 + strand + (rand() - 0.5) * 0.5;
+          c.rFrac = c.t * (0.78 + rand() * 0.3);
+        } else if (shapeKey === 'drop'){
+          c.t = rand();
+          var profile = Math.pow(Math.sin(Math.PI * (0.16 + 0.72 * c.t)), 0.7);
+          c.rFrac = profile * (0.55 + rand() * 0.45);
+          c.ang = rand() * Math.PI * 2;
+        } else if (shapeKey === 'willow'){
+          c.t = Math.pow(rand(), 0.85);
+          c.ang = rand() * Math.PI * 2;
+          c.rFrac = c.t * (0.5 + rand() * 0.6);
+          c.droop = c.rFrac * 0.22;
+        } else { /* spiral 螺旋光带 */
+          c.t = Math.pow(rand(), 0.82);
+          c.ang = c.t * Math.PI * 2 * 9 + rand() * 0.9;
+          c.rFrac = c.t * (0.72 + rand() * 0.42);
+        }
+        return c;
+      }
+
+      var particles = [], ornaments = [], flakes = [], bursts = [];
+      function buildTree(){
+        particles = []; ornaments = [];
+        seed = 7 + Math.floor(Math.random() * 100000);
+        var N = W < 520 ? 950 : 1500;
+        for (var i = 0; i < N; i++){
+          var c = shapeCoord();
+          particles.push({
+            t: c.t,
+            ang: c.ang,
+            rFrac: c.rFrac,
+            droop: c.droop,
+            size: 0.8 + rand() * 1.9,
+            phase: rand() * Math.PI * 2,
+            speed: 0.6 + rand() * 1.8,
+            huePick: rand()
+          });
+        }
+        var M = 54;
+        var ornColors = ['#ff5a52','#ffd34d','#6ec3ff','#ff9de2','#b8ff9d','#ffffff'];
+        for (var j = 0; j < M; j++){
+          var oc = shapeCoord();
+          ornaments.push({
+            t: clamp01(0.1 + oc.t * 0.88),
+            ang: oc.ang,
+            rFrac: oc.rFrac * 0.95,
+            droop: oc.droop,
+            size: 2.4 + rand() * 2.6,
+            color: ornColors[Math.floor(rand() * ornColors.length)],
+            phase: rand() * Math.PI * 2
+          });
+        }
+      }
+      function buildSnow(){
+        flakes = [];
+        for (var i = 0; i < 240; i++){
+          flakes.push({
+            x: Math.random(), y: Math.random(),
+            r: 0.8 + Math.random() * 2.4,
+            vy: 0.00035 + Math.random() * 0.0009,
+            sway: Math.random() * Math.PI * 2,
+            swaySpeed: 0.4 + Math.random() * 1.1,
+            alpha: 0.35 + Math.random() * 0.6
+          });
+        }
+      }
+      function resize(){
+        DPR = Math.min(window.devicePixelRatio || 1, 2);
+        var rect = stage.getBoundingClientRect();
+        W = rect.width; H = rect.height;
+        canvas.width = Math.round(W * DPR);
+        canvas.height = Math.round(H * DPR);
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+        buildTree();
+      }
+      window.addEventListener('resize', resize);
+      buildSnow();
+      resize();
+
+      function particleColor(p, time){
+        var th = THEMES[themeKey];
+        var h;
+        if (themeKey === 'auto'){
+          h = (p.huePick * 60 + time * 14 + p.t * 40) % 360;
+          return 'hsla(' + h + ',86%,66%,';
+        }
+        if (themeKey === 'redgold'){
+          h = p.huePick < 0.55 ? 4 + p.huePick * 14 : 42 + p.huePick * 10;
+          return 'hsla(' + h + ',' + th.sat + '%,' + th.light + '%,';
+        }
+        h = th.hues[0] + p.huePick * (th.hues[1] - th.hues[0]);
+        var l = th.light + Math.sin(time * p.speed + p.phase) * 10;
+        return 'hsla(' + h + ',' + th.sat + '%,' + l + '%,';
+      }
+
+      var start = performance.now();
+      function frame(now){
+        var time = (now - start) / 1000;
+        ctx.clearRect(0, 0, W, H);
+
+        var cx = W / 2;
+        var baseY = H * 0.94;
+        var topY = H * 0.13;
+        var treeH = baseY - topY;
+        var maxR = Math.min(W * 0.42, treeH * 0.46);
+        var rot = time * 0.35;
+
+        /* 星空 */
+        ctx.fillStyle = 'rgba(255,255,255,.55)';
+        for (var s = 0; s < 40; s++){
+          var sx = ((s * 197.3) % W), sy = ((s * 89.7) % (H * 0.5));
+          var tw = 0.25 + 0.55 * Math.abs(Math.sin(time * 0.7 + s));
+          ctx.globalAlpha = tw * 0.6;
+          ctx.fillRect(sx, sy, 1.6, 1.6);
+        }
+        ctx.globalAlpha = 1;
+
+        /* 雪 */
+        var active = Math.min(snowTarget, flakes.length);
+        ctx.fillStyle = '#fff';
+        for (var f = 0; f < active; f++){
+          var fl = flakes[f];
+          fl.y += fl.vy * (H / 560);
+          fl.sway += 0.016 * fl.swaySpeed;
+          if (fl.y > 1.02){ fl.y = -0.02; fl.x = Math.random(); }
+          ctx.globalAlpha = fl.alpha;
+          ctx.beginPath();
+          ctx.arc(fl.x * W + Math.sin(fl.sway) * 14, fl.y * H, fl.r, 0, 6.2832);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        /* 地面光晕 + 树干 */
+        var glow = ctx.createRadialGradient(cx, baseY, 4, cx, baseY, maxR * 1.25);
+        glow.addColorStop(0, 'rgba(233,196,118,.20)');
+        glow.addColorStop(1, 'rgba(233,196,118,0)');
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.ellipse(cx, baseY, maxR * 1.25, 16, 0, 0, 6.2832);
+        ctx.fill();
+        ctx.fillStyle = '#5a3a22';
+        ctx.fillRect(cx - 7, baseY - 4, 14, 18);
+        ctx.fillStyle = '#7a4e2c';
+        ctx.fillRect(cx - 7, baseY - 4, 5, 18);
+
+        /* 粒子树：位置由当前造型决定，亮度保持柔和 */
+        for (var i = 0; i < particles.length; i++){
+          var p = particles[i];
+          var r = p.rFrac * maxR;
+          var a = p.ang + rot * (0.55 + p.t * 0.5);
+          var x = cx + Math.cos(a) * r;
+          var y = topY + Math.min(p.t + (p.droop || 0), 1) * treeH + Math.sin(time * 1.3 + p.phase) * 1.4;
+          var depth = 0.55 + 0.45 * Math.sin(a);
+          var twk = 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(time * p.speed * 2.2 + p.phase));
+          var size = p.size * (0.7 + p.t * 0.7) * depth;
+          ctx.globalAlpha = twk * (0.35 + depth * 0.65);
+          ctx.fillStyle = particleColor(p, time) + '1)';
+          ctx.beginPath();
+          ctx.arc(x, y, size, 0, 6.2832);
+          ctx.fill();
+          if (size > 1.7 && twk > 0.86){
+            ctx.globalAlpha = (twk - 0.86) * 2.2;
+            ctx.beginPath();
+            ctx.arc(x, y, size * 3.1, 0, 6.2832);
+            ctx.fill();
+          }
+        }
+        ctx.globalAlpha = 1;
+
+        /* 彩色挂饰（跟着造型走） */
+        for (var o = 0; o < ornaments.length; o++){
+          var orn = ornaments[o];
+          var orad = orn.rFrac * maxR;
+          var oa = orn.ang + rot * (0.55 + orn.t * 0.5);
+          var ox = cx + Math.cos(oa) * orad;
+          var oy = topY + Math.min(orn.t + (orn.droop || 0), 1) * treeH;
+          var pulse = 0.75 + 0.25 * Math.sin(time * 2 + orn.phase);
+          ctx.globalAlpha = 0.9;
+          ctx.fillStyle = orn.color;
+          ctx.shadowColor = orn.color;
+          ctx.shadowBlur = 12 * pulse;
+          ctx.beginPath();
+          ctx.arc(ox, oy, orn.size * pulse, 0, 6.2832);
+          ctx.fill();
+        }
+        ctx.shadowBlur = 0;
+        ctx.globalAlpha = 1;
+
+        /* 爆光粒子 */
+        for (var b = bursts.length - 1; b >= 0; b--){
+          var bp = bursts[b];
+          bp.x += bp.vx; bp.y += bp.vy;
+          bp.vy += 0.045; bp.vx *= 0.985; bp.vy *= 0.99;
+          bp.life -= 0.011;
+          if (bp.life <= 0){ bursts.splice(b, 1); continue; }
+          ctx.globalAlpha = Math.max(bp.life, 0);
+          ctx.fillStyle = bp.color;
+          ctx.beginPath();
+          ctx.arc(bp.x, bp.y, bp.size * bp.life + 0.4, 0, 6.2832);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+
+      var BURST_COLORS = ['#ffd34d','#ffe9ad','#ff5a52','#6ec3ff','#ff9de2','#ffffff','#3fae7a'];
+      function burst(x, y, n){
+        for (var i = 0; i < n; i++){
+          var ang = Math.random() * Math.PI * 2;
+          var sp = 0.6 + Math.random() * 4.4;
+          bursts.push({
+            x: x, y: y,
+            vx: Math.cos(ang) * sp,
+            vy: Math.sin(ang) * sp - 1.4,
+            size: 1 + Math.random() * 2.6,
+            life: 0.75 + Math.random() * 0.5,
+            color: BURST_COLORS[Math.floor(Math.random() * BURST_COLORS.length)]
+          });
+        }
+        if (bursts.length > 900) bursts.splice(0, bursts.length - 900);
+      }
+      canvas.addEventListener('pointerdown', function(e){
+        var rect = canvas.getBoundingClientRect();
+        burst(e.clientX - rect.left, e.clientY - rect.top, 46);
+      });
+
+      /* ============ 主题 / 雪量 / 造型 ============ */
+      var themeName = document.getElementById('themeName');
+      var swatches = document.querySelectorAll('.swatch');
+      swatches.forEach(function(btn){
+        btn.addEventListener('click', function(){
+          themeKey = btn.getAttribute('data-theme');
+          themeName.textContent = THEMES[themeKey].name;
+          swatches.forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+          var rect = stage.getBoundingClientRect();
+          burst(rect.width / 2, rect.height * 0.5, 30);
+        });
+      });
+      var snowBtns = document.querySelectorAll('[data-snow]');
+      snowBtns.forEach(function(btn){
+        btn.addEventListener('click', function(){
+          snowTarget = parseInt(btn.getAttribute('data-snow'), 10);
+          snowBtns.forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        });
+      });
+      /* 换个造型：从六种造型里随机抽一个（不和当前重复） */
+      var shapeBtn = document.getElementById('shapeBtn');
+      var shapeName = document.getElementById('shapeName');
+      shapeBtn.addEventListener('click', function(){
+        var next = shapeKey;
+        while (next === shapeKey){
+          next = SHAPES[Math.floor(Math.random() * SHAPES.length)].key;
+        }
+        shapeKey = next;
+        for (var i = 0; i < SHAPES.length; i++){
+          if (SHAPES[i].key === shapeKey) shapeName.textContent = SHAPES[i].name;
+        }
+        buildTree();
+        var rect = stage.getBoundingClientRect();
+        burst(rect.width / 2, rect.height * 0.5, 36);
+      });
+
+      /* ============ 许愿 / 礼物 ============ */
+      var WISHES = [
+        '愿你今年的烦恼，都被这一场雪轻轻埋掉。',
+        '愿你想见的人，都能在这个冬天见上一面。',
+        '平安夜的苹果先给你，剩下的快乐慢慢来。',
+        '愿新的一年：工资涨，头发在，觉睡够，饭吃香。',
+        '愿你被惦记、被偏爱，也被好运追着跑。',
+        '天冷了，愿有人给你留灯，也有人陪你看雪。',
+        '愿你许下的每一个小愿望，都排着队实现。',
+        '今年辛苦了。明年，请对自己再好一点。'
+      ];
+      var GIFT_NOTES = [
+        '拆到一颗「好运糖」：含在嘴里，今天剩下的时间都会顺顺利利。',
+        '拆到一张「免烦恼券」：凭此券，今晚的烦恼全部作废。',
+        '拆到一小瓶「勇气」：那件犹豫很久的事，可以开始了。',
+        '拆到一个「拥抱」：隔着屏幕的，热乎的，刚好够暖一整个冬天。',
+        '拆到一张「中奖预告」：奖品保密，兑奖日期在明年。',
+        '拆到一颗「平安果」：平平安安，就是今年最好的礼物。'
+      ];
+      var wishCard = document.getElementById('wishCard');
+      var wishLabel = document.getElementById('wishLabel');
+      var wishText = document.getElementById('wishText');
+      var wishTimer = null;
+      function hideCard(){
+        wishCard.classList.remove('show');
+        setTimeout(function(){ wishCard.hidden = true; }, 260);
+      }
+      function showCard(label, text){
+        wishLabel.textContent = label;
+        wishText.textContent = text;
+        wishCard.hidden = false;
+        requestAnimationFrame(function(){
+          requestAnimationFrame(function(){ wishCard.classList.add('show'); });
+        });
+        clearTimeout(wishTimer);
+        wishTimer = setTimeout(hideCard, 6000);
+      }
+      document.getElementById('wishClose').addEventListener('click', function(){
+        clearTimeout(wishTimer);
+        hideCard();
+      });
+      function doWish(){
+        var rect = stage.getBoundingClientRect();
+        burst(rect.width / 2, rect.height * 0.115, 70);
+        showCard('星 星 的 回 信', WISHES[Math.floor(Math.random() * WISHES.length)]);
+      }
+      document.getElementById('wishBtn').addEventListener('click', doWish);
+      document.getElementById('starBtn').addEventListener('click', doWish);
+      document.getElementById('giftBtn').addEventListener('click', function(){
+        var rect = stage.getBoundingClientRect();
+        burst(rect.width / 2, rect.height * 0.9, 56);
+        showCard('礼 物 拆 开 了', GIFT_NOTES[Math.floor(Math.random() * GIFT_NOTES.length)]);
+      });
+
+      /* ============ 定制祝福 ============ */
+      var toName = document.getElementById('toName');
+      var fromName = document.getElementById('fromName');
+      var wishSelect = document.getElementById('wishSelect');
+      var customWish = document.getElementById('customWish');
+      var customWishWrap = document.getElementById('customWishWrap');
+      var greetingLine = document.getElementById('greetingLine');
+
+      function currentWish(){
+        if (wishSelect.value === 'custom'){
+          return customWish.value.trim() || '圣诞快乐，愿你平安喜乐。';
+        }
+        return wishSelect.value;
+      }
+      function renderGreeting(){
+        var to = toName.value.trim();
+        var from = fromName.value.trim();
+        var wish = currentWish();
+        var html = '';
+        if (to) html += '送给 <span class="to-name">' + escapeHtml(to) + '</span>：';
+        html += escapeHtml(wish);
+        if (from) html += ' <span class="from-name">—— ' + escapeHtml(from) + '</span>';
+        greetingLine.innerHTML = html;
+      }
+      function escapeHtml(s){
+        return s.replace(/[&<>"']/g, function(c){
+          return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+        });
+      }
+      [toName, fromName, customWish].forEach(function(el){
+        el.addEventListener('input', renderGreeting);
+      });
+      wishSelect.addEventListener('change', function(){
+        customWishWrap.hidden = wishSelect.value !== 'custom';
+        if (wishSelect.value === 'custom') customWish.focus();
+        renderGreeting();
+      });
+      document.getElementById('customForm').addEventListener('submit', function(e){ e.preventDefault(); });
+      renderGreeting();
+
+      var copyStatus = document.getElementById('copyStatus');
+      document.getElementById('copyBtn').addEventListener('click', function(){
+        var to = toName.value.trim();
+        var from = fromName.value.trim();
+        var text = '🎄 圣诞快乐！\n';
+        if (to) text += '送给 ' + to + '：\n';
+        text += currentWish() + '\n';
+        text += '我给你留了一棵手机上点开就能看的圣诞树，会下雪、会变色，点一点还会爆金光。';
+        if (from) text += '\n—— ' + from;
+        function done(){
+          copyStatus.textContent = '已复制，去粘贴给 TA 吧。';
+          setTimeout(function(){ copyStatus.textContent = ''; }, 3500);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text); done(); });
+        } else { fallbackCopy(text); done(); }
+      });
+      function fallbackCopy(text){
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      /* ============ 保存 GIF：把树 + 名字 + 祝福录成动图 ============ */
+      var gifBtn = document.getElementById('gifBtn');
+      var gifResult = document.getElementById('gifResult');
+      var gifPreview = document.getElementById('gifPreview');
+      var gifDownload = document.getElementById('gifDownload');
+      var GIF_W = 480, GIF_H = 640;
+
+      function wrapLines(c, text, maxWidth){
+        var lines = [], line = '';
+        for (var i = 0; i < text.length; i++){
+          var test = line + text[i];
+          if (c.measureText(test).width > maxWidth && line){
+            lines.push(line);
+            line = text[i];
+          } else { line = test; }
+        }
+        if (line) lines.push(line);
+        return lines;
+      }
+      function drawGifFrame(octx){
+        var grad = octx.createLinearGradient(0, 0, 0, GIF_H);
+        grad.addColorStop(0, '#04070c');
+        grad.addColorStop(0.78, '#08131f');
+        grad.addColorStop(1, '#071510');
+        octx.fillStyle = grad;
+        octx.fillRect(0, 0, GIF_W, GIF_H);
+
+        octx.textAlign = 'center';
+        octx.textBaseline = 'alphabetic';
+        octx.shadowColor = 'rgba(233,196,118,.55)';
+        octx.shadowBlur = 16;
+        octx.fillStyle = '#e9c476';
+        octx.font = '52px "Great Vibes", cursive';
+        octx.fillText('Merry Christmas', GIF_W / 2, 72);
+        octx.shadowBlur = 0;
+
+        /* 把舞台画布按 cover 方式裁进中间区域，保留下雪和爆光 */
+        var dx = 0, dy = 92, dw = GIF_W, dh = 392;
+        var sw = canvas.width, sh = canvas.height;
+        var scale = Math.max(dw / sw, dh / sh);
+        var cw = dw / scale, ch = dh / scale;
+        var sx = (sw - cw) / 2, sy = (sh - ch) / 2;
+        try { octx.drawImage(canvas, sx, sy, cw, ch, dx, dy, dw, dh); } catch (e) {}
+
+        /* 名字 + 祝福 + 落款 */
+        var to = toName.value.trim();
+        var from = fromName.value.trim();
+        var text = (to ? '送给 ' + to + '：' : '') + currentWish() + (from ? ' —— ' + from : '');
+        octx.fillStyle = '#eef4f8';
+        octx.font = '21px "Noto Serif SC", serif';
+        var lines = wrapLines(octx, text, GIF_W - 72).slice(0, 3);
+        var y = 538;
+        for (var li = 0; li < lines.length; li++){
+          octx.fillText(lines[li], GIF_W / 2, y);
+          y += 32;
+        }
+
+        octx.strokeStyle = 'rgba(233,196,118,.45)';
+        octx.lineWidth = 2;
+        octx.strokeRect(7, 7, GIF_W - 14, GIF_H - 14);
+      }
+
+      gifBtn.addEventListener('click', function(){
+        if (typeof window.gifshot === 'undefined'){
+          copyStatus.textContent = 'GIF 组件没加载成功，请联网后刷新页面再试。';
+          return;
+        }
+        gifBtn.disabled = true;
+        gifResult.hidden = true;
+        copyStatus.textContent = '正在录制圣诞树…';
+        var off = document.createElement('canvas');
+        off.width = GIF_W; off.height = GIF_H;
+        var octx = off.getContext('2d');
+        var frames = [];
+        var TOTAL = 16, STEP = 110;
+        var idx = 0;
+        function capture(){
+          drawGifFrame(octx);
+          frames.push(off.toDataURL('image/jpeg', 0.88));
+          idx++;
+          if (idx < TOTAL){
+            setTimeout(capture, STEP);
+          } else {
+            copyStatus.textContent = '正在合成 GIF…';
+            window.gifshot.createGIF({
+              images: frames,
+              interval: 0.11,
+              gifWidth: GIF_W,
+              gifHeight: GIF_H,
+              sampleInterval: 10,
+              numWorkers: 2,
+              progressCallback: function(p){
+                copyStatus.textContent = '正在合成 GIF… ' + Math.round(p * 100) + '%';
+              }
+            }, function(obj){
+              gifBtn.disabled = false;
+              if (!obj || obj.error || !obj.image){
+                copyStatus.textContent = '生成失败了，再点一次试试。';
+                return;
+              }
+              gifPreview.src = obj.image;
+              gifDownload.href = obj.image;
+              gifResult.hidden = false;
+              copyStatus.textContent = '生成好了，下载或长按动图就能存到相册。';
+              gifResult.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+          }
+        }
+        capture();
+      });
+
+      /* ============ 铃儿声（Web Audio 合成铃铛版 Jingle Bells） ============ */
+      var audioCtx = null, musicOn = false, musicTimer = null, noteIdx = 0;
+      var musicBtn = document.getElementById('musicBtn');
+      // Jingle Bells 副歌：[音高Hz, 拍数]，0 = 休止
+      var MELODY = [
+        [329.63,1],[329.63,1],[329.63,2],[329.63,1],[329.63,1],[329.63,2],
+        [329.63,1],[392,1],[261.63,1.5],[293.66,0.5],[329.63,4],
+        [349.23,1],[349.23,1],[349.23,1.5],[349.23,0.5],[349.23,1],[329.63,1],[329.63,1],[329.63,0.5],[329.63,0.5],
+        [329.63,1],[293.66,1],[329.63,1],[293.66,2],[392,2],
+        [329.63,1],[329.63,1],[329.63,2],[329.63,1],[329.63,1],[329.63,2],
+        [329.63,1],[392,1],[261.63,1.5],[293.66,0.5],[329.63,4],
+        [349.23,1],[349.23,1],[349.23,1.5],[349.23,0.5],[349.23,1],[329.63,1],[329.63,1],[329.63,0.5],[329.63,0.5],
+        [392,1],[392,1],[349.23,1],[293.66,1],[261.63,4],[0,2]
+      ];
+      var BEAT = 0.42;
+      function bell(freq, when, dur){
+        var t = audioCtx.currentTime + when;
+        var gain = audioCtx.createGain();
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(0.22, t + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + Math.max(dur, 0.7));
+        gain.connect(audioCtx.destination);
+        [1, 2.76, 5.4].forEach(function(mult, i){
+          var osc = audioCtx.createOscillator();
+          osc.type = 'sine';
+          osc.frequency.value = freq * mult;
+          var og = audioCtx.createGain();
+          og.gain.value = i === 0 ? 1 : (i === 1 ? 0.35 : 0.12);
+          osc.connect(og); og.connect(gain);
+          osc.start(t); osc.stop(t + Math.max(dur, 0.7) + 0.05);
+        });
+      }
+      function scheduleStep(){
+        if (!musicOn) return;
+        var item = MELODY[noteIdx % MELODY.length];
+        noteIdx++;
+        if (item[0] > 0) bell(item[0], 0, item[1] * BEAT);
+        musicTimer = setTimeout(scheduleStep, item[1] * BEAT * 1000);
+      }
+      musicBtn.addEventListener('click', function(){
+        if (!audioCtx){
+          var AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC){ copyStatus.textContent = ''; return; }
+          audioCtx = new AC();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        musicOn = !musicOn;
+        musicBtn.classList.toggle('on', musicOn);
+        musicBtn.setAttribute('aria-pressed', musicOn ? 'true' : 'false');
+        if (musicOn){ noteIdx = 0; scheduleStep(); }
+        else { clearTimeout(musicTimer); }
+      });
+    })();
+    </script>
+  </body>
+</html>
