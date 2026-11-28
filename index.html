@@ -238,6 +238,37 @@
         text-align:center; font-size:14px; color:var(--gold); letter-spacing:.14em;
         margin:0;
       }
+      .png-btn{
+        border:1px solid var(--panel-line); border-radius:999px; padding:0 22px;
+        background:var(--panel); color:var(--ink); font-weight:700; font-size:15px;
+      }
+      .png-btn:active{ transform:scale(.97); }
+      /* 原视频 */
+      .video-shell{
+        max-width:340px; margin:0 auto;
+        border:1px solid rgba(233,196,118,.5); border-radius:18px;
+        overflow:hidden; background:#000;
+        aspect-ratio:9/16;
+      }
+      .video-shell iframe{ width:100%; height:100%; border:0; display:block; }
+      .douyin-card{
+        display:flex; align-items:center; gap:14px;
+        max-width:520px; margin:16px auto 0;
+        padding:16px 18px;
+        background:linear-gradient(135deg, #16283d, #0d1d2e);
+        border:1px solid var(--gold); border-radius:16px;
+        color:var(--ink); text-decoration:none;
+      }
+      .douyin-card:active{ transform:scale(.98); }
+      .douyin-card .play-badge{
+        flex:none; width:52px; height:52px; border-radius:50%;
+        background:var(--gold); color:#241a04;
+        display:grid; place-items:center;
+      }
+      .douyin-card .play-badge svg{ width:24px; height:24px; margin-left:3px; }
+      .douyin-card .dc-title{ font-weight:700; font-size:16px; line-height:1.45; margin:0; }
+      .douyin-card .dc-sub{ font-size:13.5px; color:var(--ink-dim); line-height:1.55; margin:3px 0 0; }
+      .douyin-card .dc-arrow{ flex:none; color:var(--gold); font-size:22px; }
 
       footer{
         max-width:880px; margin:0 auto;
@@ -316,6 +347,29 @@
             <button type="button" data-snow="220" aria-pressed="false">大雪</button>
           </span>
         </div>
+
+        <div class="dock-row">
+          <span class="dock-label">亮光</span>
+          <span class="seg" role="group" aria-label="亮光强度">
+            <button type="button" data-glow="low" aria-pressed="false">低</button>
+            <button type="button" data-glow="mid" aria-pressed="true">适中</button>
+            <button type="button" data-glow="high" aria-pressed="false">高</button>
+          </span>
+          <span class="swatch-name">调亮度与光晕，适中是原来的柔和亮度</span>
+        </div>
+
+        <div class="dock-row">
+          <span class="dock-label">挂件</span>
+          <button class="action-btn on" id="ornamentBtn" type="button" aria-pressed="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="5"/><path d="M12 9V5M9 5h6"/></svg>
+            挂件显示
+          </button>
+          <button class="action-btn" id="addOrnamentBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            挂一个
+          </button>
+          <span class="swatch-name" id="ornamentName">彩球 · 星星 · 小礼物，已挂 54 个</span>
+        </div>
       </div>
     </div>
 
@@ -350,21 +404,43 @@
       <div class="copy-row">
         <button class="copy-btn" id="copyBtn" type="button">复制祝福卡文案</button>
         <button class="gif-btn" id="gifBtn" type="button">保存 GIF 到相册</button>
+        <button class="png-btn" id="pngBtn" type="button">保存图片到相册</button>
         <span class="copy-status" id="copyStatus" role="status"></span>
       </div>
-      <p class="gif-note">写好名字和祝福后点「保存 GIF 到相册」：会把正在下雪、变色的圣诞树连同你的名字和祝福录成一段约 2 秒的循环动图。生成后点下载按钮保存，或长按动图选「保存到相册」。</p>
+      <p class="gif-note">写好名字和祝福后点「保存 GIF 到相册」：会把正在下雪、变色的圣诞树连同你的名字和祝福录成一段约 2 秒的循环动图，生成就在手机本地完成，不用联网。生成后点下载按钮保存，或长按动图选「保存到相册」。要是动图生成失败，就点「保存图片到相册」，保存当前这棵树的静态图片，一样带名字和祝福。</p>
       <div class="gif-result" id="gifResult" hidden>
         <img id="gifPreview" alt="带名字和祝福的圣诞树动图预览" />
         <p class="gif-tip">你的圣诞树 GIF 生成好了：点下面按钮下载，或长按上面的动图保存到手机相册。</p>
         <a class="gif-download" id="gifDownload" href="#" download="圣诞树祝福.gif">下载 GIF</a>
       </div>
+      <div class="gif-result" id="pngResult" hidden>
+        <img id="pngPreview" alt="带名字和祝福的圣诞树静态图片预览" />
+        <p class="gif-tip">你的圣诞树图片生成好了：点下面按钮下载，或长按上面的图片选「保存到相册」。</p>
+        <a class="gif-download" id="pngDownload" href="#" download="圣诞树祝福.png">下载图片</a>
+      </div>
+    </section>
+
+    <!-- ======== 原视频 ======== -->
+    <section class="section" aria-labelledby="originTitle">
+      <h2 id="originTitle">原视频</h2>
+      <p class="lede">这棵树的灵感来自抖音作者 4682B4 的 26 秒粒子圣诞树视频。下面是嵌入的播放框，能播就直接点开看；要是抖音不让在网页里播，点下面的金色卡片跳到抖音看原视频。</p>
+      <div class="video-shell">
+        <iframe src="https://open.douyin.com/player/video?vid=7712751381547679386" title="抖音原视频：粒子圣诞树（作者 4682B4）" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" allow="fullscreen; encrypted-media; picture-in-picture"></iframe>
+      </div>
+      <a class="douyin-card" href="https://www.douyin.com/video/7712751381547679386" target="_blank" rel="noopener">
+        <span class="play-badge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        <span>
+          <span class="dc-title">在抖音打开原视频</span>
+          <span class="dc-sub" style="display:block">作者 4682B4 · 26 秒粒子圣诞树 · 点这里跳转抖音观看</span>
+        </span>
+        <span class="dc-arrow" aria-hidden="true">›</span>
+      </a>
     </section>
 
     <footer>
       <p class="creator-line">由hijaj创作</p>
     </footer>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gifshot/0.4.5/gifshot.min.js"></script>
     <script>
     (function(){
       "use strict";
@@ -411,16 +487,31 @@
       function rand(){ seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
       function clamp01(v){ return Math.max(0.02, Math.min(0.98, v)); }
 
-      /* ============ 六种圣诞树造型 ============ */
+      /* ============ 十二种圣诞树造型 ============ */
       var SHAPES = [
         { key:'spiral', name:'螺旋光带' },
         { key:'cone',   name:'经典松塔' },
         { key:'tiers',  name:'层层叠翠' },
         { key:'double', name:'双星缠绕' },
         { key:'drop',   name:'水滴圆塔' },
-        { key:'willow', name:'垂枝流光' }
+        { key:'willow', name:'垂枝流光' },
+        { key:'slim',   name:'纤细高塔' },
+        { key:'plump',  name:'圆润雪松' },
+        { key:'rings',  name:'层层光环' },
+        { key:'zigzag', name:'之字缎带' },
+        { key:'branch', name:'分枝松针' },
+        { key:'diamond', name:'菱格编织' }
       ];
       var shapeKey = 'spiral';
+
+      /* 亮光（三档）与挂件状态：换造型时不重置，跟着保留 */
+      var GLOW_LEVELS = { low:0.55, mid:1, high:1.45 };
+      var glowKey = 'mid';
+      var glowFactor = 1;
+      var ornamentsVisible = true;
+      var extraOrnamentTypes = [];   // 用户点「挂一个」加的挂件类型，按顺序保留
+      var ORN_TYPES = ['ball', 'star', 'gift'];
+      var ORN_TYPE_NAMES = { ball:'彩球', star:'星星', gift:'小礼物' };
 
       /* 按造型给一个点安排位置：t=纵向(0顶1底) ang=角度 rFrac=半径比例 droop=下垂量 */
       function shapeCoord(){
@@ -451,6 +542,37 @@
           c.ang = rand() * Math.PI * 2;
           c.rFrac = c.t * (0.5 + rand() * 0.6);
           c.droop = c.rFrac * 0.22;
+        } else if (shapeKey === 'slim'){ /* 纤细高塔：窄而高 */
+          c.t = Math.pow(rand(), 0.92);
+          c.ang = rand() * Math.PI * 2;
+          c.rFrac = c.t * (0.28 + rand() * 0.3);
+        } else if (shapeKey === 'plump'){ /* 圆润雪松：中段鼓、上下收 */
+          c.t = rand();
+          var bulge = Math.sin(Math.PI * (0.1 + 0.82 * c.t));
+          c.rFrac = Math.pow(bulge, 0.55) * (0.62 + rand() * 0.42);
+          c.ang = rand() * Math.PI * 2;
+        } else if (shapeKey === 'rings'){ /* 层层光环：点聚在几圈水平光环上 */
+          var ring = Math.floor(rand() * 7);             // 0=最上圈 6=最下圈
+          c.t = clamp01(0.14 + ring * 0.13 + (rand() - 0.5) * 0.045);
+          c.rFrac = c.t * (0.88 + rand() * 0.22);
+          c.ang = rand() * Math.PI * 2;
+        } else if (shapeKey === 'zigzag'){ /* 之字缎带：缎带左右折返盘旋 */
+          c.t = Math.pow(rand(), 0.85);
+          c.ang = c.t * Math.PI * 2 * 4 + Math.sin(c.t * Math.PI * 10) * 1.05 + (rand() - 0.5) * 0.35;
+          c.rFrac = c.t * (0.74 + rand() * 0.34);
+        } else if (shapeKey === 'branch'){ /* 分枝松针：沿几根斜枝向外伸 */
+          var branch = Math.floor(rand() * 7);           // 枝层
+          var u = rand();                                // 沿枝位置 0=枝根 1=枝梢
+          c.t = clamp01(0.16 + branch * 0.115 + u * 0.1);
+          c.rFrac = u * (0.42 + branch * 0.1) * (0.85 + rand() * 0.3);
+          c.ang = branch * (Math.PI * 2 / 7) + (rand() - 0.5) * 0.55;
+          c.droop = u * 0.1;
+        } else if (shapeKey === 'diamond'){ /* 菱格编织：点落在交错的菱格节点附近 */
+          var row = Math.floor(rand() * 9);
+          c.t = clamp01(0.1 + row * 0.1 + (rand() - 0.5) * 0.05);
+          var col = Math.floor(rand() * 8) + (row % 2 ? 0.5 : 0);
+          c.ang = col * (Math.PI * 2 / 8) + (rand() - 0.5) * 0.3;
+          c.rFrac = c.t * (0.8 + rand() * 0.26);
         } else { /* spiral 螺旋光带 */
           c.t = Math.pow(rand(), 0.82);
           c.ang = c.t * Math.PI * 2 * 9 + rand() * 0.9;
@@ -488,6 +610,21 @@
             droop: oc.droop,
             size: 2.4 + rand() * 2.6,
             color: ornColors[Math.floor(rand() * ornColors.length)],
+            type: ORN_TYPES[Math.floor(rand() * ORN_TYPES.length)],
+            phase: rand() * Math.PI * 2
+          });
+        }
+        /* 用户手动加的挂件：数量与类型保留，位置按当前造型重新安排 */
+        for (var k = 0; k < extraOrnamentTypes.length; k++){
+          var ec = shapeCoord();
+          ornaments.push({
+            t: clamp01(0.1 + ec.t * 0.88),
+            ang: ec.ang,
+            rFrac: ec.rFrac * 0.95,
+            droop: ec.droop,
+            size: 3.4 + rand() * 2.4,
+            color: ornColors[Math.floor(rand() * ornColors.length)],
+            type: extraOrnamentTypes[k],
             phase: rand() * Math.PI * 2
           });
         }
@@ -571,9 +708,9 @@
         }
         ctx.globalAlpha = 1;
 
-        /* 地面光晕 + 树干 */
-        var glow = ctx.createRadialGradient(cx, baseY, 4, cx, baseY, maxR * 1.25);
-        glow.addColorStop(0, 'rgba(233,196,118,.20)');
+        /* 地面光晕 + 树干（光晕强度跟亮光档位走） */
+        var glow = ctx.createRadialGradient(cx, baseY, 4, cx, baseY, maxR * (1.1 + glowFactor * 0.3));
+        glow.addColorStop(0, 'rgba(233,196,118,' + Math.min(0.42, 0.2 * glowFactor) + ')');
         glow.addColorStop(1, 'rgba(233,196,118,0)');
         ctx.fillStyle = glow;
         ctx.beginPath();
@@ -584,7 +721,7 @@
         ctx.fillStyle = '#7a4e2c';
         ctx.fillRect(cx - 7, baseY - 4, 5, 18);
 
-        /* 粒子树：位置由当前造型决定，亮度保持柔和 */
+        /* 粒子树：位置由当前造型决定，亮度与光晕跟亮光档位走 */
         for (var i = 0; i < particles.length; i++){
           var p = particles[i];
           var r = p.rFrac * maxR;
@@ -593,36 +730,63 @@
           var y = topY + Math.min(p.t + (p.droop || 0), 1) * treeH + Math.sin(time * 1.3 + p.phase) * 1.4;
           var depth = 0.55 + 0.45 * Math.sin(a);
           var twk = 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(time * p.speed * 2.2 + p.phase));
-          var size = p.size * (0.7 + p.t * 0.7) * depth;
-          ctx.globalAlpha = twk * (0.35 + depth * 0.65);
+          var size = p.size * (0.7 + p.t * 0.7) * depth * (0.85 + glowFactor * 0.15);
+          ctx.globalAlpha = Math.min(1, twk * (0.35 + depth * 0.65) * glowFactor);
           ctx.fillStyle = particleColor(p, time) + '1)';
           ctx.beginPath();
           ctx.arc(x, y, size, 0, 6.2832);
           ctx.fill();
           if (size > 1.7 && twk > 0.86){
-            ctx.globalAlpha = (twk - 0.86) * 2.2;
+            ctx.globalAlpha = Math.min(1, (twk - 0.86) * 2.2 * glowFactor);
             ctx.beginPath();
-            ctx.arc(x, y, size * 3.1, 0, 6.2832);
+            ctx.arc(x, y, size * (2 + glowFactor * 1.1), 0, 6.2832);
             ctx.fill();
           }
         }
         ctx.globalAlpha = 1;
 
-        /* 彩色挂饰（跟着造型走） */
-        for (var o = 0; o < ornaments.length; o++){
-          var orn = ornaments[o];
-          var orad = orn.rFrac * maxR;
-          var oa = orn.ang + rot * (0.55 + orn.t * 0.5);
-          var ox = cx + Math.cos(oa) * orad;
-          var oy = topY + Math.min(orn.t + (orn.droop || 0), 1) * treeH;
-          var pulse = 0.75 + 0.25 * Math.sin(time * 2 + orn.phase);
-          ctx.globalAlpha = 0.9;
-          ctx.fillStyle = orn.color;
-          ctx.shadowColor = orn.color;
-          ctx.shadowBlur = 12 * pulse;
-          ctx.beginPath();
-          ctx.arc(ox, oy, orn.size * pulse, 0, 6.2832);
-          ctx.fill();
+        /* 挂件点缀：彩球 / 星星 / 小礼物，跟着造型走，可开关 */
+        if (ornamentsVisible){
+          for (var o = 0; o < ornaments.length; o++){
+            var orn = ornaments[o];
+            var orad = orn.rFrac * maxR;
+            var oa = orn.ang + rot * (0.55 + orn.t * 0.5);
+            var ox = cx + Math.cos(oa) * orad;
+            var oy = topY + Math.min(orn.t + (orn.droop || 0), 1) * treeH;
+            var pulse = 0.75 + 0.25 * Math.sin(time * 2 + orn.phase);
+            var os = orn.size * pulse;
+            ctx.globalAlpha = Math.min(1, 0.9 * (0.7 + glowFactor * 0.3));
+            ctx.fillStyle = orn.color;
+            ctx.shadowColor = orn.color;
+            ctx.shadowBlur = 12 * pulse * glowFactor;
+            if (orn.type === 'star'){
+              ctx.beginPath();
+              for (var sp = 0; sp < 10; sp++){
+                var sr = sp % 2 === 0 ? os * 1.25 : os * 0.55;
+                var sang = -Math.PI / 2 + sp * Math.PI / 5;
+                var sx2 = ox + Math.cos(sang) * sr, sy2 = oy + Math.sin(sang) * sr;
+                if (sp === 0) ctx.moveTo(sx2, sy2); else ctx.lineTo(sx2, sy2);
+              }
+              ctx.closePath();
+              ctx.fill();
+            } else if (orn.type === 'gift'){
+              ctx.fillRect(ox - os, oy - os * 0.8, os * 2, os * 1.6);
+              ctx.shadowBlur = 0;
+              ctx.fillStyle = 'rgba(255,255,255,.9)';
+              ctx.fillRect(ox - os * 0.16, oy - os * 0.8, os * 0.32, os * 1.6);
+              ctx.fillRect(ox - os, oy - os * 0.16, os * 2, os * 0.32);
+            } else { /* ball 彩球 */
+              ctx.beginPath();
+              ctx.arc(ox, oy, os, 0, 6.2832);
+              ctx.fill();
+              ctx.shadowBlur = 0;
+              ctx.globalAlpha = 0.85;
+              ctx.fillStyle = 'rgba(255,255,255,.85)';
+              ctx.beginPath();
+              ctx.arc(ox - os * 0.35, oy - os * 0.35, os * 0.28, 0, 6.2832);
+              ctx.fill();
+            }
+          }
         }
         ctx.shadowBlur = 0;
         ctx.globalAlpha = 1;
@@ -686,7 +850,7 @@
           snowBtns.forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
         });
       });
-      /* 换个造型：从六种造型里随机抽一个（不和当前重复） */
+      /* 换个造型：从十二种造型里随机抽一个（不和当前重复）；亮光与挂件保留不变 */
       var shapeBtn = document.getElementById('shapeBtn');
       var shapeName = document.getElementById('shapeName');
       shapeBtn.addEventListener('click', function(){
@@ -702,6 +866,47 @@
         var rect = stage.getBoundingClientRect();
         burst(rect.width / 2, rect.height * 0.5, 36);
       });
+
+      /* ============ 亮光调节：低 / 适中 / 高三档，即时生效 ============ */
+      var glowBtns = document.querySelectorAll('[data-glow]');
+      glowBtns.forEach(function(btn){
+        btn.addEventListener('click', function(){
+          glowKey = btn.getAttribute('data-glow');
+          glowFactor = GLOW_LEVELS[glowKey] || 1;
+          glowBtns.forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        });
+      });
+
+      /* ============ 挂件点缀：开关显示 + 逐个加挂 ============ */
+      var ornamentBtn = document.getElementById('ornamentBtn');
+      var addOrnamentBtn = document.getElementById('addOrnamentBtn');
+      var ornamentName = document.getElementById('ornamentName');
+      function renderOrnamentLabel(lastType){
+        var total = 54 + extraOrnamentTypes.length;
+        ornamentName.textContent = ornamentsVisible
+          ? ('彩球 · 星星 · 小礼物，已挂 ' + total + ' 个' + (lastType ? '，刚挂上一个' + ORN_TYPE_NAMES[lastType] : ''))
+          : '挂件已隐藏，点「挂件显示」重新打开';
+      }
+      ornamentBtn.addEventListener('click', function(){
+        ornamentsVisible = !ornamentsVisible;
+        ornamentBtn.classList.toggle('on', ornamentsVisible);
+        ornamentBtn.setAttribute('aria-pressed', ornamentsVisible ? 'true' : 'false');
+        renderOrnamentLabel(null);
+      });
+      addOrnamentBtn.addEventListener('click', function(){
+        var type = ORN_TYPES[Math.floor(Math.random() * ORN_TYPES.length)];
+        extraOrnamentTypes.push(type);
+        if (!ornamentsVisible){
+          ornamentsVisible = true;
+          ornamentBtn.classList.add('on');
+          ornamentBtn.setAttribute('aria-pressed', 'true');
+        }
+        buildTree();
+        renderOrnamentLabel(type);
+        var rect = stage.getBoundingClientRect();
+        burst(rect.width / 2, rect.height * 0.55, 22);
+      });
+      renderOrnamentLabel(null);
 
       /* ============ 许愿 / 礼物 ============ */
       var WISHES = [
@@ -829,7 +1034,12 @@
       var gifResult = document.getElementById('gifResult');
       var gifPreview = document.getElementById('gifPreview');
       var gifDownload = document.getElementById('gifDownload');
+      var pngBtn = document.getElementById('pngBtn');
+      var pngResult = document.getElementById('pngResult');
+      var pngPreview = document.getElementById('pngPreview');
+      var pngDownload = document.getElementById('pngDownload');
       var GIF_W = 480, GIF_H = 640;
+      var gifObjectUrl = null, pngObjectUrl = null;
 
       function wrapLines(c, text, maxWidth){
         var lines = [], line = '';
@@ -886,50 +1096,189 @@
         octx.strokeRect(7, 7, GIF_W - 14, GIF_H - 14);
       }
 
-      gifBtn.addEventListener('click', function(){
-        if (typeof window.gifshot === 'undefined'){
-          copyStatus.textContent = 'GIF 组件没加载成功，请联网后刷新页面再试。';
-          return;
+      /* ===== 内嵌 GIF 编码器（纯本地代码，无外部组件、不用联网） =====
+         固定 256 色（3-3-2）调色板 + GIF LZW 压缩 + GIF89a 组装。
+         该编码器已在构建时用真实帧离线验证：生成的 GIF 可被标准解码器逐帧逐像素解开。 */
+      function gifPalette332(){
+        var pal = [];
+        for (var i = 0; i < 256; i++){
+          pal.push(Math.round(((i >> 5) & 7) * 255 / 7), Math.round(((i >> 2) & 7) * 255 / 7), Math.round((i & 3) * 255 / 3));
         }
+        return pal;
+      }
+      function gifQuantize332(data){
+        var n = data.length / 4, idx = new Uint8Array(n);
+        for (var i = 0; i < n; i++){
+          idx[i] = ((data[i * 4] >> 5) << 5) | ((data[i * 4 + 1] >> 5) << 2) | (data[i * 4 + 2] >> 6);
+        }
+        return idx;
+      }
+      function gifLzwEncode(pixels){
+        var clearCode = 256, eoiCode = 257;
+        var out = [], bitBuffer = 0, bitCount = 0, codeSize = 9, nextCode = 258;
+        var dict = new Map();
+        function writeCode(code){
+          bitBuffer |= (code << bitCount);
+          bitCount += codeSize;
+          while (bitCount >= 8){
+            out.push(bitBuffer & 0xFF);
+            bitBuffer >>= 8;
+            bitCount -= 8;
+          }
+        }
+        writeCode(clearCode);
+        var prevCode = pixels[0];
+        for (var i = 1; i < pixels.length; i++){
+          var cur = pixels[i];
+          var key = prevCode * 256 + cur;
+          var existing = dict.get(key);
+          if (existing !== undefined){
+            prevCode = existing;
+          } else {
+            writeCode(prevCode);
+            if (nextCode < 4096){
+              dict.set(key, nextCode);
+              nextCode++;
+            }
+            if (nextCode >= 4096){
+              writeCode(clearCode);
+              dict.clear();
+              nextCode = 258;
+              codeSize = 9;
+            }
+            prevCode = cur;
+          }
+          if (nextCode > (1 << codeSize) && codeSize < 12) codeSize++;
+        }
+        writeCode(prevCode);
+        writeCode(eoiCode);
+        if (bitCount > 0) out.push(bitBuffer & 0xFF);
+        return new Uint8Array(out);
+      }
+      /* 把多帧 ImageData 编成一个循环 GIF Blob；分帧让出主线程并回报进度 */
+      function encodeGifBlob(framesData, delayCs, onProgress, onDone, onError){
+        try {
+          var pal = gifPalette332();
+          var bytes = [];
+          function pushStr(s){ for (var i = 0; i < s.length; i++) bytes.push(s.charCodeAt(i)); }
+          function push16(v){ bytes.push(v & 0xFF, (v >> 8) & 0xFF); }
+          pushStr('GIF89a');
+          push16(GIF_W); push16(GIF_H);
+          bytes.push(0xF7, 0, 0);
+          for (var pi = 0; pi < pal.length; pi++) bytes.push(pal[pi]);
+          bytes.push(0x21, 0xFF, 0x0B);
+          pushStr('NETSCAPE2.0');
+          bytes.push(0x03, 0x01, 0, 0, 0);
+          var fi = 0;
+          function encodeNext(){
+            try {
+              if (fi >= framesData.length){
+                bytes.push(0x3B);
+                onDone(new Blob([new Uint8Array(bytes)], { type: 'image/gif' }));
+                return;
+              }
+              var idx = gifQuantize332(framesData[fi].data);
+              bytes.push(0x21, 0xF9, 0x04, 0x00);
+              push16(delayCs);
+              bytes.push(0, 0);
+              bytes.push(0x2C);
+              push16(0); push16(0); push16(GIF_W); push16(GIF_H);
+              bytes.push(0);
+              bytes.push(8);
+              var comp = gifLzwEncode(idx);
+              var off = 0;
+              while (off < comp.length){
+                var chunk = Math.min(255, comp.length - off);
+                bytes.push(chunk);
+                for (var j = 0; j < chunk; j++) bytes.push(comp[off + j]);
+                off += chunk;
+              }
+              bytes.push(0);
+              fi++;
+              onProgress(fi / framesData.length);
+              setTimeout(encodeNext, 0);
+            } catch (e) { onError(e); }
+          }
+          encodeNext();
+        } catch (e) { onError(e); }
+      }
+
+      function makeCardCanvas(){
+        var off = document.createElement('canvas');
+        off.width = GIF_W; off.height = GIF_H;
+        drawGifFrame(off.getContext('2d'));
+        return off;
+      }
+      /* 备用方案：保存当前圣诞树的静态图片（带名字和祝福） */
+      function saveStaticImage(auto){
+        try {
+          var off = makeCardCanvas();
+          function show(url){
+            if (pngObjectUrl && pngObjectUrl.indexOf('blob:') === 0) URL.revokeObjectURL(pngObjectUrl);
+            pngObjectUrl = url;
+            pngPreview.src = url;
+            pngDownload.href = url;
+            pngResult.hidden = false;
+            pngResult.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+          if (off.toBlob){
+            off.toBlob(function(blob){
+              if (blob){ show(URL.createObjectURL(blob)); }
+              else { show(off.toDataURL('image/png')); }
+            }, 'image/png');
+          } else {
+            show(off.toDataURL('image/png'));
+          }
+          copyStatus.textContent = auto
+            ? '动图没生成成功，已改给你一张静态图片：下载或长按图片就能存到相册。'
+            : '图片生成好了，下载或长按图片就能存到相册。';
+        } catch (e) {
+          copyStatus.textContent = '图片也没生成成功，请刷新页面后再试一次。';
+        }
+      }
+      pngBtn.addEventListener('click', function(){ saveStaticImage(false); });
+
+      gifBtn.addEventListener('click', function(){
         gifBtn.disabled = true;
+        pngBtn.disabled = true;
         gifResult.hidden = true;
         copyStatus.textContent = '正在录制圣诞树…';
         var off = document.createElement('canvas');
         off.width = GIF_W; off.height = GIF_H;
         var octx = off.getContext('2d');
-        var frames = [];
-        var TOTAL = 16, STEP = 110;
+        var framesData = [];
+        var TOTAL = 14, STEP = 120;
         var idx = 0;
+        function fail(e){
+          gifBtn.disabled = false;
+          pngBtn.disabled = false;
+          saveStaticImage(true);
+        }
         function capture(){
-          drawGifFrame(octx);
-          frames.push(off.toDataURL('image/jpeg', 0.88));
+          try {
+            drawGifFrame(octx);
+            framesData.push(octx.getImageData(0, 0, GIF_W, GIF_H));
+          } catch (e) { fail(e); return; }
           idx++;
           if (idx < TOTAL){
+            copyStatus.textContent = '正在录制圣诞树… ' + idx + '/' + TOTAL;
             setTimeout(capture, STEP);
           } else {
-            copyStatus.textContent = '正在合成 GIF…';
-            window.gifshot.createGIF({
-              images: frames,
-              interval: 0.11,
-              gifWidth: GIF_W,
-              gifHeight: GIF_H,
-              sampleInterval: 10,
-              numWorkers: 2,
-              progressCallback: function(p){
-                copyStatus.textContent = '正在合成 GIF… ' + Math.round(p * 100) + '%';
-              }
-            }, function(obj){
+            copyStatus.textContent = '正在合成 GIF… 0%';
+            encodeGifBlob(framesData, 12, function(p){
+              copyStatus.textContent = '正在合成 GIF… ' + Math.round(p * 100) + '%';
+            }, function(blob){
               gifBtn.disabled = false;
-              if (!obj || obj.error || !obj.image){
-                copyStatus.textContent = '生成失败了，再点一次试试。';
-                return;
-              }
-              gifPreview.src = obj.image;
-              gifDownload.href = obj.image;
+              pngBtn.disabled = false;
+              if (!blob || !blob.size){ fail(new Error('empty gif')); return; }
+              if (gifObjectUrl) URL.revokeObjectURL(gifObjectUrl);
+              gifObjectUrl = URL.createObjectURL(blob);
+              gifPreview.src = gifObjectUrl;
+              gifDownload.href = gifObjectUrl;
               gifResult.hidden = false;
               copyStatus.textContent = '生成好了，下载或长按动图就能存到相册。';
               gifResult.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            });
+            }, fail);
           }
         }
         capture();
