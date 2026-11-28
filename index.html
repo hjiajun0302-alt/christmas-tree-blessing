@@ -479,6 +479,11 @@
             <option value="joy">普世欢腾 Joy to the World · 高潮段</option>
             <option value="deck">装饰大厅 Fa La La · 高潮段</option>
             <option value="silent">平安夜 Silent Night · 高潮段</option>
+            <option value="carol">钟声颂歌 Carol of the Bells · 高潮段</option>
+            <option value="angels">天使佳音 Angels We Have Heard · 高潮段</option>
+            <option value="faithful">齐来崇拜 O Come All Ye Faithful · 高潮段</option>
+            <option value="noel">第一个圣诞 The First Noel · 高潮段</option>
+            <option value="tree">圣诞树颂 O Christmas Tree · 高潮段</option>
           </select>
           <button class="action-btn" id="wishBtn" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>
@@ -715,6 +720,11 @@
           <option value="joy">普世欢腾 Joy to the World · 高潮段</option>
           <option value="deck">装饰大厅 Fa La La · 高潮段</option>
           <option value="silent">平安夜 Silent Night · 高潮段</option>
+            <option value="carol">钟声颂歌 Carol of the Bells · 高潮段</option>
+            <option value="angels">天使佳音 Angels We Have Heard · 高潮段</option>
+            <option value="faithful">齐来崇拜 O Come All Ye Faithful · 高潮段</option>
+            <option value="noel">第一个圣诞 The First Noel · 高潮段</option>
+            <option value="tree">圣诞树颂 O Christmas Tree · 高潮段</option>
         </select>
         <span class="swatch-name">选好铃声再点上面「保存视频」，铃声会录进视频里；这个选择和控制台「铃儿声」旁边的铃声选择是同一个，改哪边都一样，点「铃儿声」可以先试听当前选的这一段。</span>
       </div>
@@ -1524,7 +1534,8 @@
       });
       renderOrnamentLabel(null);
 
-      /* ============ 随机圣诞树：点一下一次完成——随机换造型（不和当前重复）+ 灯带随机 1–4 圈
+      /* ============ 随机圣诞树：点一下一次完成——随机换造型（不和当前重复）+ 树顶挂件随机换一个（不和当前重复）
+         + 灯带随机 1–4 圈
          + 九种悬挂挂件里随机挑 3–6 种、每种随机 1–20 个；造型名、每种数量显示和汇总同步更新，
          树的状态就是画布当前状态，GIF / 视频录制录到的也是这棵随机树 ============ */
       var randomBtn = document.getElementById('randomBtn');
@@ -1537,6 +1548,18 @@
         for (var i = 0; i < SHAPES.length; i++){
           if (SHAPES[i].key === shapeKey) shapeName.textContent = SHAPES[i].name;
         }
+        var topperKeys = Object.keys(TOPPERS);
+        var nextTopper = topperKey;
+        while (nextTopper === topperKey){
+          nextTopper = topperKeys[Math.floor(Math.random() * topperKeys.length)];
+        }
+        topperKey = nextTopper;
+        document.querySelectorAll('[data-topper]').forEach(function(b){
+          var onTop = b.getAttribute('data-topper') === topperKey;
+          b.classList.toggle('on', onTop);
+          b.setAttribute('aria-pressed', onTop ? 'true' : 'false');
+        });
+        renderTopper();
         lightStrands = 1 + Math.floor(Math.random() * 4);
         var pool = HANG_KINDS.map(function(kd){ return kd.key; });
         for (var s = pool.length - 1; s > 0; s--){
@@ -1551,7 +1574,7 @@
         }
         ensureOrnamentsVisible();
         buildTree();
-        renderOrnamentLabel('随机圣诞树完成，造型和挂件都换新了');
+        renderOrnamentLabel('随机圣诞树完成，造型、树顶和挂件都换新了');
         var rect = stage.getBoundingClientRect();
         burst(rect.width / 2, rect.height * 0.5, 40);
       });
@@ -2067,10 +2090,35 @@
           [392,1.5],[440,0.5],[392,1],[329.63,3],[392,1.5],[440,0.5],[392,1],[329.63,3],
           [587.33,2],[587.33,1],[493.88,3],[523.25,2],[523.25,1],[329.63,3],
           [440,2],[440,1],[523.25,1.5],[493.88,0.5],[440,1],[392,1.5],[440,0.5],[392,1],[329.63,3],[0,1]
+        ],
+        /* 钟声颂歌：四音动机反复回旋，像一串钟铃你追我赶 */
+        carol: [
+          [783.99,1],[739.99,1],[783.99,1],[880,1],[783.99,1],[739.99,1],[783.99,1],[880,1],
+          [783.99,1],[739.99,1],[783.99,1],[880,1],[783.99,1.5],[739.99,0.5],[783.99,2],[0,1]
+        ],
+        /* 天使佳音：副歌 "Gloria" 的下行音阶，轻快明亮 */
+        angels: [
+          [659.25,1],[587.33,0.5],[523.25,0.5],[587.33,1],[493.88,0.5],[440,0.5],[392,1],[349.23,0.5],[329.63,0.5],[293.66,1],[261.63,2],
+          [659.25,1],[587.33,0.5],[523.25,0.5],[587.33,1],[493.88,0.5],[440,0.5],[392,1],[349.23,0.5],[329.63,0.5],[293.66,1],[261.63,3],[0,1]
+        ],
+        /* 齐来崇拜：开头 "O come, all ye faithful"，舒展温暖 */
+        faithful: [
+          [392,1],[392,1],[293.66,2],[392,1],[440,1],[392,1],[369.99,1],[329.63,1.5],[293.66,2.5],
+          [587.33,1],[587.33,1],[493.88,1],[523.25,1],[493.88,1],[440,1],[392,1.5],[440,0.5],[392,3],[0,1]
+        ],
+        /* 第一个圣诞：开头 "The first Noel"，温柔叙事感 */
+        noel: [
+          [329.63,1],[293.66,1],[261.63,1],[293.66,1],[329.63,1],[349.23,1],[392,2],
+          [392,1],[349.23,1],[329.63,1],[349.23,1],[329.63,1],[293.66,1],[261.63,3],[0,1]
+        ],
+        /* 圣诞树颂：开头 "O Tannenbaum"，亲切好认 */
+        tree: [
+          [392,1],[523.25,1],[523.25,0.5],[523.25,0.5],[587.33,1],[659.25,1],[659.25,0.5],[659.25,0.5],
+          [587.33,1],[659.25,1],[698.46,1],[659.25,1],[587.33,2],[587.33,1],[0,1]
         ]
       };
-      /* 试听拍速：从原来的 0.42 秒/拍提到 0.30 秒/拍，节奏更欢快活泼 */
-      var BEAT = 0.30;
+      /* 试听拍速：恢复原来的 0.42 秒/拍，舒展不赶，欢乐来自旋律和音色而不是抢拍 */
+      var BEAT = 0.42;
       function currentMelody(){
         return BELL_MELODIES[bellSelect ? bellSelect.value : 'jingle'] || BELL_MELODIES.jingle;
       }
@@ -2101,7 +2149,7 @@
         return masterBus;
       }
       /* 混响脉冲：一段 2.2 秒指数衰减的噪声（双声道），程序生成、不加载任何音频文件，
-         给每个铃音拖出空间感和回声尾巴 */
+         给每个铃音拖出空间感和混响尾巴 */
       var impulseBuf = null;
       function getImpulse(){
         if (!impulseBuf){
@@ -2132,9 +2180,11 @@
          音色做成饱满版，不再单薄：
          · 泛音从六层加到九层：基频旁加一条微失谐层（合唱般的浮动感），中高频泛音更密；
          · 和声衬底：每个音下面垫一个低八度（沉稳的根基）+ 五度微光；
-         · 混响：卷积混响拖出空间尾巴，再加一路带反馈的延迟做回声；
-         · 雪橇铃铛沙沙层：每个音头叠一小簇高频噪声脉冲，像真雪橇铃被晃了一下。
-         混响和回声同时送进录制流，视频里的铃声和试听一样饱满。 */
+         · 混响：只有卷积混响拖出空间尾巴（按要求不加回声/反馈延迟，声音干净不糊）；
+         · 雪橇铃铛沙沙层：每个音头叠一小簇高频噪声脉冲，像真雪橇铃被晃了一下；
+         · 暖色处理：起音放柔（不再脆生生地砸出来）、刺耳的高频泛音压低、中频泛音抬厚，
+           再垫一层三角波的根音+三度+五度暖和声，低通滤掉锋芒，像冬夜里的一层暖光。
+         混响同样送进录制流，视频里的铃声和试听一样饱满温暖。 */
       function bell(freq, when, dur, extraDest){
         if (!audioCtx) return;
         var t = audioCtx.currentTime + when;
@@ -2145,37 +2195,27 @@
         if (extraDest) out.connect(extraDest);
         var ring = Math.max(dur, 0.6);
 
-        /* 湿声：混响 + 回声（回声的反馈环路由基频振荡器的 onended 负责拆掉，不留常驻节点） */
+        /* 湿声：只留混响一路（混响的节点由基频振荡器的 onended 负责拆掉，不留常驻节点）。
+           没有回声/反馈延迟，铃音干净、温暖、不糊成一团 */
         var conv = audioCtx.createConvolver();
         conv.buffer = getImpulse();
         var wet = audioCtx.createGain();
-        wet.gain.value = 0.38;
+        wet.gain.value = 0.42;
         out.connect(wet); wet.connect(conv);
         conv.connect(master);
         if (extraDest) conv.connect(extraDest);
-        var dly = audioCtx.createDelay(1);
-        dly.delayTime.value = 0.27;
-        var fbFilter = audioCtx.createBiquadFilter();
-        fbFilter.type = 'lowpass'; fbFilter.frequency.value = 2600;
-        var fb = audioCtx.createGain();
-        fb.gain.value = 0.32;
-        var echoOut = audioCtx.createGain();
-        echoOut.gain.value = 0.16;
-        out.connect(dly); dly.connect(fbFilter); fbFilter.connect(fb); fb.connect(dly);
-        dly.connect(echoOut); echoOut.connect(master);
-        if (extraDest) echoOut.connect(extraDest);
 
         /* [频率倍数, 相对音量, 衰减时长比例]：九层泛音，高频脆响衰减快、基频拖尾长 */
         var partials = [
           [1,     0.95, 1.0 ],
           [1.003, 0.30, 0.85],
-          [2.0,   0.26, 0.75],
-          [2.76,  0.55, 0.55],
+          [2.0,   0.36, 0.78],
+          [2.76,  0.58, 0.58],
           [3.76,  0.18, 0.42],
-          [4.07,  0.32, 0.36],
-          [5.40,  0.24, 0.28],
-          [6.79,  0.14, 0.20],
-          [8.90,  0.11, 0.15]
+          [4.07,  0.30, 0.36],
+          [5.40,  0.17, 0.26],
+          [6.79,  0.09, 0.18],
+          [8.90,  0.06, 0.13]
         ];
         var cleanupArmed = false;
         partials.forEach(function(p){
@@ -2185,14 +2225,14 @@
           var og = audioCtx.createGain();
           var dec = Math.max(0.12, ring * p[2]);
           og.gain.setValueAtTime(0.0001, t);
-          og.gain.exponentialRampToValueAtTime(0.24 * p[1], t + 0.004);
+          og.gain.exponentialRampToValueAtTime(0.24 * p[1], t + 0.016);
           og.gain.exponentialRampToValueAtTime(0.0001, t + dec);
           osc.connect(og); og.connect(out);
           osc.start(t); osc.stop(t + dec + 0.05);
           if (!cleanupArmed){
             cleanupArmed = true;
             osc.onended = function(){
-              try { dly.disconnect(); fb.disconnect(); fbFilter.disconnect(); echoOut.disconnect(); conv.disconnect(); wet.disconnect(); } catch (e) {}
+              try { conv.disconnect(); wet.disconnect(); } catch (e) {}
             };
           }
         });
@@ -2203,7 +2243,7 @@
         var sg = audioCtx.createGain();
         var sdec = Math.max(0.2, ring * 1.15);
         sg.gain.setValueAtTime(0.0001, t);
-        sg.gain.exponentialRampToValueAtTime(0.11, t + 0.006);
+        sg.gain.exponentialRampToValueAtTime(0.13, t + 0.02);
         sg.gain.exponentialRampToValueAtTime(0.0001, t + sdec);
         sub.connect(sg); sg.connect(out);
         sub.start(t); sub.stop(t + sdec + 0.05);
@@ -2214,17 +2254,38 @@
         var fg = audioCtx.createGain();
         var fdec = Math.max(0.1, ring * 0.5);
         fg.gain.setValueAtTime(0.0001, t);
-        fg.gain.exponentialRampToValueAtTime(0.07, t + 0.004);
+        fg.gain.exponentialRampToValueAtTime(0.07, t + 0.018);
         fg.gain.exponentialRampToValueAtTime(0.0001, t + fdec);
         fifth.connect(fg); fg.connect(out);
         fifth.start(t); fifth.stop(t + fdec + 0.05);
+        /* 温暖和声衬底：三角波的根音 + 大三度 + 五度，低通滤掉锋芒，慢起音、长拖尾，
+           像冬夜里垫在铃声下面的一层暖光，让整体听起来欢快、轻松、不紧绷 */
+        try {
+          var padFilter = audioCtx.createBiquadFilter();
+          padFilter.type = 'lowpass'; padFilter.frequency.value = 1150; padFilter.Q.value = 0.4;
+          var padGain = audioCtx.createGain();
+          var pdec = Math.max(0.3, ring * 1.35);
+          padGain.gain.setValueAtTime(0.0001, t);
+          padGain.gain.exponentialRampToValueAtTime(0.16, t + 0.045);
+          padGain.gain.exponentialRampToValueAtTime(0.0001, t + pdec);
+          padFilter.connect(padGain); padGain.connect(out);
+          [[1, 0.5], [1.25, 0.30], [1.5, 0.36]].forEach(function(pt){
+            var po = audioCtx.createOscillator();
+            po.type = 'triangle';
+            po.frequency.value = freq * pt[0];
+            var pg = audioCtx.createGain();
+            pg.gain.value = pt[1];
+            po.connect(pg); pg.connect(padFilter);
+            po.start(t); po.stop(t + pdec + 0.05);
+          });
+        } catch (e) {}
         /* 雪橇铃铛沙沙层：带通滤过的高频噪声，用一串快速起伏的包络模拟铃铛被晃动的沙沙声 */
         try {
           var shaker = audioCtx.createBufferSource();
           shaker.buffer = getNoise();
           shaker.loop = true;
           var bp = audioCtx.createBiquadFilter();
-          bp.type = 'bandpass'; bp.frequency.value = 6200; bp.Q.value = 0.8;
+          bp.type = 'bandpass'; bp.frequency.value = 5600; bp.Q.value = 0.8;
           var ng = audioCtx.createGain();
           var curve = new Float32Array(28);
           for (var ci = 0; ci < curve.length; ci++){
@@ -2308,11 +2369,9 @@
       /* 把当前铃声的高潮段按循环方式排满 durationSec 秒，送进录制流（同时从扬声器播出来让用户听见进度） */
       function scheduleClimaxLoop(dest, durationSec){
         var melody = currentMelody();
-        /* 节奏按所选时长微调：一整段高潮的总拍数算出来，让一段完整高潮尽量刚好在视频时长内播完，
-           时长选得越长听得越完整；整体比旧版更快更欢快，拍速夹在 0.19–0.27 秒之间，不会快到听不清 */
-        var totalBeats = 0;
-        for (var tb = 0; tb < melody.length; tb++) totalBeats += melody[tb][1];
-        var beat = Math.max(0.19, Math.min(0.27, (durationSec - 0.3) / Math.max(totalBeats, 1)));
+        /* 拍速和试听统一：恢复原来的 0.42 秒/拍，不赶不抢、舒展温暖；
+           一段高潮比视频长就自然播到视频结束，比视频短就从头循环铺满整段时长 */
+        var beat = BEAT;
         var offset = 0.05, idx2 = 0, guard = 0;
         while (offset < durationSec && guard < 200){
           var item = melody[idx2 % melody.length];
