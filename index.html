@@ -576,6 +576,19 @@
 
           <div class="orn-item">
             <span class="orn-head">
+              <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.6l2 4.3 4.7.5-3.5 3.2 1 4.6L12 14.9l-4.2 2.3 1-4.6-3.5-3.2 4.7-.5z"/></svg>
+              <span class="orn-text"><span class="orn-name">小星星</span><span class="orn-count" id="countMinistar">当前 0 个</span></span>
+            </span>
+            <span class="stepper" role="group" aria-label="这次加几颗小星星">
+              <button class="step-btn" type="button" data-qty="ministar" data-step="-1" aria-label="小星星数量减一">−</button>
+              <input class="step-val" id="qtyMinistar" type="number" inputmode="numeric" min="1" step="1" value="1" aria-label="这次加几颗小星星，可直接输入数字" />
+              <button class="step-btn" type="button" data-qty="ministar" data-step="1" aria-label="小星星数量加一">+</button>
+            </span>
+            <button class="action-btn orn-add" type="button" data-add="ministar">添加</button>
+          </div>
+
+          <div class="orn-item">
+            <span class="orn-head">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="16" height="4"/><path d="M12 9v11M6 13v7h12v-7"/><path d="M12 9s-4 .2-4-2.2C8 4.6 11 4.4 12 9zM12 9s4 .2 4-2.2C16 4.6 13 4.4 12 9z"/></svg>
               <span class="orn-text"><span class="orn-name">小礼物</span><span class="orn-count" id="countGift">当前 7 个</span></span>
             </span>
@@ -803,7 +816,7 @@
       var ornamentsVisible = true;
       /* 树顶挂件：五选一（ginger 姜饼人 / ball 彩球 / star 星星 / gift 礼物 / heart 爱心），默认星星，换造型、调亮光都不重置 */
       var topperKey = 'star';
-      /* 挂件九种：环绕圣诞树的灯带（lightStrands = 圈数）+ 八种随机悬挂挂件（hangTypes 按顺序保留类型） */
+      /* 挂件十种：环绕圣诞树的灯带（lightStrands = 圈数）+ 九种随机悬挂挂件（hangTypes 按顺序保留类型） */
       var lightStrands = 1;
       var hangTypes = [];
       for (var di = 0; di < 14; di++) hangTypes.push('ball');
@@ -909,7 +922,7 @@
             huePick: rand()
           });
         }
-        /* 悬挂挂件：八种，类型与数量按 hangTypes 保留，位置按当前造型重新安排；尺寸放大、更突出 */
+        /* 悬挂挂件：九种，类型与数量按 hangTypes 保留，位置按当前造型重新安排；尺寸放大、更突出 */
         var ornColors = ['#ff5a52','#ffd34d','#6ec3ff','#ff9de2','#b8ff9d','#ffffff'];
         for (var j = 0; j < hangTypes.length; j++){
           var oc = shapeCoord();
@@ -926,13 +939,15 @@
         }
       }
       /* ============ 挂件图形画法（页面画布与录制画面共用）：以 (0,0) 为中心、u 为单位大小，
-         八种都画成一眼能认出的样子：姜饼人有头身手脚和糖霜纽扣、麋鹿有鹿角和红鼻子、
-         圣诞老人有红帽白胡子、圣诞帽有白边和绒球 ============ */
+         九种都画成一眼能认出的样子：姜饼人有头身手脚和糖霜纽扣、麋鹿有鹿角和红鼻子、
+         圣诞老人有红帽白胡子、圣诞帽有白边和绒球、小星星是小一号的金色五角星 ============ */
       var SHAPE_GLOW = {
         star:'rgba(255,183,49,.9)', ball:'rgba(255,90,82,.9)', gift:'rgba(255,211,77,.9)',
         heart:'rgba(255,95,126,.9)', ginger:'rgba(224,154,78,.9)', deer:'rgba(217,160,90,.9)',
-        santa:'rgba(255,107,94,.9)', hat:'rgba(255,90,82,.9)'
+        santa:'rgba(255,107,94,.9)', hat:'rgba(255,90,82,.9)', ministar:'rgba(255,205,84,.95)'
       };
+      /* 这四种人物挂件在树上画得比其他挂件大 1.5 倍 */
+      var BIG_ORNS = { ginger:1, santa:1, deer:1, hat:1 };
       function roundRectPath(c, x, y, w, h, r){
         c.beginPath();
         c.moveTo(x + r, y);
@@ -959,6 +974,25 @@
           c.closePath();
           c.fillStyle = '#ffd34d'; c.fill();
           c.lineWidth = u * 0.07; c.strokeStyle = '#c9930a'; c.stroke();
+        } else if (type === 'ministar'){
+          /* 小星星：金色五角星，比「星星」小一号，带高光点和四角小闪光，一眼能认出是颗小星星 */
+          c.beginPath();
+          for (var mi = 0; mi < 10; mi++){
+            var mang = -Math.PI / 2 + mi * Math.PI / 5;
+            var mrr = (mi % 2 === 0) ? u * 0.78 : u * 0.34;
+            var mpx = Math.cos(mang) * mrr, mpy = Math.sin(mang) * mrr;
+            if (mi === 0) c.moveTo(mpx, mpy); else c.lineTo(mpx, mpy);
+          }
+          c.closePath();
+          c.fillStyle = '#ffdf6b'; c.fill();
+          c.lineWidth = u * 0.06; c.strokeStyle = '#d9a41f'; c.stroke();
+          c.fillStyle = 'rgba(255,255,255,.9)';
+          c.beginPath(); c.arc(-u * 0.16, -u * 0.2, u * 0.09, 0, 6.2832); c.fill();
+          c.strokeStyle = 'rgba(255,236,170,.95)'; c.lineWidth = u * 0.07; c.lineCap = 'round';
+          c.beginPath();
+          c.moveTo(u * 0.62, -u * 0.98); c.lineTo(u * 0.62, -u * 0.6);
+          c.moveTo(u * 0.43, -u * 0.79); c.lineTo(u * 0.81, -u * 0.79);
+          c.stroke();
         } else if (type === 'ball'){
           c.fillStyle = '#ffd34d';
           c.fillRect(-u * 0.2, -u * 1.04, u * 0.4, u * 0.32);
@@ -1171,7 +1205,7 @@
         }
         ctx.globalAlpha = 1;
 
-        /* 挂件点缀：九种——环绕灯带 + 八种悬挂挂件，跟着造型走，可开关 */
+        /* 挂件点缀：十种——环绕灯带 + 九种悬挂挂件，跟着造型走，可开关 */
         if (ornamentsVisible){
           /* 环绕灯带：一串串小灯泡沿树身轮廓盘旋而上，跟着树一起转 */
           var BULB_COLORS = ['#ffd34d','#ff5a52','#6ec3ff','#ff9de2','#b8ff9d','#ffffff'];
@@ -1195,7 +1229,7 @@
           }
           ctx.shadowBlur = 0;
 
-          /* 悬挂挂件：八种，尺寸放大、带光晕，更突出 */
+          /* 悬挂挂件：九种，尺寸放大、带光晕，更突出 */
           for (var o = 0; o < ornaments.length; o++){
             var orn = ornaments[o];
             var orad = orn.rFrac * maxR;
@@ -1224,11 +1258,12 @@
               ctx.beginPath();
               ctx.arc(ox - os * 0.35, oy - os * 0.35, os * 0.3, 0, 6.2832);
               ctx.fill();
-            } else { /* 姜饼人 / 星星 / 爱心 / 小麋鹿 / 小圣诞老人 / 小圣诞帽：统一画法，画成能认出的样子 */
+            } else { /* 姜饼人 / 星星 / 小星星 / 爱心 / 小麋鹿 / 小圣诞老人 / 小圣诞帽：统一画法，画成能认出的样子；
+                        姜饼人 / 小麋鹿 / 小圣诞老人 / 小圣诞帽画得比其他挂件大 1.5 倍 */
               ctx.save();
               ctx.translate(ox, oy);
               ctx.shadowColor = SHAPE_GLOW[orn.type] || orn.color;
-              paintShape(ctx, orn.type, os);
+              paintShape(ctx, orn.type, BIG_ORNS[orn.type] ? os * 1.5 : os);
               ctx.restore();
             }
           }
@@ -1353,7 +1388,7 @@
       });
       renderTopper();
 
-      /* ============ 挂件点缀：九种——灯带（圈数）+ 八种悬挂挂件，每种先选数量再按数量添加 ============ */
+      /* ============ 挂件点缀：十种——灯带（圈数）+ 九种悬挂挂件，每种先选数量再按数量添加 ============ */
       var ornamentBtn = document.getElementById('ornamentBtn');
       var clearOrnamentBtn = document.getElementById('clearOrnamentBtn');
       var ornamentName = document.getElementById('ornamentName');
@@ -1361,6 +1396,7 @@
         { key:'ginger', name:'姜饼人' },
         { key:'ball', name:'彩球' },
         { key:'star', name:'星星' },
+        { key:'ministar', name:'小星星' },
         { key:'gift', name:'小礼物' },
         { key:'heart', name:'爱心' },
         { key:'deer', name:'小麋鹿' },
@@ -1459,7 +1495,7 @@
         ornamentBtn.setAttribute('aria-pressed', ornamentsVisible ? 'true' : 'false');
         renderOrnamentLabel(null);
       });
-      /* 九种挂件共用一套添加逻辑：先把数字框里还没确认的输入校验一遍，合法才按这个数量一次加上去 */
+      /* 十种挂件共用一套添加逻辑：先把数字框里还没确认的输入校验一遍，合法才按这个数量一次加上去 */
       document.querySelectorAll('[data-add]').forEach(function(btn){
         btn.addEventListener('click', function(){
           var key = btn.getAttribute('data-add');
