@@ -461,7 +461,7 @@
         <button class="copy-btn" id="copyBtn" type="button">复制祝福卡文案</button>
         <button class="gif-btn" id="gifBtn" type="button">保存 GIF 到相册</button>
         <button class="png-btn" id="pngBtn" type="button">保存图片到相册</button>
-        <button class="video-btn" id="videoBtn" type="button">保存 3 秒视频（带铃声）</button>
+        <button class="video-btn" id="videoBtn" type="button">保存 8 秒视频（带铃声）</button>
         <span class="copy-status" id="copyStatus" role="status"></span>
       </div>
       <div class="bell-row">
@@ -473,10 +473,19 @@
           <option value="deck">装饰大厅 Fa La La · 高潮段</option>
           <option value="silent">平安夜 Silent Night · 高潮段</option>
         </select>
-        <span class="swatch-name">选好铃声再点上面「保存 3 秒视频」，铃声会录进视频里；点控制台「铃儿声」可以先试听当前选的这一段。</span>
+        <span class="swatch-name">选好铃声再点上面「保存视频」，铃声会录进视频里；点控制台「铃儿声」可以先试听当前选的这一段。</span>
+      </div>
+      <div class="bell-row">
+        <label>视频时长</label>
+        <span class="seg" role="group" aria-label="视频时长">
+          <button type="button" data-vdur="6" aria-pressed="false">6 秒</button>
+          <button type="button" data-vdur="8" aria-pressed="true">8 秒</button>
+          <button type="button" data-vdur="10" aria-pressed="false">10 秒</button>
+        </span>
+        <span class="swatch-name">时长越长，越能听完一整段完整的铃声高潮；选好后点上面「保存视频」。</span>
       </div>
       <p class="gif-note">写好名字和祝福后点「保存 GIF 到相册」：会把正在下雪、变色的整棵圣诞树连同你的名字和祝福录成一段约 2 秒、1080×1440 的高清循环动图，尺寸够大，发到微信里显示得更大、更清楚；帧数和压缩都控制过，文件不会大到发不出去。上下左右都留了边距，底部的彩球和小礼物不会被裁掉，生成就在手机本地完成，不用联网。生成后点下载按钮保存，或长按动图选「保存到相册」。要是动图生成失败，就点「保存图片到相册」，保存当前这棵树的静态图片，一样带名字和祝福。</p>
-      <p class="gif-note">想要带声音的，点「保存 3 秒视频（带铃声）」：会录一段正好 3 秒的视频，画面和 GIF 一样带名字和祝福，声音是上面选好的铃声高潮段——只截高潮那几句、循环铺满 3 秒，视频在相册或微信里循环播放时铃声也跟着循环。录制就在手机本地完成，点开始后请等它录完 3 秒，不要切走页面。生成后点下载按钮保存到相册；如果你的浏览器不支持网页录视频，会提示你改用 GIF。</p>
+      <p class="gif-note">想要带声音的，先在上面选好视频时长（6 / 8 / 10 秒），再点「保存视频（带铃声）」：会录一段你选的时长的视频，画面和 GIF 一样带名字和祝福，声音是上面选好的铃声高潮段——只截高潮那几句、循环铺满整段时长，时长够长时能听完一整段完整的高潮，视频在相册或微信里循环播放时铃声也跟着循环。录制就在手机本地完成，点开始后请等它录完，不要切走页面。生成后点下载按钮保存到相册；如果你的浏览器不支持网页录视频，会提示你改用 GIF。</p>
       <div class="gif-result" id="gifResult" hidden>
         <img id="gifPreview" alt="带名字和祝福的圣诞树动图预览" />
         <p class="gif-tip">你的圣诞树 GIF 生成好了：点下面按钮下载，或长按上面的动图保存到手机相册。</p>
@@ -489,7 +498,7 @@
       </div>
       <div class="gif-result" id="videoResult" hidden>
         <video id="videoPreview" controls loop playsinline aria-label="带铃声的圣诞树祝福视频预览"></video>
-        <p class="gif-tip" id="videoTip">你的 3 秒视频生成好了（带铃声）：点下面按钮下载保存到相册，发到微信里点开就能听见铃声。</p>
+        <p class="gif-tip" id="videoTip">你的视频生成好了（带铃声）：点下面按钮下载保存到相册，发到微信里点开就能听见铃声。</p>
         <a class="gif-download" id="videoDownload" href="#" download="圣诞树祝福视频.mp4">下载视频</a>
       </div>
     </section>
@@ -1525,13 +1534,23 @@
         else { clearTimeout(musicTimer); }
       });
 
-      /* ============ 保存 3 秒视频：画面 + 铃声高潮段一起录（MediaRecorder，纯本地） ============ */
+      /* ============ 保存视频（时长可选 6 / 8 / 10 秒）：画面 + 铃声高潮段一起录（MediaRecorder，纯本地） ============ */
       var videoBtn = document.getElementById('videoBtn');
       var videoResult = document.getElementById('videoResult');
       var videoPreview = document.getElementById('videoPreview');
       var videoDownload = document.getElementById('videoDownload');
       var videoTip = document.getElementById('videoTip');
-      var VID_W = 720, VID_H = 960, VID_MS = 3000;
+      var VID_W = 720, VID_H = 960;
+      /* 视频时长：6 / 8 / 10 秒三档可选，默认 8 秒 */
+      var videoDurSec = 8;
+      var vdurBtns = document.querySelectorAll('[data-vdur]');
+      vdurBtns.forEach(function(btn){
+        btn.addEventListener('click', function(){
+          videoDurSec = parseInt(btn.getAttribute('data-vdur'), 10) || 8;
+          vdurBtns.forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+          if (videoBtn) videoBtn.textContent = '保存 ' + videoDurSec + ' 秒视频（带铃声）';
+        });
+      });
       var videoObjectUrl = null;
       function pickVideoMime(){
         if (!window.MediaRecorder || !MediaRecorder.isTypeSupported) return '';
@@ -1550,7 +1569,11 @@
       /* 把当前铃声的高潮段按循环方式排满 durationSec 秒，送进录制流（同时从扬声器播出来让用户听见进度） */
       function scheduleClimaxLoop(dest, durationSec){
         var melody = currentMelody();
-        var beat = 0.30; /* 视频里节奏稍快，保证 3 秒内能听清高潮句并至少循环一次开头 */
+        /* 节奏按所选时长微调：一整段高潮的总拍数算出来，让一段完整高潮尽量刚好在视频时长内播完，
+           时长选得越长听得越完整；太短时也不会快到听不清（拍速夹在 0.24–0.36 秒之间） */
+        var totalBeats = 0;
+        for (var tb = 0; tb < melody.length; tb++) totalBeats += melody[tb][1];
+        var beat = Math.max(0.24, Math.min(0.36, (durationSec - 0.3) / Math.max(totalBeats, 1)));
         var offset = 0.05, idx2 = 0, guard = 0;
         while (offset < durationSec && guard < 200){
           var item = melody[idx2 % melody.length];
@@ -1580,7 +1603,7 @@
           stopMusic();
           videoBtn.disabled = true; gifBtn.disabled = true; pngBtn.disabled = true;
           videoResult.hidden = true;
-          copyStatus.textContent = '正在录制 3 秒视频…别切走页面，铃声正在录进去。';
+          copyStatus.textContent = '正在录制 ' + videoDurSec + ' 秒视频…别切走页面，铃声正在录进去。';
 
           var vcanvas = document.createElement('canvas');
           vcanvas.width = VID_W; vcanvas.height = VID_H;
@@ -1626,8 +1649,8 @@
             var ext = isMp4 ? 'mp4' : 'webm';
             videoDownload.setAttribute('download', '圣诞树祝福视频.' + ext);
             videoTip.textContent = isMp4
-              ? '你的 3 秒视频生成好了（带铃声，高潮段循环）：点下面按钮下载保存到相册，发到微信里点开就能听见铃声。'
-              : '你的 3 秒视频生成好了（带铃声，高潮段循环）：当前浏览器录的是 WebM 格式，点下面按钮下载；发微信前如果打不开，建议用手机自带浏览器打开本页再录一次，会生成 MP4。';
+              ? '你的 ' + videoDurSec + ' 秒视频生成好了（带铃声，高潮段循环）：点下面按钮下载保存到相册，发到微信里点开就能听见铃声。'
+              : '你的 ' + videoDurSec + ' 秒视频生成好了（带铃声，高潮段循环）：当前浏览器录的是 WebM 格式，点下面按钮下载；发微信前如果打不开，建议用手机自带浏览器打开本页再录一次，会生成 MP4。';
             videoResult.hidden = false;
             copyStatus.textContent = '视频生成好了，下载就能存到相册。';
             videoResult.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -1635,12 +1658,12 @@
           };
 
           /* 先排铃声，再开录，保证第一声就录进去 */
-          if (audioDest) scheduleClimaxLoop(audioDest, VID_MS / 1000 + 0.4);
+          if (audioDest) scheduleClimaxLoop(audioDest, videoDurSec + 0.4);
           var startedAt = performance.now();
           var rafId = 0;
           function drawLoop(){
             drawCardFrame(vctx, VID_W, VID_H);
-            if (performance.now() - startedAt < VID_MS + 120) rafId = requestAnimationFrame(drawLoop);
+            if (performance.now() - startedAt < videoDurSec * 1000 + 120) rafId = requestAnimationFrame(drawLoop);
           }
           try { recorder.start(200); } catch (e) {
             videoBtn.disabled = false; gifBtn.disabled = false; pngBtn.disabled = false;
@@ -1652,7 +1675,7 @@
             cancelAnimationFrame(rafId);
             if (recorder.state !== 'inactive') recorder.stop();
             videoStream.getTracks().forEach(function(tr){ tr.stop(); });
-          }, VID_MS);
+          }, videoDurSec * 1000);
         });
       }
     })();
