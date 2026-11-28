@@ -492,6 +492,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l4 6h-2.6L17 14h-3l4 6H6l4-6H7l3.6-5H8z"/><path d="M12 21v-3"/></svg>
             换个造型
           </button>
+          <button class="action-btn" id="randomBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18h4l10-12h4"/><path d="m18 4 2 2-2 2"/><path d="M2 6h4l2.5 3"/><path d="M22 18h-5.5L14 15"/><path d="m18 16 2 2-2 2"/></svg>
+            随机圣诞树
+          </button>
           <span class="swatch-name" id="shapeName">螺旋光带</span>
           <span class="seg" role="group" aria-label="雪量">
             <button type="button" data-snow="40" aria-pressed="false">小雪</button>
@@ -1519,6 +1523,38 @@
         renderOrnamentLabel('挂件已清空，挑喜欢的重新加');
       });
       renderOrnamentLabel(null);
+
+      /* ============ 随机圣诞树：点一下一次完成——随机换造型（不和当前重复）+ 灯带随机 1–4 圈
+         + 九种悬挂挂件里随机挑 3–6 种、每种随机 1–20 个；造型名、每种数量显示和汇总同步更新，
+         树的状态就是画布当前状态，GIF / 视频录制录到的也是这棵随机树 ============ */
+      var randomBtn = document.getElementById('randomBtn');
+      randomBtn.addEventListener('click', function(){
+        var next = shapeKey;
+        while (next === shapeKey){
+          next = SHAPES[Math.floor(Math.random() * SHAPES.length)].key;
+        }
+        shapeKey = next;
+        for (var i = 0; i < SHAPES.length; i++){
+          if (SHAPES[i].key === shapeKey) shapeName.textContent = SHAPES[i].name;
+        }
+        lightStrands = 1 + Math.floor(Math.random() * 4);
+        var pool = HANG_KINDS.map(function(kd){ return kd.key; });
+        for (var s = pool.length - 1; s > 0; s--){
+          var r = Math.floor(Math.random() * (s + 1));
+          var tmp = pool[s]; pool[s] = pool[r]; pool[r] = tmp;
+        }
+        var pickCount = 3 + Math.floor(Math.random() * 4);
+        hangTypes = [];
+        for (var p = 0; p < pickCount; p++){
+          var n = 1 + Math.floor(Math.random() * 20);
+          for (var q = 0; q < n; q++) hangTypes.push(pool[p]);
+        }
+        ensureOrnamentsVisible();
+        buildTree();
+        renderOrnamentLabel('随机圣诞树完成，造型和挂件都换新了');
+        var rect = stage.getBoundingClientRect();
+        burst(rect.width / 2, rect.height * 0.5, 40);
+      });
 
       /* ============ 许愿 / 礼物 ============ */
       var WISHES = [
