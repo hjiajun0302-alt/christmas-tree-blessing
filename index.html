@@ -458,7 +458,7 @@
       /* ============ 十二种圣诞树造型 ============ */
       var SHAPES = [
         { key:'spiral', name:'螺旋光带' },
-        { key:'original', name:'原视频同款' },
+        { key:'original', name:'幻彩粒子树' },
         { key:'cone',   name:'经典松塔' },
         { key:'tiers',  name:'层层叠翠' },
         { key:'double', name:'双星缠绕' },
@@ -530,7 +530,7 @@
           c.t = Math.pow(rand(), 0.85);
           c.ang = c.t * Math.PI * 2 * 4 + Math.sin(c.t * Math.PI * 10) * 1.05 + (rand() - 0.5) * 0.35;
           c.rFrac = c.t * (0.74 + rand() * 0.34);
-        } else if (shapeKey === 'original'){ /* 原视频同款：粒子锥面 + 一条盘旋而上的光带 */
+        } else if (shapeKey === 'original'){ /* 幻彩粒子树：粒子锥面 + 一条盘旋而上的光带 */
           c.t = Math.pow(rand(), 0.88);
           if (rand() < 0.42){ /* 光带粒子：沿螺旋紧贴锥面 */
             c.ang = c.t * Math.PI * 2 * 5 + (rand() - 0.5) * 0.5;
@@ -592,7 +592,7 @@
             ang: oc.ang,
             rFrac: oc.rFrac * 0.95,
             droop: oc.droop,
-            size: 4.6 + rand() * 3.4,
+            size: 12.65 + rand() * 9.35,
             color: ornColors[Math.floor(rand() * ornColors.length)],
             type: hangTypes[j],
             phase: rand() * Math.PI * 2
