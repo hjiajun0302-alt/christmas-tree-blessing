@@ -185,6 +185,11 @@
       .action-btn svg{ width:18px; height:18px; flex:none; }
       .action-btn.on{ border-color:var(--gold); color:var(--gold); }
       .action-btn:active{ transform:scale(.97); }
+      .dock-select{
+        background:var(--panel); border:1px solid var(--panel-line); border-radius:999px;
+        color:var(--ink); padding:0 14px; font-size:14px; font-family:inherit;
+        max-width:100%;
+      }
 
       /* ---------- 挂件数量选择 ---------- */
       .orn-grid{ display:grid; gap:10px; margin-bottom:12px; }
@@ -251,7 +256,7 @@
       .gif-note{ font-size:13.5px; color:var(--ink-faint); line-height:1.7; margin:10px 0 0; }
       .gif-result{ margin-top:18px; text-align:center; }
       .gif-result img, .gif-result video{
-        width:min(100%, 320px); height:auto;
+        width:min(100%, 560px); height:auto;
         border:1px solid rgba(233,196,118,.5); border-radius:var(--radius);
         background:#05090f;
       }
@@ -342,6 +347,13 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
             铃儿声
           </button>
+          <select class="dock-select" id="bellSelectDock" aria-label="选择铃声（和保存视频的铃声是同一个选择）">
+            <option value="jingle" selected>铃儿响叮当 · 高潮段</option>
+            <option value="wish">圣诞祝福 We Wish You · 高潮段</option>
+            <option value="joy">普世欢腾 Joy to the World · 高潮段</option>
+            <option value="deck">装饰大厅 Fa La La · 高潮段</option>
+            <option value="silent">平安夜 Silent Night · 高潮段</option>
+          </select>
           <button class="action-btn" id="wishBtn" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>
             许个愿
@@ -473,7 +485,7 @@
           <option value="deck">装饰大厅 Fa La La · 高潮段</option>
           <option value="silent">平安夜 Silent Night · 高潮段</option>
         </select>
-        <span class="swatch-name">选好铃声再点上面「保存视频」，铃声会录进视频里；点控制台「铃儿声」可以先试听当前选的这一段。</span>
+        <span class="swatch-name">选好铃声再点上面「保存视频」，铃声会录进视频里；这个选择和控制台「铃儿声」旁边的铃声选择是同一个，改哪边都一样，点「铃儿声」可以先试听当前选的这一段。</span>
       </div>
       <div class="bell-row">
         <label>视频时长</label>
@@ -484,8 +496,8 @@
         </span>
         <span class="swatch-name">时长越长，越能听完一整段完整的铃声高潮；选好后点上面「保存视频」。</span>
       </div>
-      <p class="gif-note">写好名字和祝福后点「保存 GIF 到相册」：会把正在下雪、变色的整棵圣诞树连同你的名字和祝福录成一段约 2 秒、1080×1440 的高清循环动图，尺寸够大，发到微信里显示得更大、更清楚；帧数和压缩都控制过，文件不会大到发不出去。上下左右都留了边距，底部的彩球和小礼物不会被裁掉，生成就在手机本地完成，不用联网。生成后点下载按钮保存，或长按动图选「保存到相册」。要是动图生成失败，就点「保存图片到相册」，保存当前这棵树的静态图片，一样带名字和祝福。</p>
-      <p class="gif-note">想要带声音的，先在上面选好视频时长（6 / 8 / 10 秒），再点「保存视频（带铃声）」：会录一段你选的时长的视频，画面和 GIF 一样带名字和祝福，声音是上面选好的铃声高潮段——只截高潮那几句、循环铺满整段时长，时长够长时能听完一整段完整的高潮，视频在相册或微信里循环播放时铃声也跟着循环。录制就在手机本地完成，点开始后请等它录完，不要切走页面。生成后点下载按钮保存到相册；如果你的浏览器不支持网页录视频，会提示你改用 GIF。</p>
+      <p class="gif-note">写好名字和祝福后点「保存 GIF 到相册」：会把正在下雪、变色的整棵圣诞树连同你的名字和祝福录成一段约 2 秒、1280×720 的横屏高清循环动图。录的时候专门放大框住整棵树，树又大又清楚，挂件和灯带也跟着放大，画面里不再留大片空白；底部的彩球和小礼物不会被裁掉。帧数和压缩都控制过，文件不会大到发不出去，生成就在手机本地完成，不用联网。生成后点下载按钮保存，或长按动图选「保存到相册」。要是动图生成失败，就点「保存图片到相册」，保存当前这棵树的静态图片（同样是横屏），一样带名字和祝福。</p>
+      <p class="gif-note">想要带声音的，先在上面选好视频时长（6 / 8 / 10 秒），再点「保存视频（带铃声）」：会录一段你选的时长的视频，画面和 GIF 一样是 1280×720 横屏、带名字和祝福，树也是放大铺满的，声音是上面选好的铃声高潮段——只截高潮那几句、循环铺满整段时长，时长够长时能听完一整段完整的高潮，视频在相册或微信里循环播放时铃声也跟着循环。录制就在手机本地完成，点开始后请等它录完，不要切走页面。生成后点下载按钮保存到相册；如果你的浏览器不支持网页录视频，会提示你改用 GIF。</p>
       <div class="gif-result" id="gifResult" hidden>
         <img id="gifPreview" alt="带名字和祝福的圣诞树动图预览" />
         <p class="gif-tip">你的圣诞树 GIF 生成好了：点下面按钮下载，或长按上面的动图保存到手机相册。</p>
@@ -1174,7 +1186,8 @@
       var pngResult = document.getElementById('pngResult');
       var pngPreview = document.getElementById('pngPreview');
       var pngDownload = document.getElementById('pngDownload');
-      var GIF_W = 1080, GIF_H = 1440;
+      /* GIF 改横屏 16:9（1280×720）：录的时候放大框住整棵树，不再竖版小树大黑边 */
+      var GIF_W = 1280, GIF_H = 720;
       var gifObjectUrl = null, pngObjectUrl = null;
 
       function wrapLines(c, text, maxWidth){
@@ -1189,49 +1202,68 @@
         if (line) lines.push(line);
         return lines;
       }
+      /* 横屏 16:9 卡片布局（GIF / 视频 / 静态图共用，画布均为 1280×720）：
+         左侧放标题和祝福文字，右侧放大圣诞树。
+         关键改动：不再把整个舞台等比缩小塞进来（那样树小、四周全是黑边），
+         而是按舞台里树的实际几何，从舞台画布上裁出树所在的区域再放大铺满——
+         树顶到树干、底部彩球和小礼物都完整入镜，挂件和灯带也跟着一起放大。 */
       function drawCardFrame(octx, FW, FH){
-        var S = FW / 720; /* 相对 720×960 基准的缩放比，布局数值都按它等比放大 */
-        var grad = octx.createLinearGradient(0, 0, 0, FH);
+        var grad = octx.createLinearGradient(0, 0, FW, 0);
         grad.addColorStop(0, '#04070c');
-        grad.addColorStop(0.78, '#08131f');
+        grad.addColorStop(0.55, '#08131f');
         grad.addColorStop(1, '#071510');
         octx.fillStyle = grad;
         octx.fillRect(0, 0, FW, FH);
 
-        octx.textAlign = 'center';
+        /* 从舞台画布裁树：树心在画布正中，树冠 topY=0.13H、树基 baseY=0.94H、
+           最大半径 maxR=min(W*0.42, 树高*0.46)（与舞台绘制时的几何一致）。
+           裁剪框左右各多留一份挂件半径+光晕的量，上下从近顶到画布底，
+           保证整棵树连同挂件、灯带、树干和地面光晕都拍全。 */
+        var cw = canvas.width, ch = canvas.height;
+        var ccx = cw / 2;
+        var cTreeH = ch * 0.81;
+        var cMaxR = Math.min(cw * 0.42, cTreeH * 0.46);
+        var halfW = cMaxR * 1.18 + ch * 0.05;
+        var sx = Math.max(0, ccx - halfW);
+        var sw = Math.min(cw - sx, halfW * 2);
+        var sy = ch * 0.01;
+        var sh = ch * 0.99;
+
+        /* 树的落点：画面右侧区域，上下基本顶满，尽量铺满画面 */
+        var tx0 = FW * 0.36, tx1 = FW - 18;
+        var ty0 = 14, ty1 = FH - 14;
+        var tScale = Math.min((tx1 - tx0) / sw, (ty1 - ty0) / sh);
+        var tw = sw * tScale, th = sh * tScale;
+        var txx = tx0 + (tx1 - tx0 - tw) / 2;
+        var tyy = ty0 + (ty1 - ty0 - th) / 2;
+        try { octx.drawImage(canvas, sx, sy, sw, sh, txx, tyy, tw, th); } catch (e) {}
+
+        /* 标题：左上角 */
+        octx.textAlign = 'left';
         octx.textBaseline = 'alphabetic';
         octx.shadowColor = 'rgba(233,196,118,.55)';
-        octx.shadowBlur = 24 * S;
+        octx.shadowBlur = 22;
         octx.fillStyle = '#e9c476';
-        octx.font = (78 * S) + 'px "Great Vibes", cursive';
-        octx.fillText('Merry Christmas', FW / 2, 108 * S);
+        octx.font = '76px "Great Vibes", cursive';
+        octx.fillText('Merry Christmas', 54, 118);
         octx.shadowBlur = 0;
 
-        /* 把舞台画布按 contain 方式完整放进中间区域：整棵树（含树顶星星、
-           树干和底部彩球/小礼物）全部拍进去，不裁切，四周留出边距 */
-        var dx = 36 * S, dy = 132 * S, dw = FW - 72 * S, dh = 624 * S;
-        var sw = canvas.width, sh = canvas.height;
-        var scale = Math.min(dw / sw, dh / sh);
-        var rw = sw * scale, rh = sh * scale;
-        var rx = dx + (dw - rw) / 2, ry = dy + (dh - rh) / 2;
-        try { octx.drawImage(canvas, 0, 0, sw, sh, rx, ry, rw, rh); } catch (e) {}
-
-        /* 名字 + 祝福 + 落款 */
+        /* 名字 + 祝福 + 落款：标题下方左列排布，横屏里逐行往下排 */
         var to = toName.value.trim();
         var from = fromName.value.trim();
         var text = (to ? '送给 ' + to + '：' : '') + currentWish() + (from ? ' —— ' + from : '');
         octx.fillStyle = '#eef4f8';
-        octx.font = (30 * S) + 'px "Noto Serif SC", serif';
-        var lines = wrapLines(octx, text, FW - 108 * S).slice(0, 3);
-        var y = 824 * S;
+        octx.font = '31px "Noto Serif SC", serif';
+        var lines = wrapLines(octx, text, FW * 0.30).slice(0, 6);
+        var y = 212;
         for (var li = 0; li < lines.length; li++){
-          octx.fillText(lines[li], FW / 2, y);
-          y += 46 * S;
+          octx.fillText(lines[li], 56, y);
+          y += 52;
         }
 
         octx.strokeStyle = 'rgba(233,196,118,.45)';
-        octx.lineWidth = 3 * S;
-        octx.strokeRect(10 * S, 10 * S, FW - 20 * S, FH - 20 * S);
+        octx.lineWidth = 3;
+        octx.strokeRect(10, 10, FW - 20, FH - 20);
       }
       function drawGifFrame(octx){ drawCardFrame(octx, GIF_W, GIF_H); }
 
@@ -1256,7 +1288,7 @@
         var clearCode = 256, eoiCode = 257;
         var out = [], bitBuffer = 0, bitCount = 0, codeSize = 9, nextCode = 258;
         /* 字典用定长数组查表（键 = 前码×256 + 当前值），比 Map 快得多，
-           1080×1440 一帧 155 万像素也扛得住 */
+           1280×720 一帧 92 万像素也扛得住 */
         var dict = new Int32Array(4096 * 256);
         dict.fill(-1);
         function writeCode(code){
@@ -1299,7 +1331,7 @@
       }
       /* 把多帧已量化索引编成一个循环 GIF Blob；分帧让出主线程并回报进度。
          帧在录制时就量化好（每帧只存一份单字节索引），避免同时留住多帧
-         1080×1440 的原始像素把手机内存撑爆。 */
+         1280×720 的原始像素把手机内存撑爆。 */
       function encodeGifBlob(framesIdx, delayCs, onProgress, onDone, onError){
         try {
           var pal = gifPalette332();
@@ -1392,7 +1424,7 @@
         off.width = GIF_W; off.height = GIF_H;
         var octx = off.getContext('2d');
         var framesIdx = [];
-        /* 12 帧 × 0.14 秒 ≈ 1.7 秒循环：1080×1440 下控制总文件大小，
+        /* 12 帧 × 0.14 秒 ≈ 1.7 秒循环：1280×720 横屏下控制总文件大小，
            让微信能正常发送；帧数再多文件会明显变大 */
         var TOTAL = 12, STEP = 120;
         var idx = 0;
@@ -1437,7 +1469,10 @@
       /* ============ 铃声：多种可选，只取高潮段循环播放（Web Audio 合成铃铛） ============ */
       var audioCtx = null, musicOn = false, musicTimer = null, noteIdx = 0;
       var musicBtn = document.getElementById('musicBtn');
+      /* 铃声选择有两处：控制台「铃儿声」旁边的下拉 + 保存视频那边的下拉，
+         两边是同一个选择——改任意一边，另一边立刻跟着变；试听和录视频读的都是它 */
       var bellSelect = document.getElementById('bellSelect');
+      var bellSelectDock = document.getElementById('bellSelectDock');
       /* 每种铃声只保留最热闹的高潮一句/副歌段：[音高Hz, 拍数]，0 = 休止。播放与录视频时都只循环这一段，不播全曲。 */
       var BELL_MELODIES = {
         /* 铃儿响叮当：副歌 "Jingle bells, jingle bells, jingle all the way" */
@@ -1519,11 +1554,17 @@
         musicBtn.classList.remove('on');
         musicBtn.setAttribute('aria-pressed', 'false');
       }
+      function setBell(value){
+        if (bellSelect) bellSelect.value = value;
+        if (bellSelectDock) bellSelectDock.value = value;
+        noteIdx = 0;
+        if (musicOn){ clearTimeout(musicTimer); scheduleStep(); }
+      }
       if (bellSelect){
-        bellSelect.addEventListener('change', function(){
-          noteIdx = 0;
-          if (musicOn){ clearTimeout(musicTimer); scheduleStep(); }
-        });
+        bellSelect.addEventListener('change', function(){ setBell(bellSelect.value); });
+      }
+      if (bellSelectDock){
+        bellSelectDock.addEventListener('change', function(){ setBell(bellSelectDock.value); });
       }
       musicBtn.addEventListener('click', function(){
         if (!ensureAudio()){ copyStatus.textContent = '这个浏览器不支持播放铃声。'; return; }
@@ -1540,7 +1581,8 @@
       var videoPreview = document.getElementById('videoPreview');
       var videoDownload = document.getElementById('videoDownload');
       var videoTip = document.getElementById('videoTip');
-      var VID_W = 720, VID_H = 960;
+      /* 视频同样横屏 16:9（1280×720），和 GIF 共用同一套横屏卡片布局 */
+      var VID_W = 1280, VID_H = 720;
       /* 视频时长：6 / 8 / 10 秒三档可选，默认 8 秒 */
       var videoDurSec = 8;
       var vdurBtns = document.querySelectorAll('[data-vdur]');
