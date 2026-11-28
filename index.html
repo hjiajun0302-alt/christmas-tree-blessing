@@ -392,7 +392,7 @@
         <button class="png-btn" id="pngBtn" type="button">保存图片到相册</button>
         <span class="copy-status" id="copyStatus" role="status"></span>
       </div>
-      <p class="gif-note">写好名字和祝福后点「保存 GIF 到相册」：会把正在下雪、变色的圣诞树连同你的名字和祝福录成一段约 2 秒的循环动图，生成就在手机本地完成，不用联网。生成后点下载按钮保存，或长按动图选「保存到相册」。要是动图生成失败，就点「保存图片到相册」，保存当前这棵树的静态图片，一样带名字和祝福。</p>
+      <p class="gif-note">写好名字和祝福后点「保存 GIF 到相册」：会把正在下雪、变色的整棵圣诞树连同你的名字和祝福录成一段约 2 秒的高清循环动图，上下左右都留了边距，底部的彩球和小礼物不会被裁掉，生成就在手机本地完成，不用联网。生成后点下载按钮保存，或长按动图选「保存到相册」。要是动图生成失败，就点「保存图片到相册」，保存当前这棵树的静态图片，一样带名字和祝福。</p>
       <div class="gif-result" id="gifResult" hidden>
         <img id="gifPreview" alt="带名字和祝福的圣诞树动图预览" />
         <p class="gif-tip">你的圣诞树 GIF 生成好了：点下面按钮下载，或长按上面的动图保存到手机相册。</p>
@@ -1056,7 +1056,7 @@
       var pngResult = document.getElementById('pngResult');
       var pngPreview = document.getElementById('pngPreview');
       var pngDownload = document.getElementById('pngDownload');
-      var GIF_W = 480, GIF_H = 640;
+      var GIF_W = 720, GIF_H = 960;
       var gifObjectUrl = null, pngObjectUrl = null;
 
       function wrapLines(c, text, maxWidth){
@@ -1082,36 +1082,37 @@
         octx.textAlign = 'center';
         octx.textBaseline = 'alphabetic';
         octx.shadowColor = 'rgba(233,196,118,.55)';
-        octx.shadowBlur = 16;
+        octx.shadowBlur = 24;
         octx.fillStyle = '#e9c476';
-        octx.font = '52px "Great Vibes", cursive';
-        octx.fillText('Merry Christmas', GIF_W / 2, 72);
+        octx.font = '78px "Great Vibes", cursive';
+        octx.fillText('Merry Christmas', GIF_W / 2, 108);
         octx.shadowBlur = 0;
 
-        /* 把舞台画布按 cover 方式裁进中间区域，保留下雪和爆光 */
-        var dx = 0, dy = 92, dw = GIF_W, dh = 392;
+        /* 把舞台画布按 contain 方式完整放进中间区域：整棵树（含树顶星星、
+           树干和底部彩球/小礼物）全部拍进去，不裁切，四周留出边距 */
+        var dx = 36, dy = 132, dw = GIF_W - 72, dh = 624;
         var sw = canvas.width, sh = canvas.height;
-        var scale = Math.max(dw / sw, dh / sh);
-        var cw = dw / scale, ch = dh / scale;
-        var sx = (sw - cw) / 2, sy = (sh - ch) / 2;
-        try { octx.drawImage(canvas, sx, sy, cw, ch, dx, dy, dw, dh); } catch (e) {}
+        var scale = Math.min(dw / sw, dh / sh);
+        var rw = sw * scale, rh = sh * scale;
+        var rx = dx + (dw - rw) / 2, ry = dy + (dh - rh) / 2;
+        try { octx.drawImage(canvas, 0, 0, sw, sh, rx, ry, rw, rh); } catch (e) {}
 
         /* 名字 + 祝福 + 落款 */
         var to = toName.value.trim();
         var from = fromName.value.trim();
         var text = (to ? '送给 ' + to + '：' : '') + currentWish() + (from ? ' —— ' + from : '');
         octx.fillStyle = '#eef4f8';
-        octx.font = '21px "Noto Serif SC", serif';
-        var lines = wrapLines(octx, text, GIF_W - 72).slice(0, 3);
-        var y = 538;
+        octx.font = '30px "Noto Serif SC", serif';
+        var lines = wrapLines(octx, text, GIF_W - 108).slice(0, 3);
+        var y = 824;
         for (var li = 0; li < lines.length; li++){
           octx.fillText(lines[li], GIF_W / 2, y);
-          y += 32;
+          y += 46;
         }
 
         octx.strokeStyle = 'rgba(233,196,118,.45)';
-        octx.lineWidth = 2;
-        octx.strokeRect(7, 7, GIF_W - 14, GIF_H - 14);
+        octx.lineWidth = 3;
+        octx.strokeRect(10, 10, GIF_W - 20, GIF_H - 20);
       }
 
       /* ===== 内嵌 GIF 编码器（纯本地代码，无外部组件、不用联网） =====
