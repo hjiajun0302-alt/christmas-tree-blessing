@@ -392,7 +392,7 @@
         <button class="png-btn" id="pngBtn" type="button">保存图片到相册</button>
         <span class="copy-status" id="copyStatus" role="status"></span>
       </div>
-      <p class="gif-note">写好名字和祝福后点「保存 GIF 到相册」：会把正在下雪、变色的整棵圣诞树连同你的名字和祝福录成一段约 2 秒的高清循环动图，上下左右都留了边距，底部的彩球和小礼物不会被裁掉，生成就在手机本地完成，不用联网。生成后点下载按钮保存，或长按动图选「保存到相册」。要是动图生成失败，就点「保存图片到相册」，保存当前这棵树的静态图片，一样带名字和祝福。</p>
+      <p class="gif-note">写好名字和祝福后点「保存 GIF 到相册」：会把正在下雪、变色的整棵圣诞树连同你的名字和祝福录成一段约 2 秒、1080×1440 的高清循环动图，尺寸够大，发到微信里显示得更大、更清楚；帧数和压缩都控制过，文件不会大到发不出去。上下左右都留了边距，底部的彩球和小礼物不会被裁掉，生成就在手机本地完成，不用联网。生成后点下载按钮保存，或长按动图选「保存到相册」。要是动图生成失败，就点「保存图片到相册」，保存当前这棵树的静态图片，一样带名字和祝福。</p>
       <div class="gif-result" id="gifResult" hidden>
         <img id="gifPreview" alt="带名字和祝福的圣诞树动图预览" />
         <p class="gif-tip">你的圣诞树 GIF 生成好了：点下面按钮下载，或长按上面的动图保存到手机相册。</p>
@@ -1056,7 +1056,7 @@
       var pngResult = document.getElementById('pngResult');
       var pngPreview = document.getElementById('pngPreview');
       var pngDownload = document.getElementById('pngDownload');
-      var GIF_W = 720, GIF_H = 960;
+      var GIF_W = 1080, GIF_H = 1440;
       var gifObjectUrl = null, pngObjectUrl = null;
 
       function wrapLines(c, text, maxWidth){
@@ -1072,6 +1072,7 @@
         return lines;
       }
       function drawGifFrame(octx){
+        var S = GIF_W / 720; /* 相对 720×960 基准的缩放比，布局数值都按它等比放大 */
         var grad = octx.createLinearGradient(0, 0, 0, GIF_H);
         grad.addColorStop(0, '#04070c');
         grad.addColorStop(0.78, '#08131f');
@@ -1082,15 +1083,15 @@
         octx.textAlign = 'center';
         octx.textBaseline = 'alphabetic';
         octx.shadowColor = 'rgba(233,196,118,.55)';
-        octx.shadowBlur = 24;
+        octx.shadowBlur = 24 * S;
         octx.fillStyle = '#e9c476';
-        octx.font = '78px "Great Vibes", cursive';
-        octx.fillText('Merry Christmas', GIF_W / 2, 108);
+        octx.font = (78 * S) + 'px "Great Vibes", cursive';
+        octx.fillText('Merry Christmas', GIF_W / 2, 108 * S);
         octx.shadowBlur = 0;
 
         /* 把舞台画布按 contain 方式完整放进中间区域：整棵树（含树顶星星、
            树干和底部彩球/小礼物）全部拍进去，不裁切，四周留出边距 */
-        var dx = 36, dy = 132, dw = GIF_W - 72, dh = 624;
+        var dx = 36 * S, dy = 132 * S, dw = GIF_W - 72 * S, dh = 624 * S;
         var sw = canvas.width, sh = canvas.height;
         var scale = Math.min(dw / sw, dh / sh);
         var rw = sw * scale, rh = sh * scale;
@@ -1102,17 +1103,17 @@
         var from = fromName.value.trim();
         var text = (to ? '送给 ' + to + '：' : '') + currentWish() + (from ? ' —— ' + from : '');
         octx.fillStyle = '#eef4f8';
-        octx.font = '30px "Noto Serif SC", serif';
-        var lines = wrapLines(octx, text, GIF_W - 108).slice(0, 3);
-        var y = 824;
+        octx.font = (30 * S) + 'px "Noto Serif SC", serif';
+        var lines = wrapLines(octx, text, GIF_W - 108 * S).slice(0, 3);
+        var y = 824 * S;
         for (var li = 0; li < lines.length; li++){
           octx.fillText(lines[li], GIF_W / 2, y);
-          y += 46;
+          y += 46 * S;
         }
 
         octx.strokeStyle = 'rgba(233,196,118,.45)';
-        octx.lineWidth = 3;
-        octx.strokeRect(10, 10, GIF_W - 20, GIF_H - 20);
+        octx.lineWidth = 3 * S;
+        octx.strokeRect(10 * S, 10 * S, GIF_W - 20 * S, GIF_H - 20 * S);
       }
 
       /* ===== 内嵌 GIF 编码器（纯本地代码，无外部组件、不用联网） =====
@@ -1135,7 +1136,10 @@
       function gifLzwEncode(pixels){
         var clearCode = 256, eoiCode = 257;
         var out = [], bitBuffer = 0, bitCount = 0, codeSize = 9, nextCode = 258;
-        var dict = new Map();
+        /* 字典用定长数组查表（键 = 前码×256 + 当前值），比 Map 快得多，
+           1080×1440 一帧 155 万像素也扛得住 */
+        var dict = new Int32Array(4096 * 256);
+        dict.fill(-1);
         function writeCode(code){
           bitBuffer |= (code << bitCount);
           bitCount += codeSize;
@@ -1150,18 +1154,18 @@
         for (var i = 1; i < pixels.length; i++){
           var cur = pixels[i];
           var key = prevCode * 256 + cur;
-          var existing = dict.get(key);
-          if (existing !== undefined){
+          var existing = dict[key];
+          if (existing !== -1){
             prevCode = existing;
           } else {
             writeCode(prevCode);
             if (nextCode < 4096){
-              dict.set(key, nextCode);
+              dict[key] = nextCode;
               nextCode++;
             }
             if (nextCode >= 4096){
               writeCode(clearCode);
-              dict.clear();
+              dict.fill(-1);
               nextCode = 258;
               codeSize = 9;
             }
@@ -1174,8 +1178,10 @@
         if (bitCount > 0) out.push(bitBuffer & 0xFF);
         return new Uint8Array(out);
       }
-      /* 把多帧 ImageData 编成一个循环 GIF Blob；分帧让出主线程并回报进度 */
-      function encodeGifBlob(framesData, delayCs, onProgress, onDone, onError){
+      /* 把多帧已量化索引编成一个循环 GIF Blob；分帧让出主线程并回报进度。
+         帧在录制时就量化好（每帧只存一份单字节索引），避免同时留住多帧
+         1080×1440 的原始像素把手机内存撑爆。 */
+      function encodeGifBlob(framesIdx, delayCs, onProgress, onDone, onError){
         try {
           var pal = gifPalette332();
           var bytes = [];
@@ -1191,12 +1197,12 @@
           var fi = 0;
           function encodeNext(){
             try {
-              if (fi >= framesData.length){
+              if (fi >= framesIdx.length){
                 bytes.push(0x3B);
                 onDone(new Blob([new Uint8Array(bytes)], { type: 'image/gif' }));
                 return;
               }
-              var idx = gifQuantize332(framesData[fi].data);
+              var idx = framesIdx[fi];
               bytes.push(0x21, 0xF9, 0x04, 0x00);
               push16(delayCs);
               bytes.push(0, 0);
@@ -1214,7 +1220,7 @@
               }
               bytes.push(0);
               fi++;
-              onProgress(fi / framesData.length);
+              onProgress(fi / framesIdx.length);
               setTimeout(encodeNext, 0);
             } catch (e) { onError(e); }
           }
@@ -1265,8 +1271,10 @@
         var off = document.createElement('canvas');
         off.width = GIF_W; off.height = GIF_H;
         var octx = off.getContext('2d');
-        var framesData = [];
-        var TOTAL = 14, STEP = 120;
+        var framesIdx = [];
+        /* 12 帧 × 0.14 秒 ≈ 1.7 秒循环：1080×1440 下控制总文件大小，
+           让微信能正常发送；帧数再多文件会明显变大 */
+        var TOTAL = 12, STEP = 120;
         var idx = 0;
         function fail(e){
           gifBtn.disabled = false;
@@ -1276,7 +1284,8 @@
         function capture(){
           try {
             drawGifFrame(octx);
-            framesData.push(octx.getImageData(0, 0, GIF_W, GIF_H));
+            /* 当场量化成单字节索引再存，原始像素立刻释放 */
+            framesIdx.push(gifQuantize332(octx.getImageData(0, 0, GIF_W, GIF_H).data));
           } catch (e) { fail(e); return; }
           idx++;
           if (idx < TOTAL){
@@ -1284,7 +1293,7 @@
             setTimeout(capture, STEP);
           } else {
             copyStatus.textContent = '正在合成 GIF… 0%';
-            encodeGifBlob(framesData, 12, function(p){
+            encodeGifBlob(framesIdx, 14, function(p){
               copyStatus.textContent = '正在合成 GIF… ' + Math.round(p * 100) + '%';
             }, function(blob){
               gifBtn.disabled = false;
