@@ -941,9 +941,23 @@
         <button type="button" class="fold-toggle" aria-expanded="false"><span class="fold-label">查看说明</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         <span class="swatch-name fold-body">视频和 GIF 共用这一档：总时长都是所选时长再加 2 秒开场。时长越长，视频越能听完一整段完整的铃声高潮；选好后点上面「保存视频」或「保存 GIF」都按这个时长录。</span>
       </div>
+      <div class="bell-row">
+        <label for="introSelect">视频开场（2 秒，视频和 GIF 共用）</label>
+        <select id="introSelect" aria-label="选择视频和 GIF 的开场动画">
+          <option value="santa" selected>圣诞老人雪橇（默认）</option>
+          <option value="star">飞星画树</option>
+          <option value="snow">雪花汇聚成树</option>
+          <option value="globe">雪花球拉远</option>
+          <option value="count">铃铛倒数 3·2·1</option>
+          <option value="frost">霜窗擦开</option>
+          <option value="fire">烟花绽放成灯</option>
+        </select>
+        <button type="button" class="fold-toggle" aria-expanded="false"><span class="fold-label">查看说明</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <span class="swatch-name fold-body">选好再点上面「保存视频」或「保存 GIF」：前 2 秒播这个开场，七种都是同一片夜空、同一种手绘画风，开场里的星星、雪花、烟花最后都会变成圣诞树的一部分（树顶星、树灯、树轮廓），再顺着光渐变到圣诞树画面，不硬切；视频里开场同样有铃声。</span>
+      </div>
       <button type="button" class="fold-toggle" aria-expanded="false"><span class="fold-label">查看说明</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-      <p class="gif-note fold-body">写好名字和祝福后点「保存 GIF 到相册」：GIF 和视频是同规格——横屏 1280×720，时长用下面同一档选择（6 / 8 / 10 秒），总时长同样是所选时长再加 2 秒：前面 2 秒同样是圣诞老人坐着麋鹿拉的雪橇从天上飞过、往下丢出礼物，礼物盒打开时金光散开，画面顺着光渐变到圣诞树祝福画面（不硬切）；后面就是放大铺满的圣诞树、全部挂件和你的名字祝福，和视频里录到的内容一样，只是 GIF 没有声音。帧率取每秒 5 帧、画面用了差分压缩，文件大小控制在微信能正常发送的范围内。生成就在手机本地完成，录的时候请等它录完，不要切走页面。生成后点下载按钮保存，或长按动图选「保存到相册」。要是动图生成失败，就点「保存图片到相册」，保存当前这棵树的静态图片（同样是横屏），一样带名字和祝福。</p>
-      <p class="gif-note fold-body">想要带声音的，先在上面选好视频时长（6 / 8 / 10 秒），再点「保存视频（带铃声）」：视频总时长是你选的时长再加 2 秒——开头先有 2 秒开场动画：圣诞老人坐着麋鹿拉的雪橇从天上飞过、往下丢出礼物，礼物盒打开时金光散开，画面顺着光渐变到圣诞树祝福画面（不硬切）；后面就是你选时长的圣诞树祝福，画面和 GIF 一样是 1280×720 横屏、带名字和祝福，树也是放大铺满的。声音是上面选好的铃声高潮段，从开场第一秒就响、四层伴奏一起录进去，循环铺满全程，视频在相册或微信里循环播放时铃声也跟着循环。录制就在手机本地完成，点开始后请等它录完，不要切走页面。生成后点下载按钮保存；iPhone 上下载只会存到「文件」，想直接存进相册就点视频下方的「分享保存到相册」，在分享面板里选「存储视频」即可，不用再经过微信或 QQ 中转；如果你的浏览器不支持网页录视频，会提示你改用 GIF。</p>
+      <p class="gif-note fold-body">写好名字和祝福后点「保存 GIF 到相册」：GIF 和视频是同规格——横屏 1280×720，时长用下面同一档选择（6 / 8 / 10 秒），总时长同样是所选时长再加 2 秒：前面 2 秒是你在下面「视频开场」里选的开场（默认圣诞老人雪橇：圣诞老人坐着麋鹿拉的雪橇从天上飞过、往下丢出礼物，礼物盒打开时金光散开；也可以换飞星画树、雪花汇聚成树、雪花球拉远、铃铛倒数、霜窗擦开、烟花绽放），开场里的元素最后都会变成圣诞树的一部分，画面顺着光渐变到圣诞树祝福画面（不硬切）；后面就是放大铺满的圣诞树、全部挂件和你的名字祝福，和视频里录到的内容一样，只是 GIF 没有声音。帧率取每秒 5 帧、画面用了差分压缩，文件大小控制在微信能正常发送的范围内。生成就在手机本地完成，录的时候请等它录完，不要切走页面。生成后点下载按钮保存，或长按动图选「保存到相册」。要是动图生成失败，就点「保存图片到相册」，保存当前这棵树的静态图片（同样是横屏），一样带名字和祝福。</p>
+      <p class="gif-note fold-body">想要带声音的，先在上面选好视频时长（6 / 8 / 10 秒），再点「保存视频（带铃声）」：视频总时长是你选的时长再加 2 秒——开头先有 2 秒开场动画，就是你在下面「视频开场」里选的那种（默认圣诞老人雪橇，也可以换飞星画树、雪花汇聚成树、雪花球拉远、铃铛倒数、霜窗擦开、烟花绽放），开场里的元素最后都会变成圣诞树的一部分，画面顺着光渐变到圣诞树祝福画面（不硬切）；后面就是你选时长的圣诞树祝福，画面和 GIF 一样是 1280×720 横屏、带名字和祝福，树也是放大铺满的。声音是上面选好的铃声高潮段，从开场第一秒就响、四层伴奏一起录进去，循环铺满全程，视频在相册或微信里循环播放时铃声也跟着循环。录制就在手机本地完成，点开始后请等它录完，不要切走页面。生成后点下载按钮保存；iPhone 上下载只会存到「文件」，想直接存进相册就点视频下方的「分享保存到相册」，在分享面板里选「存储视频」即可，不用再经过微信或 QQ 中转；如果你的浏览器不支持网页录视频，会提示你改用 GIF。</p>
       <div class="gif-result" id="gifResult" hidden>
         <img id="gifPreview" alt="带名字和祝福的圣诞树动图预览" />
         <p class="gif-tip" id="gifTip">你的圣诞树 GIF 生成好了：点下面按钮下载，或长按上面的动图保存到手机相册。</p>
@@ -2404,8 +2418,8 @@
         var octx = off.getContext('2d');
         var framesIdx = [];
         /* 和视频完全同规格：横屏 1280×720，时长读同一档选择（videoDurSec，6 / 8 / 10 秒），
-           总时长同样是所选时长 + 2 秒开场；前 2 秒同样画 drawIntroFrame 雪橇开场
-           （礼物盒打开后渐变淡入圣诞树，和视频同一套衔接），之后是同一套圣诞树卡片画面，
+           总时长同样是所选时长 + 2 秒开场；前 2 秒同样画 drawIntroFrame 当前选中的开场
+           （开场元素变成树的一部分后渐变淡入圣诞树，和视频同一套衔接），之后是同一套圣诞树卡片画面，
            树、挂件、祝福语都和视频里录到的一样。
            帧率取 5 帧/秒（每帧 0.2 秒）：帧率再高，帧数和文件体积都会明显变大；
            再配合差分帧（只存和上一帧不同的像素），8–12 秒的 GIF 也能压在
@@ -2415,7 +2429,7 @@
         var TOTAL = Math.round(totalSec * 1000 / STEP);
         var idx = 0;
         var prevIdx = null;
-        copyStatus.textContent = '正在录制 ' + totalSec + ' 秒 GIF（前 2 秒是雪橇开场）…别切走页面。';
+        copyStatus.textContent = '正在录制 ' + totalSec + ' 秒 GIF（前 2 秒是「' + introName() + '」开场）…别切走页面。';
         function fail(e){
           gifBtn.disabled = false;
           pngBtn.disabled = false;
@@ -2459,7 +2473,7 @@
               gifDownload.href = gifObjectUrl;
               gifResult.hidden = false;
               var mb = (blob.size / 1048576).toFixed(1);
-              if (gifTip) gifTip.textContent = '你的 ' + totalSec + ' 秒 GIF 生成好了（前 2 秒雪橇开场 + ' + videoDurSec + ' 秒圣诞树祝福，1280×720 横屏，约 ' + mb + ' MB）：点下面按钮下载，或长按上面的动图保存到手机相册，发到微信里就能动起来。';
+              if (gifTip) gifTip.textContent = '你的 ' + totalSec + ' 秒 GIF 生成好了（前 2 秒「' + introName() + '」开场 + ' + videoDurSec + ' 秒圣诞树祝福，1280×720 横屏，约 ' + mb + ' MB）：点下面按钮下载，或长按上面的动图保存到手机相册，发到微信里就能动起来。';
               copyStatus.textContent = '生成好了，下载或长按动图就能存到相册。';
               gifResult.scrollIntoView({ behavior: 'smooth', block: 'center' });
             }, fail);
@@ -2883,12 +2897,12 @@
         });
       });
       var videoObjectUrl = null;
-      /* ============ 视频开场动画（2 秒）：和祝福视频同一套手绘画风、同一片夜空配色 ============
+      /* ============ 默认开场（2 秒）：圣诞老人雪橇——和祝福视频同一套手绘画风、同一片夜空配色 ============
          圣诞老人坐着麋鹿拉的雪橇从天上飞过，往下丢一个礼物盒；礼物落地后盒盖弹开、
          金光和粒子散开，画面顺着这团光渐变（淡入）到圣诞树祝福画面——不硬切、不跳帧，
          配色、画风、铃声都和后面连贯（铃声从第一秒就排满全程，见 scheduleClimaxLoop 调用处） */
       var INTRO_SEC = 2;
-      function drawIntroFrame(octx, FW, FH, tt){
+      function drawIntroSanta(octx, FW, FH, tt){
         var groundY = FH * 0.8;
         /* 夜空：和圣诞树画面同一组深蓝绿 */
         var grad = octx.createLinearGradient(0, 0, 0, FH);
@@ -3065,6 +3079,557 @@
           octx.fillRect(0, 0, FW, FH);
         }
       }
+      /* ============ 开场选择：默认圣诞老人雪橇，另有按研究报告拆解做的 6 种 2 秒开场 ============
+         研究结论：热门圣诞开场第 0 帧就要有运动、只有一个视觉焦点、2 秒内必有“兑现点”，
+         且开场最后一个元素 = 圣诞树的第一个元素，就不存在硬切。六种新开场都照此实现：
+         同一片夜空背景、同一棵树的位置（和 drawCardFrame 里树的落点对齐）、同一种手绘发光风，
+         开场元素在 2 秒末直接变成树的组成部分（树顶星 / 树灯 / 树轮廓），
+         最后再顺着光渐变淡入圣诞树祝福画面；铃声由 scheduleClimaxLoop 从第一秒排满全程，开场同样有声 */
+      var introKey = 'santa';
+      var INTRO_NAMES = {
+        santa: '圣诞老人雪橇', star: '飞星画树', snow: '雪花汇聚成树', globe: '雪花球拉远',
+        count: '铃铛倒数', frost: '霜窗擦开', fire: '烟花绽放'
+      };
+      function introName(){ return INTRO_NAMES[introKey] || INTRO_NAMES.santa; }
+      var introSelect = document.getElementById('introSelect');
+      if (introSelect){
+        introSelect.addEventListener('change', function(){ introKey = introSelect.value; });
+      }
+      /* 确定性伪随机：同一序号永远得到同一个 0–1 数，保证逐帧画时粒子位置稳定不抖 */
+      function introRand(n){
+        var x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+        return x - Math.floor(x);
+      }
+      function easeOutCubic(x){ return 1 - Math.pow(1 - x, 3); }
+      function easeInOutQuad(x){ return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
+      function easeOutBack(x){ var c = 1.70158; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); }
+      /* 开场里圣诞树的落点：和卡片画面里树的落点对齐（画面右侧、上下基本顶满），
+         开场元素变成树的一部分后，渐变过去时位置基本不动 */
+      function introTreeGeom(FW, FH){
+        return { cx: FW * 0.68, topY: FH * 0.15, baseY: FH * 0.94, halfW: FH * 0.315 };
+      }
+      /* 树灯目标点（归一化：v=0 树顶 → 1 树基，s 是横向偏移），预先算好，
+         雪花汇聚、烟花落位、逐个点亮都共用这一套点位——落位即是树灯 */
+      var INTRO_LAMPS = (function(){
+        var cols = ['#ffd34d', '#ff5a52', '#4dabf7', '#7ee2a0', '#f783ac', '#ffe9ad'];
+        var arr = [];
+        for (var i = 0; i < 90; i++){
+          var v = Math.pow(introRand(i * 3 + 1), 0.8);
+          var spread = (introRand(i * 3 + 2) * 2 - 1) * (0.1 + 0.9 * v);
+          arr.push({ v: v, s: spread, c: cols[i % cols.length], ph: introRand(i * 3 + 3) * 6.2832 });
+        }
+        return arr;
+      })();
+      function lampXY(g, lamp){
+        return { x: g.cx + lamp.s * g.halfW, y: g.topY + lamp.v * (g.baseY - g.topY) };
+      }
+      /* 和雪橇开场同一片夜空：同渐变、同星星月亮、同远景松树雪地、同飘雪 */
+      function drawIntroSky(octx, FW, FH, tt){
+        var groundY = FH * 0.8;
+        var grad = octx.createLinearGradient(0, 0, 0, FH);
+        grad.addColorStop(0, '#04070c');
+        grad.addColorStop(0.72, '#08131f');
+        grad.addColorStop(1, '#071510');
+        octx.fillStyle = grad;
+        octx.fillRect(0, 0, FW, FH);
+        octx.fillStyle = '#fff';
+        for (var s = 0; s < 50; s++){
+          var sx = (s * 197.3) % FW, sy = (s * 89.7) % (FH * 0.55);
+          octx.globalAlpha = (0.25 + 0.55 * Math.abs(Math.sin(tt * 0.9 + s))) * 0.7;
+          octx.fillRect(sx, sy, 2, 2);
+        }
+        octx.globalAlpha = 1;
+        octx.save();
+        octx.shadowColor = 'rgba(245,234,208,.8)';
+        octx.shadowBlur = 34;
+        octx.fillStyle = '#f5ead0';
+        octx.beginPath(); octx.arc(FW * 0.87, FH * 0.15, 30, 0, 6.2832); octx.fill();
+        octx.restore();
+        octx.fillStyle = '#0d2b1e';
+        for (var pi = 0; pi < 7; pi++){
+          var px = 40 + pi * (FW / 6.4) + (pi % 2) * 26;
+          var ph = 44 + (pi % 3) * 16;
+          octx.beginPath();
+          octx.moveTo(px, groundY + 6);
+          octx.lineTo(px + 20, groundY + 6 - ph);
+          octx.lineTo(px + 40, groundY + 6);
+          octx.closePath(); octx.fill();
+        }
+        octx.fillStyle = 'rgba(216,233,246,.94)';
+        octx.beginPath();
+        octx.moveTo(0, groundY);
+        octx.quadraticCurveTo(FW * 0.5, groundY - 16, FW, groundY + 4);
+        octx.lineTo(FW, FH);
+        octx.lineTo(0, FH);
+        octx.closePath(); octx.fill();
+        octx.fillStyle = '#fff';
+        for (var fi = 0; fi < 36; fi++){
+          var fx0 = (fi * 167.3) % FW;
+          var fy0 = (fi * 97.7 + tt * (34 + (fi % 3) * 14)) % FH;
+          octx.globalAlpha = 0.35 + (fi % 5) * 0.1;
+          octx.beginPath(); octx.arc(fx0, fy0, 1.6 + (fi % 3) * 0.7, 0, 6.2832); octx.fill();
+        }
+        octx.globalAlpha = 1;
+      }
+      /* 发光点：外圈光晕 + 内核，两层圆代替 shadowBlur，粒子多也不卡 */
+      function glowDot(octx, x, y, r, color, alpha){
+        if (alpha <= 0) return;
+        octx.save();
+        octx.globalCompositeOperation = 'lighter';
+        octx.globalAlpha = Math.min(1, alpha) * 0.32;
+        octx.fillStyle = color;
+        octx.beginPath(); octx.arc(x, y, r * 2.6, 0, 6.2832); octx.fill();
+        octx.globalAlpha = Math.min(1, alpha);
+        octx.beginPath(); octx.arc(x, y, r, 0, 6.2832); octx.fill();
+        octx.restore();
+      }
+      /* 手绘圣诞树身：三层三角 + 树干，和舞台同一深绿 */
+      function drawIntroTreeBody(octx, g, alpha){
+        if (alpha <= 0) return;
+        octx.save();
+        octx.globalAlpha = Math.min(1, alpha);
+        var H = g.baseY - g.topY;
+        var layers = [[0, 0.42, 0.34], [0.26, 0.7, 0.62], [0.52, 1, 1]];
+        octx.fillStyle = '#0e3a24';
+        for (var li = 0; li < 3; li++){
+          var ly0 = g.topY + H * layers[li][0];
+          var ly1 = g.topY + H * layers[li][1];
+          var lw = g.halfW * layers[li][2];
+          octx.beginPath();
+          octx.moveTo(g.cx, ly0);
+          octx.lineTo(g.cx - lw, ly1);
+          octx.lineTo(g.cx + lw, ly1);
+          octx.closePath(); octx.fill();
+        }
+        octx.fillStyle = '#5a3a22';
+        octx.fillRect(g.cx - H * 0.035, g.baseY - H * 0.02, H * 0.07, H * 0.06);
+        octx.restore();
+      }
+      /* 按 litFn 逐盏画树灯（litFn 返回 0–1 的点亮程度），带呼吸闪烁 */
+      function drawIntroLamps(octx, g, tt, litFn, mul){
+        var m = (mul == null ? 1 : mul);
+        if (m <= 0) return;
+        for (var i = 0; i < INTRO_LAMPS.length; i++){
+          var lamp = INTRO_LAMPS[i];
+          var lit = litFn(lamp, i);
+          if (lit <= 0) continue;
+          var p = lampXY(g, lamp);
+          var tw = 0.75 + 0.25 * Math.sin(tt * 5 + lamp.ph);
+          glowDot(octx, p.x, p.y, 4.2, lamp.c, Math.min(1, lit) * tw * m);
+        }
+      }
+      /* 树顶星：和树上挂件同一种画法（paintShape），带光晕 */
+      function drawIntroTopper(octx, g, scale, haloA){
+        octx.save();
+        octx.translate(g.cx, g.topY - 8);
+        octx.scale(scale, scale);
+        if (haloA > 0){
+          var hg = octx.createRadialGradient(0, 0, 4, 0, 0, 74);
+          hg.addColorStop(0, 'rgba(255,224,150,' + (0.65 * Math.min(1, haloA)) + ')');
+          hg.addColorStop(1, 'rgba(255,224,150,0)');
+          octx.fillStyle = hg;
+          octx.fillRect(-80, -80, 160, 160);
+        }
+        octx.shadowColor = 'rgba(255,211,77,.9)';
+        octx.shadowBlur = 18;
+        paintShape(octx, 'star', 21);
+        octx.restore();
+      }
+      /* 收尾衔接：从 t0 起把圣诞树祝福画面顺着一层暖光渐渐淡入盖上来，和雪橇开场同一手法 */
+      function introCrossfade(octx, FW, FH, tt, t0){
+        if (tt <= t0) return;
+        var pr = Math.min((tt - t0) / (2 - t0), 1);
+        pr = pr * pr * (3 - 2 * pr);
+        octx.save();
+        octx.globalAlpha = pr;
+        drawCardFrame(octx, FW, FH);
+        octx.restore();
+        octx.fillStyle = 'rgba(255,214,120,' + (Math.sin(pr * Math.PI) * 0.2) + ')';
+        octx.fillRect(0, 0, FW, FH);
+      }
+
+      /* ===== 方案 A：飞星拖尾画树——金星螺旋上升画出树轮廓，落到树顶发光，尾迹凝固成树灯 ===== */
+      function drawIntroStarTrail(octx, FW, FH, tt){
+        drawIntroSky(octx, FW, FH, tt);
+        var g = introTreeGeom(FW, FH);
+        var H = g.baseY - g.topY;
+        var pe = easeOutCubic(Math.min(tt / 1.5, 1));
+        drawIntroTreeBody(octx, g, 0.15 + 0.5 * pe);
+        var TURNS = 2.25, SAMPLES = 110;
+        function spiralPt(q){
+          var a = q * TURNS * Math.PI * 2;
+          var r = g.halfW * (1 - q * 0.88);
+          return { x: g.cx + Math.cos(a) * r, y: g.baseY - q * H * 0.94, d: Math.sin(a) };
+        }
+        var cols = ['#ffd34d', '#ff5a52', '#4dabf7', '#7ee2a0', '#f783ac'];
+        octx.save();
+        octx.globalCompositeOperation = 'lighter';
+        for (var i = 0; i <= SAMPLES; i++){
+          var q = i / SAMPLES;
+          if (q > pe) break;
+          var pt = spiralPt(q);
+          var front = 0.55 + 0.45 * pt.d;
+          octx.globalAlpha = (0.35 + 0.4 * q) * front;
+          octx.fillStyle = cols[i % cols.length];
+          octx.beginPath(); octx.arc(pt.x, pt.y, 2 + 2.6 * front * (0.4 + q), 0, 6.2832); octx.fill();
+        }
+        octx.restore();
+        if (tt <= 1.5){
+          var hp = spiralPt(pe);
+          octx.save();
+          octx.translate(hp.x, hp.y);
+          octx.rotate(Math.sin(tt * 3) * 0.15);
+          octx.shadowColor = 'rgba(255,211,77,.95)';
+          octx.shadowBlur = 22;
+          paintShape(octx, 'star', 15);
+          octx.restore();
+        } else {
+          /* 星落树顶：“啪”地放大一下再回落，光晕扩散，轨迹点转成呼吸的树灯 */
+          var hk = Math.min((tt - 1.5) / 0.4, 1);
+          var pop = 1 + 0.3 * Math.sin(Math.min((tt - 1.5) / 0.25, 1) * Math.PI);
+          drawIntroTopper(octx, g, pop, 0.25 + 0.65 * (1 - hk));
+          drawIntroLamps(octx, g, tt, function(){ return hk; });
+        }
+        introCrossfade(octx, FW, FH, tt, 1.6);
+      }
+
+      /* ===== 方案 B：雪花暴风雪汇聚成树——满屏雪花被吸向中央落位成树，最后一片变成树顶星 ===== */
+      function drawIntroSnowGather(octx, FW, FH, tt){
+        drawIntroSky(octx, FW, FH, tt);
+        var g = introTreeGeom(FW, FH);
+        drawIntroTreeBody(octx, g, 0.07 + 0.1 * Math.min(tt / 1.5, 1));
+        var N = 130;
+        for (var i = 0; i < N; i++){
+          var lamp = INTRO_LAMPS[i % INTRO_LAMPS.length];
+          var tp = lampXY(g, lamp);
+          var sx = introRand(i * 5 + 1) * FW, sy = introRand(i * 5 + 2) * FH;
+          var delay = 0.4 + (1 - lamp.v) * 0.25 + introRand(i * 5 + 3) * 0.2;
+          var k = Math.max(0, Math.min((tt - delay) / 0.75, 1));
+          var ke = easeOutCubic(k);
+          var driftX = Math.sin(tt * 1.3 + i) * 14 * (1 - ke);
+          var driftY = Math.cos(tt * 1.1 + i * 1.7) * 10 * (1 - ke) + (1 - ke) * tt * 12;
+          var x = sx + (tp.x - sx) * ke + driftX;
+          var y = sy + (tp.y - sy) * ke + driftY;
+          if (k < 1){
+            octx.save();
+            octx.globalAlpha = 0.5 + 0.4 * introRand(i * 5 + 4);
+            octx.fillStyle = '#eaf6ff';
+            octx.beginPath(); octx.arc(x, y, 2 + introRand(i * 5 + 5) * 2.2, 0, 6.2832); octx.fill();
+            octx.restore();
+          } else {
+            var tw = 0.75 + 0.25 * Math.sin(tt * 5 + lamp.ph);
+            glowDot(octx, x, y, 4.2, lamp.c, tw);
+          }
+        }
+        var sk = Math.max(0, Math.min((tt - 1.35) / 0.45, 1));
+        if (sk > 0){
+          var se = easeOutCubic(sk);
+          var fx = FW * 0.2 + (g.cx - FW * 0.2) * se;
+          var fy = FH * 0.1 + (g.topY - 8 - FH * 0.1) * se + Math.sin(se * 6) * 8 * (1 - se);
+          if (sk < 1){
+            octx.save();
+            octx.fillStyle = '#fff';
+            octx.globalAlpha = 0.9;
+            octx.beginPath(); octx.arc(fx, fy, 3.4, 0, 6.2832); octx.fill();
+            octx.restore();
+          } else {
+            var pk = Math.min((tt - 1.8) / 0.2, 1);
+            drawIntroTopper(octx, g, 1 + 0.3 * Math.sin(Math.max(0, pk) * Math.PI), 0.85);
+          }
+        }
+        introCrossfade(octx, FW, FH, tt, 1.62);
+      }
+
+      /* ===== 方案 C：雪花球特写拉远——球内小树逐层亮灯、长大，玻璃淡去，球内树长成整棵树 ===== */
+      function drawIntroSnowGlobe(octx, FW, FH, tt){
+        drawIntroSky(octx, FW, FH, tt);
+        var g = introTreeGeom(FW, FH);
+        var cx = g.cx, cy = FH * 0.52;
+        var R = FH * (0.56 - 0.16 * easeInOutQuad(Math.min(tt / 1.15, 1)));
+        var glassA = tt < 1.2 ? 1 : Math.max(0, 1 - (tt - 1.2) / 0.5);
+        var realK = Math.max(0, Math.min((tt - 1.45) / 0.45, 1));
+        if (glassA > 0){
+          octx.save();
+          octx.globalAlpha = glassA;
+          octx.fillStyle = '#6b4226';
+          octx.beginPath();
+          octx.moveTo(cx - R * 0.62, cy + R * 0.88);
+          octx.lineTo(cx + R * 0.62, cy + R * 0.88);
+          octx.lineTo(cx + R * 0.46, cy + R * 1.04);
+          octx.lineTo(cx - R * 0.46, cy + R * 1.04);
+          octx.closePath(); octx.fill();
+          octx.fillStyle = '#8a5a30';
+          octx.fillRect(cx - R * 0.62, cy + R * 0.84, R * 1.24, R * 0.07);
+          octx.restore();
+        }
+        octx.save();
+        octx.beginPath(); octx.arc(cx, cy, R, 0, 6.2832); octx.clip();
+        var bg2 = octx.createLinearGradient(0, cy - R, 0, cy + R);
+        bg2.addColorStop(0, '#0a1a2e');
+        bg2.addColorStop(1, '#0a2018');
+        octx.fillStyle = bg2;
+        octx.fillRect(cx - R, cy - R, R * 2, R * 2);
+        var ts = 0.5 + 0.5 * easeOutCubic(Math.min(tt / 1.5, 1));
+        var tg = { cx: cx, baseY: cy + R * 0.8, topY: cy + R * 0.8 - (g.baseY - g.topY) * ts, halfW: g.halfW * ts };
+        drawIntroTreeBody(octx, tg, 0.95 * (1 - realK));
+        drawIntroLamps(octx, tg, tt, function(lamp){ return tt > 0.35 + lamp.v * 0.75 ? 1 : 0; }, 1 - realK);
+        if (realK < 0.5) drawIntroTopper(octx, tg, Math.max(0.2, ts), 0.3);
+        octx.fillStyle = '#fff';
+        for (var si = 0; si < 42; si++){
+          var sang = introRand(si * 4 + 1) * 6.2832 + tt * (0.35 + introRand(si * 4 + 2) * 0.4);
+          var srad = introRand(si * 4 + 3) * R * 0.9;
+          octx.globalAlpha = (0.35 + introRand(si * 4 + 4) * 0.45) * (1 - realK);
+          octx.beginPath();
+          octx.arc(cx + Math.cos(sang) * srad, cy + Math.sin(sang) * srad * 0.92 + Math.sin(tt * 1.4 + si) * 3, 1.4 + introRand(si * 4 + 5) * 1.8, 0, 6.2832);
+          octx.fill();
+        }
+        octx.globalAlpha = 1;
+        octx.restore();
+        if (glassA > 0){
+          octx.save();
+          octx.globalAlpha = glassA;
+          octx.fillStyle = 'rgba(160,205,255,.06)';
+          octx.beginPath(); octx.arc(cx, cy, R, 0, 6.2832); octx.fill();
+          octx.strokeStyle = 'rgba(190,225,255,.8)';
+          octx.lineWidth = 5;
+          octx.beginPath(); octx.arc(cx, cy, R - 2, 0, 6.2832); octx.stroke();
+          octx.strokeStyle = 'rgba(255,255,255,.55)';
+          octx.lineWidth = R * 0.045;
+          octx.lineCap = 'round';
+          octx.beginPath(); octx.arc(cx, cy, R * 0.8, -2.25, -1.35); octx.stroke();
+          octx.restore();
+        }
+        if (realK > 0){
+          drawIntroTreeBody(octx, g, 0.95 * realK);
+          drawIntroLamps(octx, g, tt, function(){ return realK; });
+          drawIntroTopper(octx, g, realK, 0.3 + 0.4 * realK);
+        }
+        introCrossfade(octx, FW, FH, tt, 1.66);
+      }
+
+      /* ===== 方案 D：3-2-1 铃铛倒数——数字每半秒一跳配铃铛摆动，“1”收拢成星飞上树顶，金光扫亮整树 ===== */
+      function drawIntroCountdown(octx, FW, FH, tt){
+        drawIntroSky(octx, FW, FH, tt);
+        var g = introTreeGeom(FW, FH);
+        drawIntroTreeBody(octx, g, tt < 1.5 ? 0.13 + 0.2 * (tt / 1.5) : 0.55);
+        var dx = FW * 0.34, dy = FH * 0.42;
+        if (tt < 1.5){
+          var idx = Math.floor(tt / 0.5);
+          var num = 3 - idx;
+          var lt = tt - idx * 0.5;
+          var popIn = easeOutBack(Math.min(lt / 0.22, 1));
+          var aOut = lt > 0.4 ? Math.max(0, 1 - (lt - 0.4) / 0.1) : 1;
+          octx.save();
+          octx.translate(dx, dy);
+          octx.scale(0.6 + 0.4 * popIn, 0.6 + 0.4 * popIn);
+          octx.globalAlpha = aOut;
+          octx.font = '900 ' + Math.round(FH * 0.34) + 'px "Noto Serif SC", serif';
+          octx.textAlign = 'center';
+          octx.textBaseline = 'middle';
+          octx.shadowColor = 'rgba(255,190,60,.85)';
+          octx.shadowBlur = 30;
+          octx.fillStyle = '#ffd34d';
+          octx.fillText(String(num), 0, 0);
+          octx.shadowBlur = 0;
+          octx.save();
+          octx.translate(0, -FH * 0.235);
+          octx.rotate(Math.sin(tt * 12.566) * 0.28);
+          octx.shadowColor = 'rgba(255,211,77,.8)';
+          octx.shadowBlur = 12;
+          paintShape(octx, 'bell', FH * 0.028);
+          octx.restore();
+          octx.restore();
+          octx.save();
+          octx.globalAlpha = 0.85 * aOut;
+          octx.font = '600 ' + Math.round(FH * 0.045) + 'px "Noto Serif SC", serif';
+          octx.textAlign = 'center';
+          octx.fillStyle = '#ffe9ad';
+          octx.fillText('圣 诞 倒 数', dx, dy + FH * 0.16);
+          octx.restore();
+        } else if (tt < 1.72){
+          var k = (tt - 1.5) / 0.22;
+          octx.save();
+          octx.globalAlpha = 1 - k;
+          octx.translate(dx, dy);
+          octx.scale(1 - 0.7 * k, 1 - 0.7 * k);
+          octx.font = '900 ' + Math.round(FH * 0.34) + 'px "Noto Serif SC", serif';
+          octx.textAlign = 'center';
+          octx.textBaseline = 'middle';
+          octx.fillStyle = '#ffd34d';
+          octx.fillText('1', 0, 0);
+          octx.restore();
+          octx.save();
+          octx.translate(dx, dy);
+          octx.shadowColor = 'rgba(255,211,77,.95)';
+          octx.shadowBlur = 24;
+          paintShape(octx, 'star', 6 + 15 * easeOutBack(k));
+          octx.restore();
+        } else {
+          var fk = easeInOutQuad(Math.min((tt - 1.72) / 0.16, 1));
+          var sx = dx + (g.cx - dx) * fk;
+          var sy = dy + (g.topY - 8 - dy) * fk - Math.sin(fk * Math.PI) * FH * 0.1;
+          if (fk < 1){
+            octx.save();
+            octx.translate(sx, sy);
+            octx.shadowColor = 'rgba(255,211,77,.95)';
+            octx.shadowBlur = 24;
+            paintShape(octx, 'star', 16);
+            octx.restore();
+          } else {
+            drawIntroTopper(octx, g, 1.15, 0.9);
+          }
+          var sweepY = g.topY + Math.max(0, (tt - 1.78) / 0.22) * (g.baseY - g.topY);
+          drawIntroLamps(octx, g, tt, function(lamp){
+            return lampXY(g, lamp).y <= sweepY ? 1 : 0;
+          });
+          if (tt > 1.78){
+            var grd = octx.createLinearGradient(0, sweepY - 26, 0, sweepY + 26);
+            grd.addColorStop(0, 'rgba(255,220,130,0)');
+            grd.addColorStop(0.5, 'rgba(255,220,130,.28)');
+            grd.addColorStop(1, 'rgba(255,220,130,0)');
+            octx.fillStyle = grd;
+            octx.fillRect(g.cx - g.halfW - 30, sweepY - 26, (g.halfW + 30) * 2, 52);
+          }
+        }
+        introCrossfade(octx, FW, FH, tt, 1.86);
+      }
+
+      /* ===== 方案 E：霜窗擦开揭示——整屏冰霜被暖光擦开一个椭圆窗口，圣诞树在窗后由模糊变清晰 ===== */
+      function drawIntroFrost(octx, FW, FH, tt){
+        drawIntroSky(octx, FW, FH, tt);
+        var g = introTreeGeom(FW, FH);
+        drawIntroTreeBody(octx, g, 0.95);
+        drawIntroLamps(octx, g, tt, function(){ return 1; });
+        drawIntroTopper(octx, g, 1, 0.35);
+        var wk = easeOutCubic(Math.max(0, Math.min((tt - 0.35) / 1.35, 1)));
+        var frostA = tt < 1.55 ? 0.97 : Math.max(0, 0.97 * (1 - (tt - 1.55) / 0.4));
+        if (frostA > 0.01){
+          var wcx = g.cx, wcy = (g.topY + g.baseY) / 2;
+          var wrx = wk * FW * 0.78, wry = wk * FH * 0.72;
+          octx.save();
+          octx.beginPath();
+          octx.rect(0, 0, FW, FH);
+          if (wrx > 2) octx.ellipse(wcx, wcy, wrx, wry, 0, 0, 6.2832);
+          octx.clip('evenodd');
+          octx.globalAlpha = frostA;
+          var fg = octx.createLinearGradient(0, 0, FW, FH);
+          fg.addColorStop(0, '#cfe4f2');
+          fg.addColorStop(0.5, '#aecfe4');
+          fg.addColorStop(1, '#d7ecf7');
+          octx.fillStyle = fg;
+          octx.fillRect(0, 0, FW, FH);
+          octx.fillStyle = '#ffffff';
+          for (var i = 0; i < 240; i++){
+            octx.globalAlpha = frostA * (0.12 + introRand(i * 3 + 1) * 0.3);
+            octx.beginPath();
+            octx.arc(introRand(i * 3 + 2) * FW, introRand(i * 3 + 3) * FH, 1 + introRand(i * 3 + 4) * 2.4, 0, 6.2832);
+            octx.fill();
+          }
+          octx.strokeStyle = '#ffffff';
+          octx.lineCap = 'round';
+          octx.lineWidth = 1.6;
+          for (var ci = 0; ci < 14; ci++){
+            var ccx = introRand(ci * 7 + 1) * FW, ccy = introRand(ci * 7 + 2) * FH;
+            var cr = 8 + introRand(ci * 7 + 3) * 15;
+            octx.globalAlpha = frostA * 0.5;
+            for (var sp = 0; sp < 6; sp++){
+              var sa = sp * Math.PI / 3 + ci;
+              octx.beginPath();
+              octx.moveTo(ccx, ccy);
+              octx.lineTo(ccx + Math.cos(sa) * cr, ccy + Math.sin(sa) * cr);
+              octx.stroke();
+            }
+          }
+          octx.restore();
+          if (wrx > 4){
+            octx.save();
+            octx.strokeStyle = 'rgba(255,255,255,.55)';
+            octx.lineWidth = 3;
+            octx.beginPath(); octx.ellipse(wcx, wcy, wrx, wry, 0, 0, 6.2832); octx.stroke();
+            octx.fillStyle = 'rgba(230,246,255,.85)';
+            for (var di = 0; di < 5; di++){
+              var da = 0.5 + di * 0.45;
+              octx.beginPath();
+              octx.arc(wcx + Math.cos(da) * wrx, wcy + Math.sin(da) * wry + ((tt * 46 + di * 23) % 34), 2.6, 0, 6.2832);
+              octx.fill();
+            }
+            octx.restore();
+          }
+        }
+        introCrossfade(octx, FW, FH, tt, 1.8);
+      }
+
+      /* ===== 方案 F：烟花绽放——烟花在树顶上方炸开，火星下坠后吸附成树灯，最大一颗定格成树顶星 ===== */
+      function drawIntroFireworks(octx, FW, FH, tt){
+        drawIntroSky(octx, FW, FH, tt);
+        var g = introTreeGeom(FW, FH);
+        var landed = Math.max(0, Math.min((tt - 1.15) / 0.6, 1));
+        drawIntroTreeBody(octx, g, 0.12 + 0.45 * landed);
+        var bx = g.cx, by = FH * 0.2;
+        if (tt < 0.55){
+          var rk = tt / 0.55;
+          var ry = g.baseY + (by - g.baseY) * (1 - Math.pow(1 - rk, 2));
+          for (var ti = 0; ti < 6; ti++){
+            glowDot(octx, bx + Math.sin(ti * 2.1 + tt * 30) * 2.5, ry + ti * 13, 3.4 - ti * 0.4, '#ffd34d', 0.85 - ti * 0.12);
+          }
+        } else {
+          var bt = tt - 0.55;
+          if (bt < 0.18){
+            var fg2 = octx.createRadialGradient(bx, by, 2, bx, by, 120);
+            fg2.addColorStop(0, 'rgba(255,230,160,' + (0.5 * (1 - bt / 0.18)) + ')');
+            fg2.addColorStop(1, 'rgba(255,230,160,0)');
+            octx.fillStyle = fg2;
+            octx.fillRect(bx - 130, by - 130, 260, 260);
+          }
+          var NS = 64;
+          for (var i = 0; i < NS; i++){
+            var lamp = INTRO_LAMPS[i % INTRO_LAMPS.length];
+            var tp = lampXY(g, lamp);
+            var ang = introRand(i * 5 + 1) * 6.2832;
+            var spd = (0.35 + introRand(i * 5 + 2) * 0.65) * FH * 0.42;
+            var ft = Math.min(bt, 0.5);
+            var drag = 1 - 0.55 * ft;
+            var ex = bx + Math.cos(ang) * spd * ft * drag;
+            var ey = by + Math.sin(ang) * spd * ft * drag + 150 * ft * ft;
+            var lk = Math.max(0, Math.min((bt - 0.5 - (i % 7) * 0.045) / 0.55, 1));
+            if (lk >= 1){
+              var tw = 0.75 + 0.25 * Math.sin(tt * 5 + lamp.ph);
+              glowDot(octx, tp.x, tp.y, 4.2, lamp.c, tw);
+            } else if (lk > 0){
+              var le = easeOutCubic(lk);
+              glowDot(octx, ex + (tp.x - ex) * le, ey + (tp.y - ey) * le, 3.2, '#ffe9ad', 1);
+            } else {
+              glowDot(octx, ex, ey, 3, i % 3 === 0 ? '#ffe9ad' : (i % 3 === 1 ? '#ffd34d' : '#ffb3a0'), Math.max(0, 1 - bt * 0.25));
+            }
+          }
+          for (var ei = 0; ei < 16; ei++){
+            var ea = introRand(ei * 9 + 1) * 6.2832, es = (0.2 + introRand(ei * 9 + 2) * 0.4) * FH * 0.4;
+            octx.save();
+            octx.globalAlpha = Math.max(0, 0.7 - bt * 0.45);
+            octx.fillStyle = '#ffcf87';
+            octx.beginPath();
+            octx.arc(bx + Math.cos(ea) * es * Math.min(bt, 0.9), by + Math.sin(ea) * es * Math.min(bt, 0.9) + 190 * bt * bt, 1.8, 0, 6.2832);
+            octx.fill();
+            octx.restore();
+          }
+          if (tt > 1.62){
+            var pk2 = Math.min((tt - 1.62) / 0.2, 1);
+            drawIntroTopper(octx, g, 0.5 + 0.5 * easeOutBack(pk2), 0.4 + 0.5 * pk2);
+          }
+        }
+        introCrossfade(octx, FW, FH, tt, 1.78);
+      }
+
+      /* 开场分发：录制 GIF / 视频时统一调这个，按当前选择画对应的 2 秒开场 */
+      function drawIntroFrame(octx, FW, FH, tt){
+        if (introKey === 'star') drawIntroStarTrail(octx, FW, FH, tt);
+        else if (introKey === 'snow') drawIntroSnowGather(octx, FW, FH, tt);
+        else if (introKey === 'globe') drawIntroSnowGlobe(octx, FW, FH, tt);
+        else if (introKey === 'count') drawIntroCountdown(octx, FW, FH, tt);
+        else if (introKey === 'frost') drawIntroFrost(octx, FW, FH, tt);
+        else if (introKey === 'fire') drawIntroFireworks(octx, FW, FH, tt);
+        else drawIntroSanta(octx, FW, FH, tt);
+      }
       function pickVideoMime(){
         if (!window.MediaRecorder || !MediaRecorder.isTypeSupported) return '';
         var candidates = [
@@ -3120,7 +3685,7 @@
           videoBtn.disabled = true; gifBtn.disabled = true; pngBtn.disabled = true;
           videoResult.hidden = true;
           var totalSec = videoDurSec + INTRO_SEC;
-          copyStatus.textContent = '正在录制 ' + totalSec + ' 秒视频（前 2 秒是雪橇开场）…别切走页面，铃声正在录进去。';
+          copyStatus.textContent = '正在录制 ' + totalSec + ' 秒视频（前 2 秒是「' + introName() + '」开场）…别切走页面，铃声正在录进去。';
 
           var vcanvas = document.createElement('canvas');
           vcanvas.width = VID_W; vcanvas.height = VID_H;
@@ -3170,8 +3735,8 @@
             videoDownload.setAttribute('download', lastVideoName);
             if (videoShareStatus) videoShareStatus.textContent = '';
             videoTip.textContent = isMp4
-              ? '你的 ' + (videoDurSec + INTRO_SEC) + ' 秒视频生成好了（前 2 秒雪橇开场 + ' + videoDurSec + ' 秒圣诞树祝福，带铃声、高潮段循环）：点下面按钮下载，或点旁边的「分享保存到相册」；iPhone 在分享面板里选「存储视频」就能直接存到相册，发到微信里点开就能听见铃声。'
-              : '你的 ' + (videoDurSec + INTRO_SEC) + ' 秒视频生成好了（前 2 秒雪橇开场 + ' + videoDurSec + ' 秒圣诞树祝福，带铃声、高潮段循环）：当前浏览器录的是 WebM 格式，点下面按钮下载；发微信前如果打不开，建议用手机自带浏览器打开本页再录一次，会生成 MP4。';
+              ? '你的 ' + (videoDurSec + INTRO_SEC) + ' 秒视频生成好了（前 2 秒「' + introName() + '」开场 + ' + videoDurSec + ' 秒圣诞树祝福，带铃声、高潮段循环）：点下面按钮下载，或点旁边的「分享保存到相册」；iPhone 在分享面板里选「存储视频」就能直接存到相册，发到微信里点开就能听见铃声。'
+              : '你的 ' + (videoDurSec + INTRO_SEC) + ' 秒视频生成好了（前 2 秒「' + introName() + '」开场 + ' + videoDurSec + ' 秒圣诞树祝福，带铃声、高潮段循环）：当前浏览器录的是 WebM 格式，点下面按钮下载；发微信前如果打不开，建议用手机自带浏览器打开本页再录一次，会生成 MP4。';
             videoResult.hidden = false;
             copyStatus.textContent = '视频生成好了，下载就能存到相册。';
             videoResult.scrollIntoView({ behavior: 'smooth', block: 'center' });
