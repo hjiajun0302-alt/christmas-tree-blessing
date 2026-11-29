@@ -470,6 +470,42 @@
       body:not(.layout-desktop) .dock{ padding-top:10px; }
       body:not(.layout-desktop) .section{ padding-top:18px; }
 
+      /* ---------- 手机版控制台网格对齐：标签固定一列、控件同高同距、说明与汇总行对齐控件列 ---------- */
+      /* 每行统一间距：行内间隙 8px、行距 10px */
+      body:not(.layout-desktop) .dock-row{ gap:8px; margin-bottom:10px; align-items:center; }
+      /* 左侧标签固定 54px 一列，所有行的控件都从同一条竖线开始 */
+      body:not(.layout-desktop) .dock-label{ flex:0 0 54px; width:54px; letter-spacing:.06em; }
+      /* 分段按钮与其它按钮同高（2.25rem），段内三段等宽 */
+      body:not(.layout-desktop) .dock .seg button{ min-height:2.25rem; flex:1 1 0; }
+      body:not(.layout-desktop) .dock-row > .seg{ flex:1 1 auto; display:flex; }
+      /* 亮光说明、树顶名称、挂件汇总：单独一行，左边缘与上方控件对齐（标签宽 54 + 间隙 8 = 62px） */
+      body:not(.layout-desktop) #topperName,
+      body:not(.layout-desktop) #ornamentName,
+      body:not(.layout-desktop) .dock-row .seg + .swatch-name{
+        flex:0 0 calc(100% - 62px);
+        margin-left:62px;
+      }
+      /* 玩法行改三列网格：第一列是标签（纵贯整行），按钮两列等宽，
+         雪量分段和铃声下拉占满控件列，左边缘与按钮对齐、右边缘与行尾齐平 */
+      body:not(.layout-desktop) .play-row{
+        display:grid;
+        grid-template-columns:54px 1fr 1fr;
+        gap:8px;
+        align-items:center;
+      }
+      body:not(.layout-desktop) .play-row > *{ min-width:0; }
+      body:not(.layout-desktop) .play-row .dock-label{
+        grid-column:1;
+        grid-row:1 / span 5;
+        align-self:start;
+        width:auto;
+        padding-top:9px;
+      }
+      body:not(.layout-desktop) .play-row .action-btn{ justify-content:center; }
+      body:not(.layout-desktop) .play-row .swatch-name{ justify-self:start; }
+      body:not(.layout-desktop) .play-row .seg,
+      body:not(.layout-desktop) .play-row .dock-select{ grid-column:2 / -1; }
+
       @media (prefers-reduced-motion: reduce){
         .star-btn svg{ animation:none; }
         html{ scroll-behavior:auto; }
