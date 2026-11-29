@@ -304,6 +304,15 @@
         color:var(--gold); font-weight:700; font-size:15px; font-family:inherit;
       }
       .share-save-btn:active{ transform:scale(.97); }
+      .preview-intro-btn{
+        display:inline-flex; align-items:center; gap:7px;
+        min-height:2.75rem; padding:0 18px;
+        border-radius:999px; border:1px solid var(--gold); background:rgba(233,196,118,.08);
+        color:var(--gold); font-weight:700; font-size:14.5px; font-family:inherit; cursor:pointer;
+      }
+      .preview-intro-btn svg{ width:15px; height:15px; flex:none; }
+      .preview-intro-btn:active{ transform:scale(.97); }
+      .preview-intro-btn:disabled{ opacity:.55; cursor:wait; }
       .share-tip{
         font-size:13.5px; color:var(--ink-dim); line-height:1.7;
         max-width:34em; margin:12px auto 0;
@@ -375,6 +384,86 @@
       body.layout-desktop .orn-grid{ grid-template-columns:1fr; }
       body.layout-desktop .section{ grid-column:2; grid-row:2; max-width:none; padding:32px 24px 8px; }
       body.layout-desktop footer{ grid-column:2; grid-row:3; max-width:none; padding:28px 24px 44px; }
+
+      /* ---------- 电脑端右栏统一网格：和手机端同一套——标签固定一列、控件左对齐、同高同距、整体收紧 ---------- */
+      body.layout-desktop .dock{ padding:20px 24px 6px; }
+      body.layout-desktop .dock-row{ gap:8px; margin-bottom:10px; align-items:center; }
+      /* 左侧标签固定 64px 一列（放得下「树顶挂件」四个字），所有行的控件从同一条竖线开始 */
+      body.layout-desktop .dock-label{ flex:0 0 64px; width:64px; letter-spacing:.06em; }
+      body.layout-desktop .dock .action-btn{ padding:0 13px; font-size:14px; }
+      /* 分段按钮占满控件列、段内等分，和其它按钮同高 */
+      body.layout-desktop .dock-row > .seg{ flex:1 1 auto; display:flex; }
+      body.layout-desktop .dock-row > .seg button{ flex:1 1 0; }
+      /* 亮光说明、树顶名称、挂件汇总：单独一行，左边缘与上方控件对齐（标签宽 64 + 间隙 8 = 72px） */
+      body.layout-desktop #topperName,
+      body.layout-desktop #ornamentName,
+      body.layout-desktop .dock-row .seg + .swatch-name{
+        flex:0 0 calc(100% - 72px);
+        margin-left:72px;
+      }
+      /* 玩法行改三列网格（和手机端一样）：标签纵贯整行，按钮两列等宽，铃声下拉和雪量分段占满控件列 */
+      body.layout-desktop .play-row{
+        display:grid;
+        grid-template-columns:64px 1fr 1fr;
+        gap:8px;
+        align-items:center;
+      }
+      body.layout-desktop .play-row > *{ min-width:0; }
+      body.layout-desktop .play-row .dock-label{
+        grid-column:1;
+        grid-row:1 / span 6;
+        align-self:start;
+        width:auto;
+        padding-top:12px;
+      }
+      body.layout-desktop .play-row .action-btn{ justify-content:center; }
+      body.layout-desktop .play-row .swatch-name{ justify-self:start; }
+      body.layout-desktop .play-row .seg,
+      body.layout-desktop .play-row .dock-select{ grid-column:2 / -1; }
+      body.layout-desktop .play-row .seg{ display:flex; }
+      body.layout-desktop .play-row .seg button{ flex:1 1 0; }
+      /* 挂件卡片改两列小卡（和手机端一样）：名字占一行，步进器和添加按钮挤在第二行，不再每张一整行 */
+      body.layout-desktop .orn-grid{ grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; margin-bottom:10px; }
+      body.layout-desktop .orn-item{ padding:8px 9px; gap:6px 7px; border-radius:10px; }
+      body.layout-desktop .orn-head{ flex:1 1 100%; min-width:0; gap:7px; }
+      body.layout-desktop .orn-head svg{ width:19px; height:19px; }
+      body.layout-desktop .orn-name{ font-size:14px; }
+      body.layout-desktop .orn-count{ font-size:11.5px; }
+      body.layout-desktop .orn-item button,
+      body.layout-desktop .orn-item input{ min-height:2.25rem; }
+      body.layout-desktop .step-btn{ width:27px; font-size:17px; }
+      body.layout-desktop input.step-val{ width:3.4ch; padding:4px 0; font-size:14px; }
+      body.layout-desktop .dock .orn-add{ margin-left:auto; padding:0 11px; font-size:13px; }
+      body.layout-desktop .orn-note{ line-height:1.6; margin-bottom:10px; }
+      /* 定制区收紧：表单也是标签固定一列、控件左对齐；四个按钮两列等宽；铃声 / 时长 / 开场三行标签固定列、说明对齐控件列 */
+      body.layout-desktop .section{ padding:20px 24px 8px; }
+      body.layout-desktop .section .lede{ margin-bottom:12px; }
+      body.layout-desktop .form-grid{ gap:10px; }
+      body.layout-desktop .field{ display:flex; align-items:center; gap:8px; }
+      body.layout-desktop .field label{ flex:0 0 84px; width:84px; margin-bottom:0; white-space:nowrap; }
+      body.layout-desktop .field input,
+      body.layout-desktop .field select{ flex:1 1 auto; min-width:0; }
+      body.layout-desktop .field[hidden]{ display:none; }
+      body.layout-desktop .copy-row{
+        display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px;
+      }
+      body.layout-desktop .copy-btn,
+      body.layout-desktop .gif-btn,
+      body.layout-desktop .png-btn,
+      body.layout-desktop .video-btn{
+        width:100%; padding:0 10px;
+        display:inline-flex; align-items:center; justify-content:center;
+        text-align:center; line-height:1.3;
+      }
+      body.layout-desktop .copy-status{ grid-column:1 / -1; }
+      body.layout-desktop .bell-row{ gap:8px; margin-top:12px; }
+      body.layout-desktop .bell-row label{ flex:0 0 224px; width:224px; }
+      body.layout-desktop .bell-row .seg{ flex:1 1 auto; display:flex; }
+      body.layout-desktop .bell-row .seg button{ flex:1 1 0; }
+      body.layout-desktop .bell-row .fold-body{ flex:0 0 calc(100% - 232px); margin-left:232px; }
+      /* 开场行：下拉占满第一行控件列，「预览开场」落在第二行、左边缘与下拉对齐，下拉文字不被挤 */
+      body.layout-desktop #introSelect{ flex:1 1 calc(100% - 232px); min-width:0; }
+      body.layout-desktop .preview-intro-btn{ margin-left:232px; }
 
       /* ---------- 手机版布局：整体收紧，按钮变小、一排多个，段间距缩小 ---------- */
       body:not(.layout-desktop) button,
@@ -505,6 +594,41 @@
       body:not(.layout-desktop) .play-row .swatch-name{ justify-self:start; }
       body:not(.layout-desktop) .play-row .seg,
       body:not(.layout-desktop) .play-row .dock-select{ grid-column:2 / -1; }
+
+      /* ---------- 手机版定制区统一网格：和控制台同一套——标签固定列、控件左对齐、同高同距、查看说明统一行尾 ---------- */
+      /* 表单三行：标签固定一列（最长的「自己写的祝福」六个字放得下），输入框从同一条竖线开始 */
+      body:not(.layout-desktop) .form-grid{ gap:10px; }
+      body:not(.layout-desktop) .field{ display:flex; align-items:center; gap:8px; }
+      body:not(.layout-desktop) .field label{ flex:0 0 84px; width:84px; margin-bottom:0; white-space:nowrap; }
+      body:not(.layout-desktop) .field input,
+      body:not(.layout-desktop) .field select{ flex:1 1 auto; min-width:0; }
+      body:not(.layout-desktop) .field[hidden]{ display:none; }
+      /* 四个保存 / 复制按钮：两列等宽、同高同圆角，状态行占满整行 */
+      body:not(.layout-desktop) .copy-row{
+        display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px;
+      }
+      body:not(.layout-desktop) .copy-btn,
+      body:not(.layout-desktop) .gif-btn,
+      body:not(.layout-desktop) .png-btn,
+      body:not(.layout-desktop) .video-btn{
+        width:100%; min-height:2.75rem; padding:0 8px;
+        display:inline-flex; align-items:center; justify-content:center;
+        text-align:center; line-height:1.3;
+      }
+      body:not(.layout-desktop) .copy-status{ grid-column:1 / -1; }
+      /* 铃声 / 时长 / 开场三行：第一行标签在左、「查看说明」统一在行尾；第二行控件占满行宽、三行左边缘对齐 */
+      body:not(.layout-desktop) .bell-row{ gap:8px; margin-top:12px; }
+      body:not(.layout-desktop) .bell-row label{ order:1; }
+      body:not(.layout-desktop) .bell-row .fold-toggle{ order:2; margin-left:auto; }
+      body:not(.layout-desktop) .bell-row select{ order:3; flex:1 1 100%; min-height:2.25rem; }
+      body:not(.layout-desktop) .bell-row .seg{ order:3; flex:1 1 100%; display:flex; }
+      body:not(.layout-desktop) .bell-row .seg button{ flex:1 1 0; min-height:2.25rem; }
+      body:not(.layout-desktop) .bell-row .fold-body{ order:5; flex:1 1 100%; }
+      /* 开场行第二行：下拉占满剩下的宽度，「预览开场」跟在后面、和下拉同高 */
+      body:not(.layout-desktop) #introSelect{ order:3; flex:1 1 auto; }
+      body:not(.layout-desktop) .preview-intro-btn{ order:4; min-height:2.25rem; padding:0 14px; font-size:13.5px; }
+      /* 开场行下面单独的那颗「查看说明」：和其它行一样靠行尾、同样规格 */
+      body:not(.layout-desktop) .section > .fold-toggle{ display:flex; width:fit-content; margin:10px 0 0 auto; }
 
       @media (prefers-reduced-motion: reduce){
         .star-btn svg{ animation:none; }
@@ -952,8 +1076,9 @@
           <option value="frost">霜窗擦开</option>
           <option value="fire">烟花绽放成灯</option>
         </select>
+        <button type="button" class="preview-intro-btn" id="introPreviewBtn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span id="introPreviewLabel">预览开场</span></button>
         <button type="button" class="fold-toggle" aria-expanded="false"><span class="fold-label">查看说明</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-        <span class="swatch-name fold-body">选好再点上面「保存视频」或「保存 GIF」：前 2 秒播这个开场，七种都是同一片夜空、同一种手绘画风，开场里的星星、雪花、烟花最后都会变成圣诞树的一部分（树顶星、树灯、树轮廓），再顺着光渐变到圣诞树画面，不硬切；视频里开场同样有铃声。</span>
+        <span class="swatch-name fold-body">点「预览开场」可以先在上方圣诞树舞台上把这 2 秒看一遍（带铃声），满意再录。选好再点上面「保存视频」或「保存 GIF」：前 2 秒播这个开场，七种都是同一片夜空、同一种手绘画风，开场里的星星、雪花、烟花最后都会变成圣诞树的一部分（树顶星、树灯、树轮廓），再顺着光渐变到圣诞树画面，不硬切；视频里开场同样有铃声。</span>
       </div>
       <button type="button" class="fold-toggle" aria-expanded="false"><span class="fold-label">查看说明</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
       <p class="gif-note fold-body">写好名字和祝福后点「保存 GIF 到相册」：GIF 和视频是同规格——横屏 1280×720，时长用下面同一档选择（6 / 8 / 10 秒），总时长同样是所选时长再加 2 秒：前面 2 秒是你在下面「视频开场」里选的开场（默认圣诞老人雪橇：圣诞老人坐着麋鹿拉的雪橇从天上飞过、往下丢出礼物，礼物盒打开时金光散开；也可以换飞星画树、雪花汇聚成树、雪花球拉远、铃铛倒数、霜窗擦开、烟花绽放），开场里的元素最后都会变成圣诞树的一部分，画面顺着光渐变到圣诞树祝福画面（不硬切）；后面就是放大铺满的圣诞树、全部挂件和你的名字祝福，和视频里录到的内容一样，只是 GIF 没有声音。帧率取每秒 5 帧、画面用了差分压缩，文件大小控制在微信能正常发送的范围内。生成就在手机本地完成，录的时候请等它录完，不要切走页面。生成后点下载按钮保存，或长按动图选「保存到相册」。要是动图生成失败，就点「保存图片到相册」，保存当前这棵树的静态图片（同样是横屏），一样带名字和祝福。</p>
@@ -1690,6 +1815,36 @@
         }
         ctx.globalAlpha = 1;
 
+        /* 开场预览进行时：舞台本身的树照常在画（开场收尾的渐变淡入读的正是这块舞台画布，
+           和录制时 drawCardFrame 截舞台是同一套衔接），开场用 drawIntroFrame 画到离屏画布、
+           再整幅盖到舞台上；满 2 秒自动撤下，回到圣诞树画面 */
+        if (introPreviewStart){
+          var ptt = (now - introPreviewStart) / 1000;
+          if (ptt >= INTRO_SEC){
+            endIntroPreview();
+            copyStatus.textContent = '预览结束。选好开场就可以点「保存视频」或「保存 GIF」，录出来就是这个开头。';
+          } else {
+            if (!introPreviewCanvas){
+              introPreviewCanvas = document.createElement('canvas');
+              introPreviewCtx = introPreviewCanvas.getContext('2d');
+            }
+            if (introPreviewCanvas.width !== canvas.width || introPreviewCanvas.height !== canvas.height){
+              introPreviewCanvas.width = canvas.width;
+              introPreviewCanvas.height = canvas.height;
+            }
+            introPreviewCtx.setTransform(DPR, 0, 0, DPR, 0, 0);
+            var savedIntroKey = introKey;
+            introKey = introPreviewKey;
+            drawIntroFrame(introPreviewCtx, W, H, ptt);
+            introKey = savedIntroKey;
+            ctx.save();
+            ctx.globalAlpha = 1;
+            ctx.shadowBlur = 0;
+            ctx.drawImage(introPreviewCanvas, 0, 0, W, H);
+            ctx.restore();
+          }
+        }
+
         requestAnimationFrame(frame);
       }
       requestAnimationFrame(frame);
@@ -2196,14 +2351,16 @@
           octx.restore();
         })();
 
-        /* 标题：左上角 */
+        /* 标题：左上角。文字按画面宽度等比缩放：录制时 FW=1280、cardTS=1，和原来一字不差；
+           开场预览在主舞台上画时画面较窄，文字跟着缩小，版式和录出来的一致 */
+        var cardTS = FW / 1280;
         octx.textAlign = 'left';
         octx.textBaseline = 'alphabetic';
         octx.shadowColor = 'rgba(233,196,118,.55)';
-        octx.shadowBlur = 22;
+        octx.shadowBlur = 22 * cardTS;
         octx.fillStyle = '#e9c476';
-        octx.font = '76px "Great Vibes", cursive';
-        octx.fillText('Merry Christmas', 54, 118);
+        octx.font = (76 * cardTS) + 'px "Great Vibes", cursive';
+        octx.fillText('Merry Christmas', 54 * cardTS, 118 * cardTS);
         octx.shadowBlur = 0;
 
         /* 名字 + 祝福 + 落款：录制画面专用的三行格式（页面显示不同，页面是整句一行不缩进）——
@@ -2212,9 +2369,9 @@
         var to = toName.value.trim();
         var from = fromName.value.trim();
         octx.fillStyle = '#eef4f8';
-        octx.font = '31px "Noto Serif SC", serif';
+        octx.font = (31 * cardTS) + 'px "Noto Serif SC", serif';
         octx.textAlign = 'left';
-        var colX = 56, colW = FW * 0.30, lineH = 60, y = 212;
+        var colX = 56 * cardTS, colW = FW * 0.30, lineH = 60 * cardTS, y = 212 * cardTS;
         if (to){
           octx.fillText(to, colX, y);
           y += lineH;
@@ -3094,6 +3251,59 @@
       var introSelect = document.getElementById('introSelect');
       if (introSelect){
         introSelect.addEventListener('change', function(){ introKey = introSelect.value; });
+      }
+      /* ============ 开场预览：点「预览开场」，当前选中的开场就在主舞台上原样播一遍（正好 2 秒、带铃声） ============
+         铃声和录制时一模一样：同一段高潮从第一秒排起、只排这 2 秒（scheduleClimaxLoop 传 null = 只从扬声器播）；
+         画面由主循环 frame() 合成（见 frame 末尾），播满 2 秒自动回到圣诞树画面。
+         预览期间禁用三个保存按钮、录制期间点预览也不响应，两边互不打架 */
+      var introPreviewBtn = document.getElementById('introPreviewBtn');
+      var introPreviewLabel = document.getElementById('introPreviewLabel');
+      var introPreviewStart = 0;
+      var introPreviewKey = 'santa';
+      var introPreviewCanvas = null, introPreviewCtx = null;
+      function endIntroPreview(){
+        introPreviewStart = 0;
+        if (introPreviewBtn) introPreviewBtn.disabled = false;
+        if (introPreviewLabel) introPreviewLabel.textContent = '预览开场';
+        if (gifBtn) gifBtn.disabled = false;
+        if (pngBtn) pngBtn.disabled = false;
+        if (videoBtn) videoBtn.disabled = false;
+        var starBtn = document.getElementById('starBtn');
+        if (starBtn) starBtn.style.visibility = '';
+      }
+      function beginIntroPreview(){
+        scheduleClimaxLoop(null, INTRO_SEC);
+        introPreviewStart = performance.now();
+      }
+      if (introPreviewBtn){
+        introPreviewBtn.addEventListener('click', function(){
+          if (introPreviewStart) return;
+          if ((videoBtn && videoBtn.disabled) || (gifBtn && gifBtn.disabled) || (pngBtn && pngBtn.disabled)) return;
+          if (!ensureAudio()){
+            copyStatus.textContent = '当前浏览器不支持播放铃声，没法预览开场。';
+            return;
+          }
+          stopMusic();
+          introPreviewKey = introKey;
+          introPreviewBtn.disabled = true;
+          if (introPreviewLabel) introPreviewLabel.textContent = '预览中…';
+          if (gifBtn) gifBtn.disabled = true;
+          if (pngBtn) pngBtn.disabled = true;
+          if (videoBtn) videoBtn.disabled = true;
+          /* 预览时先把舞台上的树顶挂件按钮藏起来，免得它浮在开场动画上面（录制截帧读的是它的位置，隐藏不影响） */
+          var starBtn = document.getElementById('starBtn');
+          if (starBtn) starBtn.style.visibility = 'hidden';
+          copyStatus.textContent = '正在预览「' + introName() + '」开场（2 秒，带铃声）…';
+          /* 舞台不在眼前时先滚过去再开播，保证这 2 秒从头看到尾 */
+          var wrap = document.getElementById('stageWrap');
+          var r = wrap ? wrap.getBoundingClientRect() : null;
+          if (!wrap || (r && r.top >= -4 && r.bottom <= window.innerHeight + 4)){
+            beginIntroPreview();
+          } else {
+            wrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            setTimeout(beginIntroPreview, 420);
+          }
+        });
       }
       /* 确定性伪随机：同一序号永远得到同一个 0–1 数，保证逐帧画时粒子位置稳定不抖 */
       function introRand(n){
