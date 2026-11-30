@@ -857,7 +857,11 @@
         line-height:2;
         margin:0;
         max-width:none;
-        flex:1 1 auto;
+        /* 标题 + 祝福整块在页内垂直居中：正文不再占满整页高度，
+           改由标题的上外边距与正文的下外边距各吃一半留白（见下面两条），
+           合上贺卡按钮仍贴页底、页码仍是绝对定位，位置都不动 */
+        flex:0 1 auto;
+        margin-bottom:auto;
         /* 贺卡内页居中排布：收礼人名字、祝福语、落款全部居中 */
         text-align:center;
       }
@@ -880,6 +884,9 @@
         margin:2px 0 4px;
         pointer-events:none;
       }
+      /* 标题与祝福是一个整块：标题的上外边距吃掉一半留白、正文的下外边距吃掉另一半，
+         整块就在按钮上方的页面空间里垂直居中（标题本身仍是静态标记、不参与动画） */
+      .page-right .page-head{ margin-top:auto; }
       .page-num{
         position:absolute; bottom:17px; z-index:6;
         font-family:"Caveat", cursive;
@@ -2120,7 +2127,9 @@
       function buildTree(){
         particles = []; ornaments = [];
         seed = 7 + Math.floor(Math.random() * 100000);
-        var N = W < 520 ? 950 : 1500;
+        /* 粒子总数按舞台宽分三档（改前一档到底：窄屏 950 / 宽屏 1500）：
+           窄屏 560 / 中屏 840 / 宽屏 1100；真机仍跟不上时还有 frame 里的帧率自适应再降 */
+        var N = W < 520 ? 560 : (W < 900 ? 840 : 1100);
         for (var i = 0; i < N; i++){
           var c = shapeCoord();
           particles.push({
@@ -2886,7 +2895,7 @@
          几十条定形路径、没有粒子循环也没有 shadowBlur。修法不动观感、只换实现：光晕预渲染成
          小贴图缓存、逐帧只 drawImage；落影共用一张贴图；油画笔触按角度 16 档、颜色分档预渲染 */
       /* ============ 性能清单（可核查：逐项写明改前 → 改后，括号里是复核位置） ============
-         1. 粒子总数：不减量——窄屏 950 / 宽屏 1500（buildTree 的 N）；省的是每粒子的每帧开销：
+         1. 粒子总数：第一轮不减量——窄屏 950 / 宽屏 1500（第二轮已分档下调 + 自适应，见第 10 条）；省的是每粒子的每帧开销：
             粒子颜色改前每帧 950–1500 次 particleColor() 拼字符串 → 改后缓存 p.colStr、
             每 6 帧错峰重算一次（frame 粒子循环开头）。
          2. 灯泡光晕：改前每颗灯泡每帧 shadowBlur ≈ 15 × bpulse × glowFactor × glowMul
@@ -2904,12 +2913,29 @@
          7. 合卡降帧：改前贺卡合着时树画布仍每帧全量重绘 → 改后翻页动画结束（1.5 秒）后
             降为每 3 帧画 1 帧（frame 开头 frameNo % 3）；视差 transform 在指针静止归零后
             不再每帧重写（applyParallax 的 parIdle）。
-         8. 录制翻页条带（drawFlipFrame）：纸页切成 M = 40 条逐条 drawImage，每条再叠
-            明暗 / 高光 / 烫金反光 3 层 fillRect——此段在卡顿修复轮次未改动（卡顿出在舞台
-            粒子循环，不在录制翻页），条数与三层叠法在此写明备查。
+         8. 录制翻页条带（drawFlipFrame）：第一轮未改动（M = 40 条逐条 drawImage + 明暗 /
+            高光 / 烫金反光 3 层 fillRect）；第二轮已优化，见第 13 条。
          9. 封面图解码：新封面一律 640px 宽、JPEG 质量 72 内嵌（约 85–173KB/张）；
             冰蓝星尘改前是 800×1280、735KB 的 PNG 外链大图，改后 640×1024、约 85KB 内嵌，
-            切换封面时不再整张解码大图。 ============ */
+            切换封面时不再整张解码大图。
+         ============ 第二轮（随机圣诞树后仍卡，动真格） ============
+         10. 粒子总数分档 + 帧率自适应：改前窄屏 950 / 宽屏 1500 一档到底 → 改后按舞台宽
+             三档 560 / 840 / 1100（buildTree 的 N）；另在 frame 开头统计帧间隔指数平均
+             （perfEMA，只算真正画了的帧）：持续 > 27ms 降一档——1 档只画 68% 粒子并关掉
+             大粒子光晕圈，2 档只画 42%；回到 < 15.5ms 逐档恢复（perfLevel，每 45 帧评估）。
+         11. 「随机」路径实查：buildTree 本身只是按新种子重排坐标（一次性、毫秒级），
+             renderTopper / ensureOrnamentsVisible 也都是一次性小开销——真凶是随机把每帧
+             工作量顶满：悬挂挂件 0 → 21–60 个、灯带 1 圈 → 最多 3 圈（46 → 138 颗灯）。
+             挂件本体改前每帧现画 paintShape 几十条路径、且全程挂 ctx.filter（每次绘制
+             都过一遍滤镜管线）→ 改后本体 + 高光按「种类 × 颜色 × 封面画风」预渲染成
+             168×168 贴图（ornamentSprite，滤镜烘焙进贴图），逐帧每挂件只剩 3 张 drawImage、
+             本体段滤镜关闭。
+         12. 粒子颜色字符串：改前每粒子每帧 p.colStr + '1)' 现拼一次（950–1500 次 / 帧）
+             → 改后整串缓存在 p.colFull、只在颜色错峰重算时更新。
+         13. 翻页条带（drawFlipFrame）：M 40 → 24 条；逐条 save / restore 删除（条带内
+             只改 fillStyle、无变换状态）；封面底图（固定生成段末帧）按「尺寸 + 封面」
+             缓存、整个翻页段只画一次；内页底图按「尺寸 + 舞台帧序号 stageEpoch」缓存，
+             舞台没推进新帧时不重画（flipCacheA / flipCacheB）。 ============ */
       var glowSpriteCache = {};
       function glowRGBA(color, a){
         if (color.charAt(0) === '#'){
@@ -2949,6 +2975,53 @@
         shadowSprite = spr;
         return spr;
       }
+      /* 挂件本体贴图：十七种挂件的本体 + 高光按「种类 × 颜色（仅礼物 / 彩球用）× 封面画风」
+         预渲染成 168×168 贴图缓存，封面画风的质感滤镜直接烘焙在贴图里。改前每个挂件每帧
+         要现画 paintShape 的几十条路径、而且全程挂着 ctx.filter——滤镜会让其后每一次绘制
+         都过一遍滤镜管线；随机圣诞树把挂件从 0 个顶到 21–60 个后，这一项就是卡顿的主因。
+         改后逐帧每个挂件只剩落影 / 光晕 / 本体三张 drawImage，本体绘制前滤镜关掉。
+         贴图以 u = 52 为单位绘制（图形最远伸到约 1.17u，168 的半幅 84 ≈ 1.62u，不裁边），
+         逐帧按 os × (168 / 52) 缩放贴上，最大 os ≈ 24.6 时贴图约 80 CSS px、和贴图同为 1:1 上下 */
+      var ornSpriteCache = {};
+      function ornamentSprite(type, color){
+        var key = type + '|' + ((type === 'gift' || type === 'ball') ? color : '') + '|' + coverStyle().key;
+        var spr = ornSpriteCache[key];
+        if (spr) return spr;
+        if (Object.keys(ornSpriteCache).length > 240) ornSpriteCache = {};
+        spr = document.createElement('canvas');
+        spr.width = 168; spr.height = 168;
+        var g = spr.getContext('2d');
+        var u = 52;
+        try { g.filter = coverStyle().ornFilter || 'none'; } catch (e) {}
+        g.translate(84, 84);
+        if (type === 'gift'){
+          g.fillStyle = color;
+          g.fillRect(-u, -u * 0.8, u * 2, u * 1.6);
+          g.fillStyle = 'rgba(255,255,255,.92)';
+          g.fillRect(-u * 0.17, -u * 0.8, u * 0.34, u * 1.6);
+          g.fillRect(-u, -u * 0.17, u * 2, u * 0.34);
+        } else if (type === 'ball'){
+          g.fillStyle = color;
+          g.beginPath(); g.arc(0, 0, u, 0, 6.2832); g.fill();
+          g.globalAlpha = 0.9;
+          g.fillStyle = 'rgba(255,255,255,.9)';
+          g.beginPath(); g.arc(-u * 0.35, -u * 0.35, u * 0.3, 0, 6.2832); g.fill();
+          g.globalAlpha = 1;
+        } else {
+          paintShape(g, type, u);
+        }
+        /* 高光和原来逐帧画的位置 / 透明度一字不差，一起烘焙进贴图（彩球的高光已在本体里） */
+        if (type !== 'ball'){
+          g.globalAlpha = 0.5;
+          g.fillStyle = '#fff';
+          g.beginPath(); g.ellipse(-u * 0.34, -u * 0.38, u * 0.19, u * 0.12, -0.6, 0, 6.2832); g.fill();
+          g.globalAlpha = 0.85;
+          g.beginPath(); g.arc(-u * 0.4, -u * 0.44, u * 0.065, 0, 6.2832); g.fill();
+          g.globalAlpha = 1;
+        }
+        ornSpriteCache[key] = spr;
+        return spr;
+      }
       /* 油画笔触贴图：以 size = 16 为基准画一笔（长 4.2u、宽 2.1u），角度分 16 档、
          松绿按 huePick 分 24 档、深红单独一档，逐帧按粒子大小缩放 drawImage */
       var oilSpriteCache = {};
@@ -2981,6 +3054,9 @@
       var start = performance.now();
       var frameNo = 0;
       var flipAnimUntil = 0;
+      /* 帧率自适应：lastDrawTs / perfEMA 只统计真正画了的帧（合卡降帧的跳帧不算），
+         stageEpoch 每画一帧 +1，录制翻页用它判断内页底图要不要重画 */
+      var lastDrawTs = 0, perfEMA = 16.7, perfLevel = 0, stageEpoch = 0;
       function frame(now){
         frameNo++;
         /* 卡合着时封面把内页整页盖住（正面不透明、背面背向隐藏），树画布看不见：
@@ -2992,6 +3068,18 @@
           return;
         }
         var time = (now - start) / 1000;
+        /* 帧率自适应：帧间隔指数平均持续 > 27ms 就降一档（先少画粒子并关大粒子光晕圈，
+           再不够就再少画），回到 < 15.5ms 逐档恢复；每 45 帧评估一次，不来回抖 */
+        if (lastDrawTs){
+          var fdt = now - lastDrawTs;
+          if (fdt > 0 && fdt < 250) perfEMA = perfEMA * 0.92 + fdt * 0.08;
+        }
+        lastDrawTs = now;
+        stageEpoch++;
+        if ((frameNo % 45) === 0){
+          if (perfEMA > 27 && perfLevel < 2) perfLevel++;
+          else if (perfEMA < 15.5 && perfLevel > 0) perfLevel--;
+        }
         ctx.clearRect(0, 0, W, H);
         bctx.clearRect(0, 0, W, H);
         fctx.clearRect(0, 0, W, H);
@@ -3115,9 +3203,11 @@
            有「形」的画风（霓虹 / 剪纸 / 几何 / 蜡笔 / 纸雕）不再撒点——树身由 drawFormTree
            按封面的画法整棵画出；油画款的点改成笔触（见循环里的 oil 分支） */
         var drawParticles = (formNow === 'particle' || formNow === 'body' || formNow === 'oil');
+        /* 自适应降档时只画前一段粒子（粒子按 i % 3 分层、位置随机，截短不偏层不偏位） */
+        var drawN = drawParticles ? (perfLevel === 0 ? particles.length : Math.ceil(particles.length * (perfLevel === 1 ? 0.68 : 0.42))) : 0;
         var stl = coverStyle();
         var colorEpoch = currentCoverIdx + ':' + themeKey;
-        for (var i = 0; i < (drawParticles ? particles.length : 0); i++){
+        for (var i = 0; i < drawN; i++){
           var p = particles[i];
           var pc = p.layer === 0 ? bctx : (p.layer === 2 ? fctx : ctx);
           var r = p.rFrac * maxR;
@@ -3130,8 +3220,9 @@
           pc.globalAlpha = Math.min(1, twk * (0.35 + depth * 0.65) * glowFactor * (stl.dot === 'flat' || stl.dot === 'geo' || stl.dot === 'crayon' || stl.dot === 'lamp' ? 1.25 : 1));
           /* 粒子颜色缓存：固定配色的画风颜色根本不变、主题色的亮度也是慢闪，
              每 6 帧错峰重算一次足够，省掉每帧上千次拼颜色字符串 */
-          if (p.colStr === undefined || p.colKey !== colorEpoch || ((frameNo + i) % 6) === 0){ p.colStr = particleColor(p, time); p.colKey = colorEpoch; }
-          pc.fillStyle = p.colStr + '1)';
+          if (p.colStr === undefined || p.colKey !== colorEpoch || ((frameNo + i) % 6) === 0){ p.colStr = particleColor(p, time); p.colFull = p.colStr + '1)'; p.colKey = colorEpoch; }
+          /* 拼好的整串颜色直接用缓存：改前每粒子每帧都要现拼一次字符串（上千次 / 帧） */
+          pc.fillStyle = p.colFull;
           /* 粒子的画法跟着封面画风走：剪纸 = 平涂纸点（无光晕）、几何 = 圆 / 方 / 三角色块、
              油画 = 柔光大点 + 亮芯、粒子夜空 = 更细的颗粒光点，其余 = 原来的发光粒子 */
           if (stl.dot === 'geo'){
@@ -3211,7 +3302,7 @@
             pc.arc(x, y, size * (stl.dot === 'grain' ? 0.8 : 1), 0, 6.2832);
             pc.fill();
           }
-          if (stl.dot !== 'flat' && stl.dot !== 'geo' && stl.dot !== 'crayon' && stl.dot !== 'lamp' && size > 1.7 && twk > 0.86){
+          if (perfLevel === 0 && stl.dot !== 'flat' && stl.dot !== 'geo' && stl.dot !== 'crayon' && stl.dot !== 'lamp' && size > 1.7 && twk > 0.86){
             pc.globalAlpha = Math.min(1, (twk - 0.86) * 2.2 * glowFactor);
             pc.beginPath();
             pc.arc(x, y, size * (2 + glowFactor * 1.1), 0, 6.2832);
@@ -3417,56 +3508,24 @@
               continue;
             }
             /* 先在树身上落一片柔和的影子（往右下偏）：改用共用落影贴图纵向压扁贴上，
-               不再逐个挂件新建径向渐变；本体画完再点高光 */
+               不再逐个挂件新建径向渐变；本体（含高光）走 ornamentSprite 贴图，见上方缓存说明。
+               贴图已烘焙封面滤镜，这一段绘制前把滤镜关掉——改前滤镜全程挂在上下文上，
+               落影 / 光晕 / 本体的每一次绘制都要过一遍滤镜管线 */
+            try { oc.filter = 'none'; } catch (e) {}
             oc.save();
             oc.translate(ox + os * 0.36, oy + os * 0.98);
             oc.scale(1, 0.4);
             oc.drawImage(getShadowSprite(), -os * 1.05, -os * 1.05, os * 2.1, os * 2.1);
             oc.restore();
             oc.globalAlpha = Math.min(1, 0.95 * (0.7 + glowFactor * 0.3) * (0.6 + 0.4 * odepth));
-            oc.fillStyle = orn.color;
             /* 挂件光晕改贴图（原来是 shadowBlur 16，逐个挂件每帧都算一遍）：
                礼物 / 彩球用挂件自己的颜色，其余十六种用各自的 SHAPE_GLOW 色 */
             var glowCol = (orn.type === 'gift' || orn.type === 'ball') ? orn.color : (SHAPE_GLOW[orn.type] || orn.color);
             var ogs = os * 1.15 + 13 * pulse * glowFactor * coverStyle().glowMul;
             oc.drawImage(glowSprite(glowCol), ox - ogs, oy - ogs, ogs * 2, ogs * 2);
-            if (orn.type === 'gift'){
-              oc.fillRect(ox - os, oy - os * 0.8, os * 2, os * 1.6);
-              oc.shadowBlur = 0;
-              oc.fillStyle = 'rgba(255,255,255,.92)';
-              oc.fillRect(ox - os * 0.17, oy - os * 0.8, os * 0.34, os * 1.6);
-              oc.fillRect(ox - os, oy - os * 0.17, os * 2, os * 0.34);
-            } else if (orn.type === 'ball'){ /* 彩球 */
-              oc.beginPath();
-              oc.arc(ox, oy, os, 0, 6.2832);
-              oc.fill();
-              oc.shadowBlur = 0;
-              oc.globalAlpha = 0.9;
-              oc.fillStyle = 'rgba(255,255,255,.9)';
-              oc.beginPath();
-              oc.arc(ox - os * 0.35, oy - os * 0.35, os * 0.3, 0, 6.2832);
-              oc.fill();
-            } else { /* 其余十六种：统一画法、统一彩球大小，画成能认出的样子 */
-              oc.save();
-              oc.translate(ox, oy);
-              oc.shadowColor = SHAPE_GLOW[orn.type] || orn.color;
-              paintShape(oc, orn.type, os);
-              oc.restore();
-            }
-            /* 高光：左上方一片小弧光 + 一颗亮点（彩球自己已带高光，不重复点） */
-            if (orn.type !== 'ball'){
-              oc.save();
-              oc.globalAlpha = 0.5;
-              oc.fillStyle = '#fff';
-              oc.beginPath();
-              oc.ellipse(ox - os * 0.34, oy - os * 0.38, os * 0.19, os * 0.12, -0.6, 0, 6.2832);
-              oc.fill();
-              oc.globalAlpha = 0.85;
-              oc.beginPath();
-              oc.arc(ox - os * 0.4, oy - os * 0.44, os * 0.065, 0, 6.2832);
-              oc.fill();
-              oc.restore();
-            }
+            /* 本体贴图：贴图以 u = 52 绘制，逐帧按 os 的比例缩放贴上，位置与原来逐帧现画一致 */
+            var odw = os * (168 / 52);
+            oc.drawImage(ornamentSprite(orn.type, orn.color), ox - odw / 2, oy - odw / 2, odw, odw);
             oc.globalAlpha = 1;
             oc.shadowBlur = 0;
           }
@@ -5229,6 +5288,8 @@
         octx.restore();
       }
       var recOffA = null, recOffB = null;
+      /* 翻页段两张底图的缓存键：封面底图按「尺寸 + 封面」，内页底图按「尺寸 + 舞台帧序号」 */
+      var flipCacheA = '', flipCacheB = '';
       /* 翻页画面（约 1.8 秒）：真纸翻页——翻动的只有封面这一页纸，绕书脊（画面正中）转过去：
          合上时它严丝合缝盖在右页上，掀起后右页从自由边一侧逐渐露出来，过 90° 后看到的是
          纸的背面（= 内页左页），落位时正好盖满左页。纸切成 40 条逐条投影，每条的局部角度
@@ -5246,11 +5307,22 @@
           recOffA.width = FW; recOffA.height = FH;
           recOffB.width = FW; recOffB.height = FH;
         }
-        drawCoverScene(recOffA.getContext('2d'), FW, FH, COVER_GEN_SEC);
+        /* 封面底图在整个翻页段是静止的（固定取生成段末帧）：同一尺寸 + 同一封面只画一次，
+           改前每一翻页帧都整幅重画一遍封面场景和内页；内页底图跟着舞台实时画面走，
+           舞台没推进新帧（stageEpoch 没变）时同样不重画，落位对齐不受影响 */
+        var flipKeyA = FW + 'x' + FH + '|' + currentCoverIdx;
+        if (flipCacheA !== flipKeyA){
+          drawCoverScene(recOffA.getContext('2d'), FW, FH, COVER_GEN_SEC);
+          flipCacheA = flipKeyA;
+        }
         /* 内页底图不烘焙飘雪：雪由翻页画面按全局时间在最上层统一画，落位帧和内页首帧才严丝合缝 */
-        recSnowOff = true;
-        drawSpreadFrame(recOffB.getContext('2d'), FW, FH, 0);
-        recSnowOff = false;
+        var flipKeyB = FW + 'x' + FH + '|' + stageEpoch;
+        if (flipCacheB !== flipKeyB){
+          recSnowOff = true;
+          drawSpreadFrame(recOffB.getContext('2d'), FW, FH, 0);
+          recSnowOff = false;
+          flipCacheB = flipKeyB;
+        }
         var ts = FW / 1280;
         var CR = coverRect(FW, FH);
         var spine = CR.x, by = CR.y, pageW = CR.w, pageH = CR.h;
@@ -5273,7 +5345,7 @@
         }
         /* 纸的投影比纸晚到约 50ms：影子的角度取稍早一拍的进度 */
         var thetaSh = flipTheta(Math.max(0, k - 0.028));
-        var M = 40, sw = pageW / M;
+        var M = 24, sw = pageW / M;
         /* 局部角度：离书脊越远滞后越多；投影边从书脊逐条累加 */
         var e = new Array(M + 1), ca = new Array(M);
         e[0] = spine;
@@ -5305,7 +5377,7 @@
           var bowY = by - bend * Math.sin(Math.PI * u) * pageH * 0.016;
           var hScale = 1 - 0.022 * bend * Math.sin(Math.PI * u);
           var dh = pageH * hScale;
-          octx.save();
+          /* 条带内只改 fillStyle、不动任何变换状态，逐条 save / restore 是纯开销，已删 */
           if (ca[j] >= 0){
             /* 正面（封面）：源取封面图上对应的一条，同向落下 */
             octx.drawImage(recOffA, spine + j * sw, by, sw, pageH, x0, bowY, dw + 0.7, dh);
@@ -5332,7 +5404,6 @@
             octx.fillStyle = 'rgba(233,196,118,' + gw.toFixed(3) + ')';
             octx.fillRect(Math.min(x0, x1), bowY, Math.abs(dw) + 0.7, dh);
           }
-          octx.restore();
         }
         /* 落点金粉迸发：翻页最后一点点路程开始迸发，余韵接进内页开头（同一场，见内页） */
         if (k > 0.86) drawLandingBurst(octx, FW, FH, 0.35 * (k - 0.86) / 0.14, spine, by, pageH);
