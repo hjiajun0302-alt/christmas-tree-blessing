@@ -867,6 +867,42 @@
       .page-right .greeting-line .to-name{ color:#b8352a; font-weight:400; }
       .page-right .greeting-line .greet-sign{ color:#8a6d3b; text-align:center; }
       .page-right .greeting-line .from-name{ color:#8a6d3b; font-size:1em; }
+      /* ---------- 绘本式内页：静态标题 + 页码式小标记 + 祝福逐字手写写出 ----------
+         标题与页码是固定标记：不参与任何动画、打开前后都在原位；
+         手写只作用于正文（收礼人 / 祝福 / 落款）的每个字，逐字落笔淡入 */
+      .page-head{
+        flex:none;
+        text-align:center;
+        font-size:13px;
+        letter-spacing:.55em; text-indent:.55em;
+        color:inherit; opacity:.55;
+        margin:2px 0 4px;
+        pointer-events:none;
+      }
+      .page-num{
+        position:absolute; bottom:17px; z-index:6;
+        font-family:"Caveat", cursive;
+        font-size:15px; line-height:1;
+        pointer-events:none;
+      }
+      .page-left .page-num{ left:24px; color:rgba(233,196,118,.6); }
+      .page-right .page-num{ right:24px; color:inherit; opacity:.5; }
+      /* 左页底部提示给页码让出两角，文字不压到页码上 */
+      .page-left .stage-hint{ padding-left:44px; padding-right:44px; }
+      .hw-ch{
+        display:inline-block;
+        white-space:pre;
+        opacity:0;
+        transform:translateY(2px) rotate(-1.2deg);
+      }
+      .hw-ch.on{
+        opacity:1;
+        transform:none;
+        transition:opacity .16s ease, transform .16s ease;
+      }
+      @media (prefers-reduced-motion: reduce){
+        .hw-ch{ transition:none; transform:none; }
+      }
       .card-close-btn{
         align-self:flex-end;
         margin-top:14px;
@@ -959,6 +995,28 @@
       body:not(.layout-desktop) .card-toggle-btn{ padding:0 15px; font-size:13.5px; min-height:2.25rem; }
       /* 手机版内页是上下排，合上时封面同样居中、同一比例，只是整体小一号 */
       body:not(.layout-desktop) .cover-panel{ width:min(330px, 84%); max-height:97%; }
+      /* 手机竖屏按绘本单页排：图上字下，两页各自成一张完整的页——上页是夜里的树、
+         下页是白框里的手写祝福，摊开的书底和大投影收掉，不把横屏整本直接缩小 */
+      body:not(.layout-desktop) .spread{
+        background:transparent;
+        box-shadow:none;
+        overflow:visible;
+        border-radius:0;
+        gap:12px;
+      }
+      body:not(.layout-desktop) .page-left{
+        border-radius:14px;
+        overflow:hidden;
+        box-shadow:0 14px 34px rgba(0,0,0,.45), inset 0 0 0 1px rgba(233,196,118,.28);
+      }
+      body:not(.layout-desktop) .page-right{
+        border-radius:14px;
+        border:2px solid rgba(255,255,255,.92);
+        box-shadow:0 14px 34px rgba(0,0,0,.42);
+        min-height:250px;
+      }
+      /* 竖屏单页时右页右下角是「合上贺卡」按钮，页码挪到左下角避开 */
+      body:not(.layout-desktop) .page-right .page-num{ right:auto; left:24px; }
 
       /* ---------- 封面画风联动：选中哪款封面，内页两页的底色 / 纸色 / 内框就换成那款封面的画风 ----------
          body 上的 data-cover-style 由换封面的脚本同步（foil 是默认的金烫插画，不用覆盖） */
@@ -1221,10 +1279,13 @@
 
                 </div>
                 <p class="stage-hint">点一点 <b>树身</b> 爆金光 · 点 <b>树顶挂件</b> 许愿 · 往下有 <b>拆礼物</b></p>
+                <span class="page-num" aria-hidden="true">1</span>
               </div>
               <div class="page-right">
+                <div class="page-head" aria-hidden="true">圣 诞 祝 福</div>
                 <p class="greeting-line" id="greetingLine">愿你被这个世界温柔以待，圣诞快乐。</p>
                 <button class="card-close-btn" id="cardCloseBtn" type="button">合上贺卡</button>
+                <span class="page-num" aria-hidden="true">2</span>
               </div>
             </div>
           </div>
@@ -3156,10 +3217,20 @@
         var to = toName.value.trim();
         var from = fromName.value.trim();
         var html = '';
-        if (to) html += '<span class="greet-to"><span class="to-name">' + escapeHtml(to) + '</span></span>';
+        if (to) html += '<span class="greet-to"><span class="to-name">' + hwHtml(to) + '</span></span>';
         html += '<span class="greet-body">' + phraseHtml(currentWish()) + '</span>';
-        if (from) html += '<span class="greet-sign">—— ' + escapeHtml(from) + '</span>';
+        if (from) html += '<span class="greet-sign">' + hwHtml('—— ' + from) + '</span>';
         greetingLine.innerHTML = html;
+        /* 卡开着时改字：立刻按新的内容手写一遍（不重播树的动作）；
+           卡合着时字先全显，打开时 setCardOpen 会走完整的动作—停留—写字 */
+        if (cardOpen) scheduleWriting(false);
+        else showAllChars();
+      }
+      /* 把一段文字逐字包成手写字格：写字时逐字落笔（见 scheduleWriting） */
+      function hwHtml(text){
+        var out = '';
+        for (var i = 0; i < text.length; i++) out += '<span class="hw-ch">' + escapeHtml(text[i]) + '</span>';
+        return out;
       }
       /* 按词组断行：把祝福按标点切成词组（标点跟在词组末尾），每个词组包成一个
          不换行的片段，页面和录制画面都只在词组之间换行，不把单个字甩到下一行 */
@@ -3175,14 +3246,111 @@
       function phraseHtml(text){
         return splitPhrases(text).map(function(ph){
           /* 超长的词组（比如自己写的、没标点的长句）不包不换行片段，照常折行，免得撑出页面 */
-          if (ph.length > 14) return escapeHtml(ph);
-          return '<span class="phrase">' + escapeHtml(ph) + '</span>';
+          if (ph.length > 14) return hwHtml(ph);
+          return '<span class="phrase">' + hwHtml(ph) + '</span>';
         }).join('');
       }
       function escapeHtml(s){
         return s.replace(/[&<>"']/g, function(c){
           return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
         });
+      }
+      /* ============ 内页节奏：动作 — 停留 — 手写写字（绘本式） ============
+         打开贺卡、封面落页后：左页的树先做一个小动作（树顶星闪一下、三层画布
+         带着挂件轻轻一晃），停留约 0.6 秒，右页的收礼人、祝福、落款再逐字
+         手写写出；写字时配一段很轻的铅笔沙沙声（Web Audio 合成噪声，音量
+         压得很低、不抢铃声），写完停留供阅读。标题与页码是静态标记，不参与。
+         录制里是同一套节奏（见 drawSpreadFrame 与视频录制的 drawLoop） */
+      var hwTimers = [];
+      function clearHwTimers(){
+        for (var i = 0; i < hwTimers.length; i++) clearTimeout(hwTimers[i]);
+        hwTimers = [];
+      }
+      function showAllChars(){
+        var chars = greetingLine.querySelectorAll('.hw-ch');
+        for (var i = 0; i < chars.length; i++) chars[i].classList.add('on');
+      }
+      /* 树的小动作：三层画布错开几十毫秒绕底部轻轻一晃（挂件在画布里、跟着晃），
+         树顶星同时闪一下。用 WAAPI 的独立 rotate / scale 属性，不碰视差每帧写的 transform */
+      function playTreeAction(){
+        if (reduceMotion) return;
+        var layers = [canvasBack, canvas, canvasFront];
+        for (var li = 0; li < layers.length; li++){
+          var el = layers[li];
+          if (!el || !el.animate) continue;
+          try {
+            el.animate([
+              { rotate: '0deg' },
+              { rotate: '0.55deg', offset: 0.3 },
+              { rotate: '-0.4deg', offset: 0.62 },
+              { rotate: '0.15deg', offset: 0.84 },
+              { rotate: '0deg' }
+            ], { duration: 950, delay: li * 60, easing: 'ease-in-out' });
+          } catch (e) {}
+        }
+        var sb = document.getElementById('starBtn');
+        if (sb && sb.animate){
+          try {
+            sb.animate([
+              { scale: '1', filter: 'brightness(1)' },
+              { scale: '1.4', filter: 'brightness(2) drop-shadow(0 0 16px rgba(255,211,77,.95))', offset: 0.35 },
+              { scale: '1', filter: 'brightness(1)' }
+            ], { duration: 900, easing: 'ease-out' });
+          } catch (e) {}
+        }
+      }
+      /* 铅笔沙沙声：白噪声过带通滤波，只在写字期间轻轻响、写完自动停；
+         默认只走扬声器主链，录视频时可多接一路进录制流（extraDest） */
+      var pencilNodes = null;
+      function pencilStart(extraDest){
+        if (pencilNodes) return;
+        if (!ensureAudio()) return;
+        try {
+          var src = audioCtx.createBufferSource();
+          src.buffer = getNoise(); src.loop = true;
+          var bp = audioCtx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2400; bp.Q.value = 0.6;
+          var g = audioCtx.createGain(); g.gain.value = 0;
+          src.connect(bp); bp.connect(g); g.connect(getMaster());
+          if (extraDest) g.connect(extraDest);
+          src.start();
+          g.gain.setTargetAtTime(0.03, audioCtx.currentTime, 0.06);
+          pencilNodes = { src: src, g: g };
+        } catch (e) { pencilNodes = null; }
+      }
+      function pencilTick(){
+        if (!pencilNodes || !audioCtx) return;
+        try { pencilNodes.g.gain.setTargetAtTime(0.018 + Math.random() * 0.022, audioCtx.currentTime, 0.03); } catch (e) {}
+      }
+      function pencilStop(){
+        if (!pencilNodes) return;
+        var p = pencilNodes; pencilNodes = null;
+        try {
+          p.g.gain.setTargetAtTime(0, audioCtx.currentTime, 0.05);
+          setTimeout(function(){ try { p.src.stop(); } catch (e) {} }, 400);
+        } catch (e) {}
+      }
+      /* 逐字写出：withAction=true（刚打开贺卡）时先等封面落页、播树的动作、
+         停留约 0.6 秒再开写；改字时 withAction=false，只隔一小会儿就写 */
+      function scheduleWriting(withAction){
+        clearHwTimers();
+        pencilStop();
+        var chars = greetingLine.querySelectorAll('.hw-ch');
+        for (var i = 0; i < chars.length; i++) chars[i].classList.remove('on');
+        if (!chars.length) return;
+        if (reduceMotion){ showAllChars(); return; }
+        var startDelay = withAction ? 1250 + 950 + 600 : 200;
+        if (withAction) hwTimers.push(setTimeout(playTreeAction, 1250));
+        var step = Math.max(26, Math.min(46, Math.round(1500 / chars.length)));
+        for (var ci = 0; ci < chars.length; ci++){
+          (function(ch, idx){
+            hwTimers.push(setTimeout(function(){
+              if (idx === 0) pencilStart();
+              ch.classList.add('on');
+              pencilTick();
+              if (idx === chars.length - 1) hwTimers.push(setTimeout(pencilStop, 220));
+            }, startDelay + idx * step));
+          })(chars[ci], ci);
+        }
       }
       [toName, fromName, customWish].forEach(function(el){
         el.addEventListener('input', renderGreeting);
@@ -4096,7 +4264,8 @@
         octx.restore();
       }
       /* 内页画面（录制用）：摊开的两页——右页是米白纸面 + 手写体祝福（收礼人名字、祝福语、
-         落款全部居中，树转起来约 0.5 秒后逐行淡入上浮）；左页先播所选开场（t 是内页时间，
+         落款全部居中，绘本节奏：开场后树轻晃、星闪 → 停留 → 逐字手写写出，标题与页码
+         静态不动）；左页先播所选开场（t 是内页时间，
          前约 2 秒），开场结尾顺着光渐变到舞台上的树，树同时缓缓生长到原尺寸，
          之后一直是均匀偏慢旋转的树。
          尺寸和封面严丝合缝：单页 = 封面同宽同高（1:2 竖版），摊开总宽 = 2×单页宽、总高 = 单页高，
@@ -4146,11 +4315,34 @@
             octx.drawImage(recIntroCanvas, bx, by, pw2, ph2);
             octx.restore();
           } else {
-            drawTreeGrow(octx, bx, by, pw2, ph2, t);
+            /* 动作—停留—写字的「动作」：开场结束、树立稳的这一拍，整棵树绕
+               树基轻轻一晃（挂件在画布里、跟着一起晃），随后停留、右页再写字 */
+            var actP = (t - INTRO_SEC) / 0.9;
+            if (actP >= 0 && actP < 1){
+              octx.save();
+              octx.translate(bx + pw2 / 2, by + ph2);
+              octx.rotate(Math.sin(actP * Math.PI * 3) * (1 - actP) * 0.01);
+              octx.translate(-(bx + pw2 / 2), -(by + ph2));
+              drawTreeGrow(octx, bx, by, pw2, ph2, t);
+              octx.restore();
+            } else {
+              drawTreeGrow(octx, bx, by, pw2, ph2, t);
+            }
           }
         })();
         /* 左页的金框 / 纸纹 / 角花盖在树画面之上，和右页同一套装饰 */
         drawPageDeco(octx, bx, by, bw / 2, bh, ts, true);
+        /* 树顶星闪一下：和树的轻晃同一拍（开场后约 0.9 秒内）。录制里没有
+           HTML 树顶按钮，按舞台几何估算它在左页里的位置（树冠顶部正中） */
+        (function(){
+          var actP2 = (t - INTRO_SEC) / 0.9;
+          if (actP2 < 0 || actP2 >= 1) return;
+          var fa = Math.sin(actP2 * Math.PI);
+          if (fa <= 0) return;
+          var fx = bx + bw / 4, fy = by + bh * 0.10;
+          glowDot(octx, fx, fy, (7 + 15 * fa) * ts, '#ffd34d', 0.85 * fa);
+          glowDot(octx, fx, fy, 3.2 * ts, '#fff6d8', 0.9 * fa);
+        })();
         /* 树生长期间的点缀：少量金色微光在左页里缓缓上飘、闪烁，个头小、数量少，
            只绕着树活动，不遮树、也不飘到右页文字上；长满后自动消失 */
         (function(){
@@ -4199,22 +4391,60 @@
         bodyLines = bodyLines.slice(0, from ? 6 : 7);
         for (var li = 0; li < bodyLines.length; li++) lines.push({ text: bodyLines[li], color: coverStyle().rightInk });
         if (from) lines.push({ text: '—— ' + from, color: coverStyle().signCol });
-        /* 逐行淡入上浮：树转起来（内页 t=2 起）约 0.5 秒后才开始，名字 → 祝福每一行 → 落款
-           依次错开 0.055 秒（全部行错开的总跨度压在 0.5 秒内）、每行约 0.5 秒淡入并轻轻上浮落位 */
-        var TEXT_T0 = INTRO_SEC + 0.5;
+        /* 手写写出（绘本节奏：动作 — 停留 — 写字）：开场结束后树先轻晃、星闪
+           约 0.9 秒，停留约 0.6 秒，右页文字再逐字写出——收礼人 → 祝福每一行
+           → 落款连续写，行间只停一小拍；字速按总字数自适应，整段写字控制在
+           约 2.6 秒内，写完停留供阅读。正在写的笔尖处有一点淡淡的墨光。
+           静态标题与页码在下方另画，不参与写字 */
+        var WRITE_T0 = INTRO_SEC + 0.9 + 0.6;
+        var totalChars = 0;
+        for (var lc = 0; lc < lines.length; lc++) totalChars += lines[lc].text.length;
+        var cps = Math.max(15, totalChars / 2.6);
+        var wClock = WRITE_T0;
+        octx.textAlign = 'left';
         for (var lj = 0; lj < lines.length; lj++){
-          var lk = (t - TEXT_T0 - lj * 0.055) / 0.5;
-          if (lk > 0){
-            var le = easeOutCubic(Math.min(lk, 1));
-            octx.save();
-            octx.globalAlpha = le;
-            octx.fillStyle = lines[lj].color;
-            octx.fillText(lines[lj].text, colCx, y + (1 - le) * 10 * ts);
-            octx.restore();
+          var ltext = lines[lj].text;
+          var lwid = octx.measureText(ltext).width;
+          var lx = colCx - lwid / 2;
+          var lineStart = wClock;
+          octx.fillStyle = lines[lj].color;
+          for (var cj = 0; cj < ltext.length; cj++){
+            var chw = octx.measureText(ltext[cj]).width;
+            var ct2 = lineStart + cj / cps;
+            if (t >= ct2){
+              octx.save();
+              octx.globalAlpha = Math.min(1, (t - ct2) / 0.06);
+              octx.fillText(ltext[cj], lx, y);
+              octx.restore();
+            }
+            /* 笔尖墨光：正写到这一笔时，字脚下一点微光，写过去就灭 */
+            if (t >= ct2 && t < ct2 + 1 / cps){
+              glowDot(octx, lx + chw / 2, y - 4 * ts, 2.4 * ts, lines[lj].color, 0.35);
+            }
+            lx += chw;
           }
+          wClock = lineStart + ltext.length / cps + 0.1;
           y += lineH;
         }
         octx.textAlign = 'left';
+        /* 静态标题与页码式小标记：固定位置、从内页第一帧就在，不随写字动，
+           和页面右页顶部的标题、两页底部的页码是同一套标记 */
+        octx.save();
+        octx.textBaseline = 'alphabetic';
+        octx.fillStyle = coverStyle().signCol;
+        octx.globalAlpha = 0.85;
+        octx.font = (19 * ts) + 'px "ZCOOL KuaiLe", "Noto Serif SC", serif';
+        octx.textAlign = 'center';
+        octx.fillText('圣 诞 祝 福', spine + bw / 4, by + 54 * ts);
+        octx.font = (20 * ts) + 'px "Caveat", cursive';
+        octx.globalAlpha = 0.8;
+        octx.fillStyle = coverStyle().frameDark;
+        octx.textAlign = 'left';
+        octx.fillText('1', bx + 26 * ts, by + bh - 22 * ts);
+        octx.fillStyle = coverStyle().frameLight;
+        octx.textAlign = 'right';
+        octx.fillText('2', bx + bw - 26 * ts, by + bh - 22 * ts);
+        octx.restore();
         /* 整本书的金边 */
         octx.strokeStyle = 'rgba(233,196,118,.45)';
         octx.lineWidth = 3;
@@ -6056,9 +6286,17 @@
           if (audioDest) scheduleClimaxLoop(audioDest, totalSec + 0.4);
           var startedAt = performance.now();
           var rafId = 0;
+          var recPencilOn = false;
           function drawLoop(){
             var el = (performance.now() - startedAt) / 1000;
             drawRecordFrame(vctx, VID_W, VID_H, el);
+            /* 写字时段（内页 t≈3.5–7.0：动作 0.9 秒 + 停留 0.6 秒后逐字写出，
+               见 drawSpreadFrame 的 WRITE_T0）同步一段轻微铅笔沙沙声进录制流，
+               和画面里的逐字写出对齐、音量很低、不抢铃声 */
+            var innerEl = el - recBaseSec();
+            var inWrite = innerEl >= 3.5 && innerEl <= 7.0;
+            if (inWrite && !recPencilOn){ recPencilOn = true; pencilStart(audioDest); }
+            if (!inWrite && recPencilOn){ recPencilOn = false; pencilStop(); }
             if (performance.now() - startedAt < totalSec * 1000 + 120) rafId = requestAnimationFrame(drawLoop);
           }
           try { recorder.start(200); } catch (e) {
@@ -6069,6 +6307,7 @@
           drawLoop();
           setTimeout(function(){
             cancelAnimationFrame(rafId);
+            pencilStop();
             if (recorder.state !== 'inactive') recorder.stop();
             videoStream.getTracks().forEach(function(tr){ tr.stop(); });
           }, totalSec * 1000);
@@ -6147,7 +6386,16 @@
         cardZone.classList.toggle('is-open', cardOpen);
         cardToggleLabel.textContent = cardOpen ? '合上贺卡' : '打开贺卡';
         cardToggleBtn.setAttribute('aria-expanded', cardOpen ? 'true' : 'false');
-        if (cardOpen) riseTreeLayers();
+        if (cardOpen){
+          riseTreeLayers();
+          /* 落页后走绘本节奏：树的动作 — 停留 — 右页祝福逐字手写写出 */
+          scheduleWriting(true);
+        } else {
+          /* 合上时停掉没写完的字和沙沙声，字恢复全显，下次打开重新写 */
+          clearHwTimers();
+          pencilStop();
+          showAllChars();
+        }
       }
       cardCover.addEventListener('click', function(){ if (genPreviewStart) return; if (!cardOpen) setCardOpen(true); });
       cardCover.addEventListener('keydown', function(e){
