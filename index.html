@@ -1980,6 +1980,101 @@
         return 'hsla(' + h + ',' + th.sat + '%,' + l + '%,';
       }
 
+      /* 一盏立在地面上的暖光圆灯笼（固定舞台装饰，不属于挂件）：(lx, groundY) 是灯笼在地面上的落点，
+         u 是本体半宽，breath 是调用处算好的亮度系数（含缓慢呼吸与烛光式微闪），haloR 是光晕半径。
+         从下往上：地面落影与暖色光池 → 暖金光晕 → 红流苏 → 灯笼本体（暖色径向渐变 + 竖棱 + 中央烛光）
+         → 上下深红小盖（带金边）→ 顶部小挂环；光晕、光池与烛光的亮度都跟 breath 走 */
+      function drawLantern(c, lx, groundY, u, breath, haloR){
+        var bodyH = u * 1.55;
+        var tasselH = u * 0.40;
+        var capH = u * 0.18;
+        var bodyBot = groundY - tasselH - capH;
+        var bodyCy = bodyBot - bodyH / 2;
+        c.save();
+        /* 地面落影 */
+        c.fillStyle = 'rgba(0,0,0,.32)';
+        c.beginPath();
+        c.ellipse(lx, groundY + u * 0.03, u * 1.12, u * 0.20, 0, 0, 6.2832);
+        c.fill();
+        /* 地面暖色光池：灯笼在地上摊开的一小片暖光，亮度随呼吸 */
+        var pool = c.createRadialGradient(lx, groundY, 1, lx, groundY, u * 2.0);
+        pool.addColorStop(0, 'rgba(255,186,92,' + (0.20 * breath).toFixed(3) + ')');
+        pool.addColorStop(1, 'rgba(255,170,70,0)');
+        c.fillStyle = pool;
+        c.beginPath();
+        c.ellipse(lx, groundY, u * 2.0, u * 0.42, 0, 0, 6.2832);
+        c.fill();
+        /* 暖金光晕：中心亮、向外柔和收掉，亮度随呼吸涨落 */
+        var halo = c.createRadialGradient(lx, bodyCy, u * 0.2, lx, bodyCy, haloR);
+        halo.addColorStop(0, 'rgba(255,198,96,' + (0.32 * breath).toFixed(3) + ')');
+        halo.addColorStop(0.38, 'rgba(255,170,70,' + (0.13 * breath).toFixed(3) + ')');
+        halo.addColorStop(0.72, 'rgba(255,155,60,' + (0.035 * breath).toFixed(3) + ')');
+        halo.addColorStop(1, 'rgba(255,150,55,0)');
+        c.fillStyle = halo;
+        c.beginPath();
+        c.arc(lx, bodyCy, haloR, 0, 6.2832);
+        c.fill();
+        /* 红流苏：从下盖垂到地面，三根细线 + 一颗小金珠 */
+        c.strokeStyle = 'rgba(216,64,46,.9)';
+        c.lineWidth = Math.max(1.1, u * 0.07);
+        c.beginPath();
+        for (var tsi = -1; tsi <= 1; tsi++){
+          c.moveTo(lx + tsi * u * 0.15, bodyBot + capH * 0.85);
+          c.lineTo(lx + tsi * u * 0.19, groundY - u * 0.03);
+        }
+        c.stroke();
+        c.fillStyle = '#e9c476';
+        c.beginPath();
+        c.arc(lx, bodyBot + capH + u * 0.02, u * 0.07, 0, 6.2832);
+        c.fill();
+        /* 本体：暖色径向渐变（中心最亮、边缘沉下去），亮度随呼吸微微涨落 */
+        var bodyGrad = c.createRadialGradient(lx - u * 0.25, bodyCy - bodyH * 0.22, u * 0.15, lx, bodyCy, u * 1.25);
+        bodyGrad.addColorStop(0, 'rgba(255,232,170,' + (0.90 + 0.10 * breath).toFixed(3) + ')');
+        bodyGrad.addColorStop(0.5, 'rgba(255,186,92,' + (0.88 + 0.10 * breath).toFixed(3) + ')');
+        bodyGrad.addColorStop(1, 'rgba(226,106,34,.92)');
+        c.fillStyle = bodyGrad;
+        c.beginPath();
+        c.ellipse(lx, bodyCy, u, bodyH / 2, 0, 0, 6.2832);
+        c.fill();
+        /* 竖棱（裁进本体里画的几道竖向弧线，是灯笼的骨）+ 中央烛光 */
+        c.save();
+        c.beginPath();
+        c.ellipse(lx, bodyCy, u, bodyH / 2, 0, 0, 6.2832);
+        c.clip();
+        c.strokeStyle = 'rgba(178,84,26,.38)';
+        c.lineWidth = Math.max(0.8, u * 0.045);
+        var ribFracs = [0.36, 0.68, 0.95];
+        for (var rb = 0; rb < ribFracs.length; rb++){
+          c.beginPath();
+          c.ellipse(lx, bodyCy, u * ribFracs[rb], bodyH / 2, 0, 0, 6.2832);
+          c.stroke();
+        }
+        var flame = c.createRadialGradient(lx, bodyCy, 0.5, lx, bodyCy, u * 0.62);
+        flame.addColorStop(0, 'rgba(255,246,214,' + (0.50 * breath).toFixed(3) + ')');
+        flame.addColorStop(1, 'rgba(255,240,200,0)');
+        c.fillStyle = flame;
+        c.beginPath();
+        c.arc(lx, bodyCy, u * 0.62, 0, 6.2832);
+        c.fill();
+        c.restore();
+        /* 上下盖：深红小盖 + 一道金边 */
+        c.fillStyle = '#8e2f23';
+        roundRectPath(c, lx - u * 0.46, bodyBot - bodyH - capH, u * 0.92, capH, u * 0.05);
+        c.fill();
+        roundRectPath(c, lx - u * 0.46, bodyBot, u * 0.92, capH, u * 0.05);
+        c.fill();
+        c.fillStyle = 'rgba(233,196,118,.85)';
+        c.fillRect(lx - u * 0.46, bodyBot - bodyH - capH, u * 0.92, Math.max(1, u * 0.035));
+        c.fillRect(lx - u * 0.46, bodyBot + capH - Math.max(1, u * 0.035), u * 0.92, Math.max(1, u * 0.035));
+        /* 顶部小挂环 */
+        c.strokeStyle = 'rgba(233,196,118,.9)';
+        c.lineWidth = Math.max(1, u * 0.06);
+        c.beginPath();
+        c.arc(lx, bodyBot - bodyH - capH - u * 0.10, u * 0.10, 0, 6.2832);
+        c.stroke();
+        c.restore();
+      }
+
       var start = performance.now();
       function frame(now){
         var time = (now - start) / 1000;
@@ -2156,6 +2251,29 @@
         }
         ctx.shadowBlur = 0; bctx.shadowBlur = 0; fctx.shadowBlur = 0;
         ctx.globalAlpha = 1; bctx.globalAlpha = 1; fctx.globalAlpha = 1;
+
+        /* 暖光灯笼：固定舞台装饰——不计入十八种挂件、不受挂件开关与数量控制，
+           树底两侧地面上各立一盏，贴着树冠在地面上的投影外沿放，不遮树、不压文字。
+           光晕缓慢呼吸（约 6 秒一轮）+ 一点烛光式微闪（幅度 ≤0.06），整体压暗、不刺眼；
+           两盏相位错开，不同步一明一暗。画在舞台主画布上：静态图 / 视频 / GIF 都是截
+           舞台画布合成，灯笼自然都在画面里，呼吸跟着舞台时间走、和树的旋转、飘雪同一
+           节奏不断档；录制内页里随开场收尾的淡入与树的生长一起出现，和翻页衔接一致。
+           位置按舞台宽度收过界：本体始终落在静态图裁剪框与录制左页 cover 裁切的可见范围内 */
+        (function(){
+          var lu = Math.max(8.5, maxR * 0.072);
+          var lOff = Math.min(maxR * 1.11, W / 2 - lu - 4);
+          if (lOff > lu + 6){
+            var lHaloR = lu * 2.2;
+            var lGlow = Math.min(1, 0.7 + glowFactor * 0.3);
+            for (var lside = -1; lside <= 1; lside += 2){
+              var lPhase = lside < 0 ? 0.4 : 2.5;
+              var lBreath = lGlow * (0.80
+                + 0.14 * Math.sin(time * 1.05 + lPhase)
+                + 0.06 * Math.sin(time * 6.7 + lPhase * 1.7) * Math.sin(time * 2.3 + lPhase));
+              drawLantern(ctx, cx + lside * lOff, baseY, lu, Math.max(0.45, Math.min(1, lBreath)), lHaloR);
+            }
+          }
+        })();
 
         /* 爆光粒子（画在前层） */
         for (var b = bursts.length - 1; b >= 0; b--){
