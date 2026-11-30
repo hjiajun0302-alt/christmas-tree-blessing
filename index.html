@@ -1341,10 +1341,10 @@
           <button type="button" data-vdur="10" aria-pressed="false">10 秒</button>
         </span>
         <button type="button" class="fold-toggle" aria-expanded="false"><span class="fold-label">查看说明</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-        <span class="swatch-name fold-body">视频和 GIF 共用这一档：这一档是翻开贺卡后内页展示的时长，总时长还要再加 2 秒开场、2 秒封面停留和约 1 秒翻页。时长越长，视频越能听完一整段完整的铃声高潮；选好后点上面「保存视频」或「保存 GIF」都按这个时长录。</span>
+        <span class="swatch-name fold-body">视频和 GIF 共用这一档：这一档是翻开贺卡后内页的总时长（其中前 2 秒是左页的开场动画，之后是缓慢旋转的圣诞树），总时长还要再加 2 秒封面生成和 1 秒翻页打开。时长越长，视频越能听完一整段完整的铃声高潮；选好后点上面「保存视频」或「保存 GIF」都按这个时长录。</span>
       </div>
       <div class="bell-row">
-        <label for="introSelect">视频开场（2 秒，视频和 GIF 共用）</label>
+        <label for="introSelect">内页开场（贺卡左页先播 2 秒，视频和 GIF 共用）</label>
         <select id="introSelect" aria-label="选择视频和 GIF 的开场动画">
           <option value="santa" selected>圣诞老人雪橇（默认）</option>
           <option value="star">飞星画树</option>
@@ -1356,11 +1356,11 @@
         </select>
         <button type="button" class="preview-intro-btn" id="introPreviewBtn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span id="introPreviewLabel">预览开场</span></button>
         <button type="button" class="fold-toggle" aria-expanded="false"><span class="fold-label">查看说明</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-        <span class="swatch-name fold-body">点「预览开场」可以先在上方圣诞树舞台上把这 2 秒看一遍（带铃声），满意再录。选好再点上面「保存视频」或「保存 GIF」：前 2 秒播这个开场，七种都是同一片夜空、同一种手绘画风，开场里的星星、雪花、烟花最后都会变成圣诞树的一部分（树顶星、树灯、树轮廓），画面再顺着光渐变到贺卡封面——封面停留 2 秒后翻页打开，露出左页的圣诞树和右页的祝福，全程不硬切；视频里开场同样有铃声。</span>
+        <span class="swatch-name fold-body">点「预览开场」可以先在上方圣诞树舞台上把这 2 秒看一遍（带铃声），满意再录。录制时这段开场不在视频最前面，而是播在贺卡打开后的左页——就是圣诞树的位置：先播这 2 秒开场（七种都是同一片夜空、同一种手绘画风），开场里的星星、雪花、烟花最后都会变成圣诞树的一部分，画面顺着光渐变出你装饰的那棵树，之后左页就是缓慢旋转的圣诞树，右页一直是手写体祝福。视频最前面则是按所选封面生成的封面动画；视频里铃声从第一秒就响、全程都有。</span>
       </div>
       <button type="button" class="fold-toggle" aria-expanded="false"><span class="fold-label">查看说明</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-      <p class="gif-note fold-body">写好名字和祝福后点「保存 GIF 到相册」：GIF 和视频是同规格、同流程——横屏 1280×720，时长用下面同一档选择（6 / 8 / 10 秒，这一档是内页展示时长），总时长是所选时长再加 2 秒开场、2 秒封面和约 1 秒翻页：先是你在下面「视频开场」里选的开场（默认圣诞老人雪橇：圣诞老人坐着麋鹿拉的雪橇从天上飞过、往下丢出礼物，礼物盒打开时金光散开；也可以换飞星画树、雪花汇聚成树、雪花球拉远、铃铛倒数、霜窗擦开、烟花绽放），开场里的元素最后都会变成圣诞树的一部分，画面顺着光渐变到贺卡封面（就是你在上方选的那款封面）；封面停留 2 秒后翻页打开内页：左页是你装饰的圣诞树（会慢慢转，全部挂件都在），右页是手写体的名字和祝福。和视频里录到的内容一样，只是 GIF 没有声音。帧率取每秒 5 帧、画面用了差分压缩，文件大小控制在微信能正常发送的范围内。生成就在手机本地完成，录的时候请等它录完，不要切走页面。生成后点下载按钮保存，或长按动图选「保存到相册」。要是动图生成失败，就点「保存图片到相册」，保存当前这棵树的静态图片（同样是横屏），一样带名字和祝福。</p>
-      <p class="gif-note fold-body">想要带声音的，先在上面选好内页时长（6 / 8 / 10 秒），再点「保存视频（带铃声）」：视频总时长是你选的时长再加 2 秒开场、2 秒封面和约 1 秒翻页——先是 2 秒开场动画，就是你在下面「视频开场」里选的那种（默认圣诞老人雪橇，也可以换飞星画树、雪花汇聚成树、雪花球拉远、铃铛倒数、霜窗擦开、烟花绽放），开场里的元素最后都会变成圣诞树的一部分，画面顺着光渐变到贺卡封面（就是你在上方选的那款封面，不硬切）；封面停留 2 秒后翻页打开内页：左页是你装饰的圣诞树（会慢慢转），右页是手写体的名字和祝福，内页展示时长就是你选的那一档。画面和 GIF 一样是 1280×720 横屏。声音是上面选好的铃声高潮段，从开场第一秒就响、四层伴奏一起录进去，循环铺满全程，视频在相册或微信里循环播放时铃声也跟着循环。录制就在手机本地完成，点开始后请等它录完，不要切走页面。生成后点下载按钮保存；iPhone 上下载只会存到「文件」，想直接存进相册就点视频下方的「分享保存到相册」，在分享面板里选「存储视频」即可，不用再经过微信或 QQ 中转；如果你的浏览器不支持网页录视频，会提示你改用 GIF。</p>
+      <p class="gif-note fold-body">写好名字和祝福后点「保存 GIF 到相册」：GIF 和视频是同规格、同流程——横屏 1280×720，时长用下面同一档选择（6 / 8 / 10 秒，这一档是内页总时长），总时长是所选时长再加 2 秒封面生成和 1 秒翻页：先按你在上方选的那款贺卡封面播一段生成动画（五款封面各一套：雪夜小屋是金色粒子汇聚成画、雪夜麋鹿是星光点亮后光圈扩散、壁炉暖夜是在升起的火光里显形、雪人小镇是像积雪一样从下往上堆起、星空松林是满天星光逐一点亮，2 秒从无到有生成出完整封面），接着封面旋转翻开、露出内页；内页右页是手写体的名字和祝福，左页先播你在下面「内页开场」里选的开场（2 秒，默认圣诞老人雪橇，也可以换飞星画树、雪花汇聚成树、雪花球拉远、铃铛倒数、霜窗擦开、烟花绽放），开场里的元素顺着光变成圣诞树的一部分，然后就是你装饰的那棵树缓慢旋转（全部挂件都在）。和视频里录到的内容一样，只是 GIF 没有声音。帧率取每秒 5 帧、画面用了差分压缩，文件大小控制在微信能正常发送的范围内。生成就在手机本地完成，录的时候请等它录完，不要切走页面。生成后点下载按钮保存，或长按动图选「保存到相册」。要是动图生成失败，就点「保存图片到相册」，保存当前这棵树的静态图片（同样是横屏），一样带名字和祝福。</p>
+      <p class="gif-note fold-body">想要带声音的，先在上面选好内页时长（6 / 8 / 10 秒），再点「保存视频（带铃声）」：视频总时长是你选的时长再加 2 秒封面生成和 1 秒翻页——先按所选封面播 2 秒生成动画（五款封面各一套，从无到有生成出完整封面），封面旋转翻开后是内页：右页是手写体的名字和祝福，左页先播 2 秒所选开场、再顺着光衔接出你装饰的圣诞树缓慢旋转，内页总时长就是你选的那一档。画面和 GIF 一样是 1280×720 横屏。声音是上面选好的铃声高潮段，从封面生成第一秒就响、四层伴奏一起录进去，循环铺满全程，视频在相册或微信里循环播放时铃声也跟着循环。录制就在手机本地完成，点开始后请等它录完，不要切走页面。生成后点下载按钮保存；iPhone 上下载只会存到「文件」，想直接存进相册就点视频下方的「分享保存到相册」，在分享面板里选「存储视频」即可，不用再经过微信或 QQ 中转；如果你的浏览器不支持网页录视频，会提示你改用 GIF。</p>
       <div class="gif-result" id="gifResult" hidden>
         <img id="gifPreview" alt="带名字和祝福的圣诞树动图预览" />
         <p class="gif-tip" id="gifTip">你的圣诞树 GIF 生成好了：点下面按钮下载，或长按上面的动图保存到手机相册。</p>
@@ -2131,7 +2131,7 @@
           var ptt = (now - introPreviewStart) / 1000;
           if (ptt >= INTRO_SEC){
             endIntroPreview();
-            copyStatus.textContent = '预览结束。选好开场就可以点「保存视频」或「保存 GIF」，录出来就是这个开头。';
+            copyStatus.textContent = '预览结束。选好开场就可以点「保存视频」或「保存 GIF」，录出来时这段开场会播在贺卡左页、圣诞树出现之前。';
           } else {
             if (!introPreviewCanvas){
               introPreviewCanvas = document.createElement('canvas');
@@ -2726,16 +2726,22 @@
       }
       function drawGifFrame(octx){ drawCardFrame(octx, GIF_W, GIF_H); }
 
-      /* ============ 录制流程（GIF / 视频共用）：开场 → 封面 → 翻页 → 内页 ============
-         总时长 = 2 秒开场 + 2 秒封面停留 + 1.2 秒翻页 + 所选时长（这一档现在是内页展示时长）。
-         衔接全靠渐变和翻页、没有硬切：开场结尾的淡入目标改成封面画面（introTargetFn），
-         封面停留 2 秒后整页绕竖轴翻过去，背面就是内页；内页左页的树截的是舞台实时画面，
-         树本身一直在旋转，纵深感跟着带进录制里。静态图仍用上面的 drawCardFrame，不走这套。 */
-      var REC_COVER_SEC = 2;
-      var REC_FLIP_SEC = 1.2;
-      function recBaseSec(){ return INTRO_SEC + REC_COVER_SEC + REC_FLIP_SEC; }
-      /* 开场淡入目标：平时为 null（淡入圣诞树画面，和以前一样）；录制时由 drawRecordFrame 临时换成封面 */
+      /* ============ 录制流程（GIF / 视频共用）：生成封面 → 翻页打开 → 内页 ============
+         总时长 = 2 秒封面生成 + 1 秒翻页 + 所选时长（这一档是内页总时长）。
+         第一段按当前选中的封面播一段「从无到有生成封面」的动画（5 款封面各一套，
+         见 drawCoverGenFrame），结束时封面完整呈现；第二段整页绕竖轴旋转翻开，背面就是内页；
+         第三段内页：右页祝福语一直在，左页先播所选的 2 秒开场（和以前同一套 drawIntroFrame，
+         只是在左页的位置播），开场结尾顺着光渐变到舞台上的树，之后就是缓慢旋转的圣诞树。
+         三段之间全靠渐变和翻页衔接、没有硬切。静态图仍用上面的 drawCardFrame，不走这套。 */
+      var COVER_GEN_SEC = 2;
+      var REC_FLIP_SEC = 1;
+      function recBaseSec(){ return COVER_GEN_SEC + REC_FLIP_SEC; }
+      /* 开场淡入目标：平时为 null（淡入圣诞树画面，和以前一样）；
+         录制内页左页播开场时临时换成「左页里的树画面」，让开场结尾直接渐变到树 */
       var introTargetFn = null;
+      /* 当前选中的封面序号（0–4），换封面时在下方封面选择处同步更新，封面生成动画按它选一套 */
+      var currentCoverIdx = 0;
+      function currentCoverName(){ return COVER_NAMES[currentCoverIdx] || COVER_NAMES[0]; }
 
       /* 贺卡封面画面（录制用）：和页面封面同款——深绿卡面 + 竖版封面图 + 金框 + 烫金光泽缓缓扫过 */
       function drawCoverScene(octx, FW, FH, ct){
@@ -2766,7 +2772,7 @@
         octx.rect(px, py, pw, ph);
         octx.clip();
         /* 烫金光泽：一条斜光在停留的 2 秒里缓缓扫过封面 */
-        var sweep = -0.3 + 1.6 * Math.min(Math.max(ct, 0) / REC_COVER_SEC, 1);
+        var sweep = -0.3 + 1.6 * Math.min(Math.max(ct, 0) / COVER_GEN_SEC, 1);
         var gx = px + sweep * pw;
         var fg = octx.createLinearGradient(gx - pw * 0.45, py, gx + pw * 0.45, py + ph);
         fg.addColorStop(0, 'rgba(255,225,150,0)');
@@ -2799,8 +2805,174 @@
         octx.strokeRect(px + 9 * ts, py + 9 * ts, pw - 18 * ts, ph - 18 * ts);
       }
 
-      /* 内页画面（录制用）：摊开的两页——左页是舞台上的树（三层画布按原位合成截取，树一直在转），
-         右页是米白纸面 + 手写体祝福（名字一行、祝福首行缩进两字符、落款右对齐） */
+      /* 封面在录制画面里的落点（和 drawCoverScene 完全一致）：竖版封面居中 */
+      function coverRect(FW, FH){
+        var ph = FH * 0.86, pw = ph / 2;
+        return { x: (FW - pw) / 2, y: (FH - ph) / 2, w: pw, h: ph };
+      }
+      var recGenCanvas = null;
+      /* 第一段：生成贺卡封面（约 2 秒）——按当前选中的封面各播一套「从无到有」的生成动画：
+         雪夜小屋 = 金色粒子从四周汇聚成画；雪夜麋鹿 = 星光逐一点亮、光圈扩散点亮封面；
+         壁炉暖夜 = 封面在升起的火光里显形；雪人小镇 = 封面像积雪一样从下往上堆起；
+         星空松林 = 满天星光逐一点亮、流星划过后封面浮现。
+         做法统一：完整封面先画到离屏画布，再按款式用透明度 / 裁切把封面「生成」到主画面上，
+         最后叠上这一款的生成粒子；结束帧和完整封面一模一样，下一段翻页直接接着用、不跳帧。
+         只在录制里出现，平时打开页面仍是直接显示封面。 */
+      function drawCoverGenFrame(octx, FW, FH, ct){
+        if (!recGenCanvas) recGenCanvas = document.createElement('canvas');
+        if (recGenCanvas.width !== FW || recGenCanvas.height !== FH){ recGenCanvas.width = FW; recGenCanvas.height = FH; }
+        drawCoverScene(recGenCanvas.getContext('2d'), FW, FH, ct);
+        var bg = octx.createRadialGradient(FW * 0.5, FH * 0.28, 60, FW * 0.5, FH * 0.28, FW * 0.75);
+        bg.addColorStop(0, '#1a4030');
+        bg.addColorStop(0.55, '#0c271c');
+        bg.addColorStop(1, '#06150f');
+        octx.fillStyle = bg;
+        octx.fillRect(0, 0, FW, FH);
+        var R = coverRect(FW, FH);
+        var p = Math.max(0, Math.min(ct / COVER_GEN_SEC, 1));
+        var pe = easeOutCubic(p);
+        var idx = currentCoverIdx;
+        var cx = R.x + R.w / 2, cy = R.y + R.h / 2;
+        var maxR = Math.sqrt(R.w * R.w + R.h * R.h) / 2;
+        octx.save();
+        if (idx === 1){
+          /* 光圈扩散点亮：以封面中心为圆心，裁出越来越大的圆 */
+          octx.beginPath();
+          octx.arc(cx, cy, Math.max(0.1, pe * maxR), 0, 6.2832);
+          octx.clip();
+          octx.drawImage(recGenCanvas, 0, 0);
+        } else if (idx === 3){
+          /* 积雪堆起：从封面底部往上显现 */
+          octx.beginPath();
+          octx.rect(R.x - 4, R.y + R.h * (1 - pe), R.w + 8, R.h * pe + 4);
+          octx.clip();
+          octx.drawImage(recGenCanvas, 0, 0);
+        } else if (idx === 2){
+          /* 火光显形：透明度渐显 */
+          octx.globalAlpha = pe;
+          octx.drawImage(recGenCanvas, 0, 0);
+        } else if (idx === 4){
+          /* 星光浮现：透明度渐显 + 轻微由大到小落位 */
+          var sc4 = 1.05 - 0.05 * pe;
+          octx.globalAlpha = pe;
+          octx.translate(cx, cy); octx.scale(sc4, sc4); octx.translate(-cx, -cy);
+          octx.drawImage(recGenCanvas, 0, 0);
+        } else {
+          /* 粒子汇聚成画：透明度渐显 + 轻微由小到大落位 */
+          var sc0 = 0.94 + 0.06 * pe;
+          octx.globalAlpha = pe;
+          octx.translate(cx, cy); octx.scale(sc0, sc0); octx.translate(-cx, -cy);
+          octx.drawImage(recGenCanvas, 0, 0);
+        }
+        octx.restore();
+        /* 生成粒子层（位置由 introRand 定，同序号永远同位置、逐帧不抖） */
+        var fade = Math.sin(Math.min(p * 1.15, 1) * Math.PI);
+        if (idx === 0){
+          for (var i = 0; i < 70; i++){
+            var sx = introRand(i * 4 + 1) * FW, sy = introRand(i * 4 + 2) * FH;
+            var tx = R.x + introRand(i * 4 + 3) * R.w, ty = R.y + introRand(i * 4 + 4) * R.h;
+            var kk = easeOutCubic(Math.max(0, Math.min(p * 1.25 - introRand(i * 7 + 1) * 0.2, 1)));
+            glowDot(octx, sx + (tx - sx) * kk, sy + (ty - sy) * kk, 2.6, i % 3 ? '#ffd34d' : '#ffe9ad', 0.85 * fade);
+          }
+        } else if (idx === 1 || idx === 4){
+          for (var j = 0; j < 56; j++){
+            var jx = introRand(j * 3 + 1) * FW, jy = introRand(j * 3 + 2) * FH * 0.9;
+            if (p * 1.2 < introRand(j * 3 + 3)) continue;
+            var tw = 0.55 + 0.45 * Math.sin(ct * 6 + j * 1.7);
+            glowDot(octx, jx, jy, 2.2, '#fff3c4', (idx === 1 ? 0.5 : 0.8) * tw);
+          }
+          if (idx === 4 && p > 0.25 && p < 0.8){
+            var mk = (p - 0.25) / 0.55;
+            var mx = FW * (0.12 + 0.5 * mk), my = FH * (0.1 + 0.22 * mk);
+            octx.save();
+            octx.strokeStyle = 'rgba(255,243,196,' + (0.8 * Math.sin(mk * Math.PI)) + ')';
+            octx.lineWidth = 2.5; octx.lineCap = 'round';
+            octx.beginPath(); octx.moveTo(mx, my); octx.lineTo(mx - 54, my - 24); octx.stroke();
+            octx.restore();
+            glowDot(octx, mx, my, 3.2, '#fff3c4', 0.9);
+          }
+          if (idx === 1 && p < 0.95){
+            octx.save();
+            octx.strokeStyle = 'rgba(255,224,150,' + (0.55 * fade) + ')';
+            octx.lineWidth = 3;
+            octx.beginPath(); octx.arc(cx, cy, Math.max(0.1, pe * maxR), 0, 6.2832); octx.stroke();
+            octx.restore();
+          }
+        } else if (idx === 2){
+          var wg = octx.createRadialGradient(FW / 2, FH * 1.02, 40, FW / 2, FH * 1.02, FW * 0.62);
+          wg.addColorStop(0, 'rgba(255,140,50,' + (0.34 * (1 - p * 0.55)) + ')');
+          wg.addColorStop(1, 'rgba(255,140,50,0)');
+          octx.fillStyle = wg;
+          octx.fillRect(0, 0, FW, FH);
+          for (var e = 0; e < 42; e++){
+            var ex = introRand(e * 3 + 1) * FW;
+            var ey = FH - ((ct * (60 + introRand(e * 3 + 2) * 90) + introRand(e * 3 + 3) * FH) % (FH * 0.85));
+            glowDot(octx, ex + Math.sin(ct * 2 + e) * 6, ey, 2.3, e % 2 ? '#ffb35c' : '#ff8a3d', 0.75 * (1 - p * 0.35));
+          }
+        } else if (idx === 3){
+          octx.fillStyle = '#ffffff';
+          for (var s2 = 0; s2 < 60; s2++){
+            var fx = introRand(s2 * 3 + 1) * FW;
+            var fy = (introRand(s2 * 3 + 2) * FH + ct * (46 + introRand(s2 * 3 + 3) * 60)) % FH;
+            octx.globalAlpha = 0.35 + introRand(s2 * 5 + 1) * 0.45;
+            octx.beginPath(); octx.arc(fx + Math.sin(ct * 1.6 + s2) * 8, fy, 1.6 + introRand(s2 * 5 + 2) * 1.8, 0, 6.2832); octx.fill();
+          }
+          octx.globalAlpha = 1;
+          /* 封面下沿一道积雪线，跟着显现高度往上走 */
+          octx.save();
+          octx.fillStyle = 'rgba(240,248,255,.9)';
+          octx.fillRect(R.x - 4, R.y + R.h * (1 - pe) - 2, R.w + 8, 3.5);
+          octx.restore();
+        }
+      }
+
+      var recIntroCanvas = null, recIntroCtx = null;
+      /* 把舞台上的树（三层画布按原位合成）等比 cover 裁切画进任意矩形，树顶挂件按它在舞台上的
+         真实位置补画；内页左页和开场结尾的淡入目标共用这一套，落点换了、画法不变 */
+      function drawTreeIntoRect(octx, rx, ry, rw, rh){
+        var cw = canvas.width, ch = canvas.height;
+        if (!cw || !ch) return;
+        var s = Math.max(rw / cw, rh / ch);
+        var dw = cw * s, dh = ch * s;
+        var dx = rx + (rw - dw) / 2, dy = ry + (rh - dh) / 2;
+        octx.save();
+        octx.beginPath();
+        octx.rect(rx, ry, rw, rh);
+        octx.clip();
+        try {
+          octx.drawImage(canvasBack, dx, dy, dw, dh);
+          octx.drawImage(canvas, dx, dy, dw, dh);
+          octx.drawImage(canvasFront, dx, dy, dw, dh);
+        } catch (e) {}
+        octx.restore();
+        /* 树顶挂件是舞台上的 HTML 按钮、画布里没有，按它在舞台上的真实位置补画（算法同 drawCardFrame） */
+        var topBtn = document.getElementById('starBtn');
+        var topSvg = document.querySelector('#starBtn svg');
+        if (!topBtn || !topSvg) return;
+        var cRect = canvas.getBoundingClientRect();
+        var bRect = topBtn.getBoundingClientRect();
+        if (!cRect.width || !cRect.height || !bRect.width) return;
+        var svgCssW = parseFloat(getComputedStyle(topSvg).width) || 46;
+        var devX = (bRect.left + bRect.width / 2 - cRect.left) / cRect.width * cw;
+        var devY = (bRect.top + bRect.height / 2 - cRect.top) / cRect.height * ch;
+        var dstCx = dx + devX * s;
+        var dstCy = dy + devY * s;
+        var dstW = svgCssW / cRect.width * cw * s;
+        if (!(dstW > 0)) return;
+        var phs = (performance.now() % 2200) / 2200;
+        var pulse = 0.5 - 0.5 * Math.cos(phs * 6.2832);
+        octx.save();
+        octx.translate(dstCx, dstCy);
+        octx.rotate(0.0698 * pulse);
+        octx.shadowColor = SHAPE_GLOW[topperKey] || 'rgba(255,183,49,.85)';
+        octx.shadowBlur = 16;
+        paintShape(octx, topperKey, dstW * 0.5 * (1 + 0.14 * pulse));
+        octx.restore();
+      }
+
+      /* 内页画面（录制用）：摊开的两页——右页是米白纸面 + 手写体祝福（名字一行、祝福首行缩进两字符、
+         落款右对齐）；左页先播所选开场（t 是内页时间，前约 2 秒），开场结尾顺着光渐变到
+         舞台上的树（三层画布按原位合成截取，树一直在转），之后一直是旋转的树 */
       function drawSpreadFrame(octx, FW, FH, t){
         var ts = FW / 1280;
         var grad = octx.createLinearGradient(0, 0, FW, 0);
@@ -2819,47 +2991,32 @@
         pg.addColorStop(1, '#efe2c6');
         octx.fillStyle = pg;
         octx.fillRect(spine, by, bw / 2, bh);
-        /* 左页：舞台三层画布合成后铺满左页（等比 cover 裁切），就是用户正在装饰的这棵树 */
+        /* 左页：内页前约 2 秒先在左页的位置播所选开场（画到与左页同尺寸的离屏画布再贴进来，
+           开场结尾的淡入目标换成左页里的树画面，渐变完正好接上旋转的树，没有硬切）；
+           2 秒后左页就是用户正在装饰的这棵树 */
         (function(){
-          var cw = canvas.width, ch = canvas.height;
-          if (!cw || !ch) return;
           var pw2 = bw / 2, ph2 = bh;
-          var s = Math.max(pw2 / cw, ph2 / ch);
-          var dw = cw * s, dh = ch * s;
-          var dx = bx + (pw2 - dw) / 2, dy = by + (ph2 - dh) / 2;
-          octx.save();
-          octx.beginPath();
-          octx.rect(bx, by, pw2, ph2);
-          octx.clip();
-          try {
-            octx.drawImage(canvasBack, dx, dy, dw, dh);
-            octx.drawImage(canvas, dx, dy, dw, dh);
-            octx.drawImage(canvasFront, dx, dy, dw, dh);
-          } catch (e) {}
-          octx.restore();
-          /* 树顶挂件是舞台上的 HTML 按钮、画布里没有，按它在舞台上的真实位置补画（算法同 drawCardFrame，落点换成左页） */
-          var topBtn = document.getElementById('starBtn');
-          var topSvg = document.querySelector('#starBtn svg');
-          if (!topBtn || !topSvg) return;
-          var cRect = canvas.getBoundingClientRect();
-          var bRect = topBtn.getBoundingClientRect();
-          if (!cRect.width || !cRect.height || !bRect.width) return;
-          var svgCssW = parseFloat(getComputedStyle(topSvg).width) || 46;
-          var devX = (bRect.left + bRect.width / 2 - cRect.left) / cRect.width * cw;
-          var devY = (bRect.top + bRect.height / 2 - cRect.top) / cRect.height * ch;
-          var dstCx = dx + devX * s;
-          var dstCy = dy + devY * s;
-          var dstW = svgCssW / cRect.width * cw * s;
-          if (!(dstW > 0)) return;
-          var phs = (performance.now() % 2200) / 2200;
-          var pulse = 0.5 - 0.5 * Math.cos(phs * 6.2832);
-          octx.save();
-          octx.translate(dstCx, dstCy);
-          octx.rotate(0.0698 * pulse);
-          octx.shadowColor = SHAPE_GLOW[topperKey] || 'rgba(255,183,49,.85)';
-          octx.shadowBlur = 16;
-          paintShape(octx, topperKey, dstW * 0.5 * (1 + 0.14 * pulse));
-          octx.restore();
+          if (t < INTRO_SEC){
+            if (!recIntroCanvas){
+              recIntroCanvas = document.createElement('canvas');
+              recIntroCtx = recIntroCanvas.getContext('2d');
+            }
+            var iw = Math.max(2, Math.round(pw2)), ih = Math.max(2, Math.round(ph2));
+            if (recIntroCanvas.width !== iw || recIntroCanvas.height !== ih){
+              recIntroCanvas.width = iw; recIntroCanvas.height = ih;
+            }
+            introTargetFn = function(c, w, h){ drawTreeIntoRect(c, 0, 0, w, h); };
+            drawIntroFrame(recIntroCtx, iw, ih, t);
+            introTargetFn = null;
+            octx.save();
+            octx.beginPath();
+            octx.rect(bx, by, pw2, ph2);
+            octx.clip();
+            octx.drawImage(recIntroCanvas, bx, by, pw2, ph2);
+            octx.restore();
+          } else {
+            drawTreeIntoRect(octx, bx, by, pw2, ph2);
+          }
         })();
         /* 书脊阴影 */
         var shg = octx.createLinearGradient(spine - 26 * ts, 0, spine + 26 * ts, 0);
@@ -2929,15 +3086,15 @@
           recOffA.width = FW; recOffA.height = FH;
           recOffB.width = FW; recOffB.height = FH;
         }
-        drawCoverScene(recOffA.getContext('2d'), FW, FH, REC_COVER_SEC);
-        drawSpreadFrame(recOffB.getContext('2d'), FW, FH, t);
+        drawCoverScene(recOffA.getContext('2d'), FW, FH, COVER_GEN_SEC);
+        drawSpreadFrame(recOffB.getContext('2d'), FW, FH, 0);
         var grad = octx.createLinearGradient(0, 0, FW, 0);
         grad.addColorStop(0, '#04070c');
         grad.addColorStop(0.55, '#08131f');
         grad.addColorStop(1, '#071510');
         octx.fillStyle = grad;
         octx.fillRect(0, 0, FW, FH);
-        var k = Math.min(Math.max((t - (INTRO_SEC + REC_COVER_SEC)) / REC_FLIP_SEC, 0), 1);
+        var k = Math.min(Math.max((t - COVER_GEN_SEC) / REC_FLIP_SEC, 0), 1);
         var theta = easeInOutQuad(k) * Math.PI;
         var img = k < 0.5 ? recOffA : recOffB;
         var sx = Math.max(Math.abs(Math.cos(theta)), 0.004);
@@ -2951,19 +3108,14 @@
         octx.restore();
       }
 
-      /* 录制总调度：按时间把四段接起来（t = 从录制开始的秒数） */
+      /* 录制总调度：按时间把三段接起来（t = 从录制开始的秒数） */
       function drawRecordFrame(octx, FW, FH, t){
-        if (t < INTRO_SEC){
-          /* 开场结尾原本淡入圣诞树画面，录制时临时改成淡入贺卡封面，衔接不断 */
-          introTargetFn = function(c, w, h){ drawCoverScene(c, w, h, 0); };
-          drawIntroFrame(octx, FW, FH, t);
-          introTargetFn = null;
-        } else if (t < INTRO_SEC + REC_COVER_SEC){
-          drawCoverScene(octx, FW, FH, t - INTRO_SEC);
-        } else if (t < INTRO_SEC + REC_COVER_SEC + REC_FLIP_SEC){
+        if (t < COVER_GEN_SEC){
+          drawCoverGenFrame(octx, FW, FH, t);
+        } else if (t < COVER_GEN_SEC + REC_FLIP_SEC){
           drawFlipFrame(octx, FW, FH, t);
         } else {
-          drawSpreadFrame(octx, FW, FH, t);
+          drawSpreadFrame(octx, FW, FH, t - COVER_GEN_SEC - REC_FLIP_SEC);
         }
       }
 
@@ -3133,9 +3285,9 @@
         var octx = off.getContext('2d');
         var framesIdx = [];
         /* 和视频完全同规格：横屏 1280×720，走同一套录制流程（drawRecordFrame）——
-           2 秒开场（当前选中的那种，开场元素变成树的一部分后渐变到贺卡封面）+ 2 秒封面停留
-           + 1.2 秒翻页 + 所选时长（6 / 8 / 10 秒）的内页展示（左页圣诞树、右页手写体祝福），
-           只是 GIF 没有声音。
+           2 秒封面生成（按当前选中的封面播对应的生成动画）+ 1 秒翻页
+           + 所选时长（6 / 8 / 10 秒）的内页（左页先播 2 秒所选开场、再衔接旋转的圣诞树，
+           右页手写体祝福），只是 GIF 没有声音。
            帧率取 5 帧/秒（每帧 0.2 秒）：帧率再高，帧数和文件体积都会明显变大；
            再配合差分帧（只存和上一帧不同的像素），整段 GIF 也能压在微信可正常发送的大小内 */
         var STEP = 200;
@@ -3143,7 +3295,7 @@
         var TOTAL = Math.round(totalSec * 1000 / STEP);
         var idx = 0;
         var prevIdx = null;
-        copyStatus.textContent = '正在录制 ' + totalSec + ' 秒 GIF（2 秒「' + introName() + '」开场 + 2 秒封面 + 翻页 + ' + videoDurSec + ' 秒内页）…别切走页面。';
+        copyStatus.textContent = '正在录制 ' + totalSec + ' 秒 GIF（2 秒生成「' + currentCoverName() + '」封面 + 1 秒翻页 + ' + videoDurSec + ' 秒内页，左页先播「' + introName() + '」开场）…别切走页面。';
         function fail(e){
           gifBtn.disabled = false;
           pngBtn.disabled = false;
@@ -3186,7 +3338,7 @@
               gifDownload.href = gifObjectUrl;
               gifResult.hidden = false;
               var mb = (blob.size / 1048576).toFixed(1);
-              if (gifTip) gifTip.textContent = '你的 ' + totalSec + ' 秒 GIF 生成好了（2 秒「' + introName() + '」开场 + 2 秒贺卡封面 + 翻页打开 + ' + videoDurSec + ' 秒内页：左页圣诞树、右页手写体祝福，1280×720 横屏，约 ' + mb + ' MB）：点下面按钮下载，或长按上面的动图保存到手机相册，发到微信里就能动起来。';
+              if (gifTip) gifTip.textContent = '你的 ' + totalSec + ' 秒 GIF 生成好了（2 秒生成「' + currentCoverName() + '」封面 + 翻页打开 + ' + videoDurSec + ' 秒内页：左页先播「' + introName() + '」开场再衔接旋转的圣诞树、右页手写体祝福，1280×720 横屏，约 ' + mb + ' MB）：点下面按钮下载，或长按上面的动图保存到手机相册，发到微信里就能动起来。';
               copyStatus.textContent = '生成好了，下载或长按动图就能存到相册。';
               gifResult.scrollIntoView({ behavior: 'smooth', block: 'center' });
             }, fail);
@@ -3781,7 +3933,7 @@
           }
         }
         /* 过渡：1.55–2.0 秒，圣诞树祝福画面顺着光渐渐淡入盖上来，两段无缝衔接；
-           录制时 introTargetFn 会把这个淡入目标换成贺卡封面（见 drawRecordFrame） */
+           录制时 introTargetFn 会把这个淡入目标换成内页左页里的树画面（见 drawRecordFrame） */
         if (tt > 1.55){
           var pr = Math.min((tt - 1.55) / 0.45, 1);
           pr = pr * pr * (3 - 2 * pr);
@@ -4009,7 +4161,7 @@
         octx.restore();
       }
       /* 收尾衔接：从 t0 起把圣诞树祝福画面顺着一层暖光渐渐淡入盖上来，和雪橇开场同一手法；
-         录制时 introTargetFn 会把淡入目标换成贺卡封面（见 drawRecordFrame），页面预览不受影响 */
+         录制时 introTargetFn 会把淡入目标换成内页左页里的树画面（见 drawRecordFrame），页面预览不受影响 */
       function introCrossfade(octx, FW, FH, tt, t0){
         if (tt <= t0) return;
         var pr = Math.min((tt - t0) / (2 - t0), 1);
@@ -4460,7 +4612,7 @@
           videoBtn.disabled = true; gifBtn.disabled = true; pngBtn.disabled = true;
           videoResult.hidden = true;
           var totalSec = videoDurSec + recBaseSec();
-          copyStatus.textContent = '正在录制 ' + totalSec + ' 秒视频（2 秒「' + introName() + '」开场 + 2 秒封面 + 翻页 + ' + videoDurSec + ' 秒内页）…别切走页面，铃声正在录进去。';
+          copyStatus.textContent = '正在录制 ' + totalSec + ' 秒视频（2 秒生成「' + currentCoverName() + '」封面 + 1 秒翻页 + ' + videoDurSec + ' 秒内页，左页先播「' + introName() + '」开场）…别切走页面，铃声正在录进去。';
 
           var vcanvas = document.createElement('canvas');
           vcanvas.width = VID_W; vcanvas.height = VID_H;
@@ -4510,8 +4662,8 @@
             videoDownload.setAttribute('download', lastVideoName);
             if (videoShareStatus) videoShareStatus.textContent = '';
             videoTip.textContent = isMp4
-              ? '你的 ' + (videoDurSec + recBaseSec()) + ' 秒视频生成好了（2 秒「' + introName() + '」开场 + 2 秒贺卡封面 + 翻页打开 + ' + videoDurSec + ' 秒内页：左页圣诞树、右页手写体祝福，带铃声、高潮段循环）：点下面按钮下载，或点旁边的「分享保存到相册」；iPhone 在分享面板里选「存储视频」就能直接存到相册，发到微信里点开就能听见铃声。'
-              : '你的 ' + (videoDurSec + recBaseSec()) + ' 秒视频生成好了（2 秒「' + introName() + '」开场 + 2 秒贺卡封面 + 翻页打开 + ' + videoDurSec + ' 秒内页：左页圣诞树、右页手写体祝福，带铃声、高潮段循环）：当前浏览器录的是 WebM 格式，点下面按钮下载；发微信前如果打不开，建议用手机自带浏览器打开本页再录一次，会生成 MP4。';
+              ? '你的 ' + (videoDurSec + recBaseSec()) + ' 秒视频生成好了（2 秒生成「' + currentCoverName() + '」封面 + 翻页打开 + ' + videoDurSec + ' 秒内页：左页先播「' + introName() + '」开场再衔接旋转的圣诞树、右页手写体祝福，带铃声、高潮段循环）：点下面按钮下载，或点旁边的「分享保存到相册」；iPhone 在分享面板里选「存储视频」就能直接存到相册，发到微信里点开就能听见铃声。'
+              : '你的 ' + (videoDurSec + recBaseSec()) + ' 秒视频生成好了（2 秒生成「' + currentCoverName() + '」封面 + 翻页打开 + ' + videoDurSec + ' 秒内页：左页先播「' + introName() + '」开场再衔接旋转的圣诞树、右页手写体祝福，带铃声、高潮段循环）：当前浏览器录的是 WebM 格式，点下面按钮下载；发微信前如果打不开，建议用手机自带浏览器打开本页再录一次，会生成 MP4。';
             videoResult.hidden = false;
             copyStatus.textContent = '视频生成好了，下载就能存到相册。';
             videoResult.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -4608,6 +4760,7 @@
           var img = btn.querySelector('img');
           if (img && img.src) coverImg.src = img.src;
           coverImg.alt = '贺卡封面：' + COVER_NAMES[idx];
+          currentCoverIdx = idx;
           coverNameEl.textContent = COVER_NAMES[idx];
           coverThumbs.forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
         });
