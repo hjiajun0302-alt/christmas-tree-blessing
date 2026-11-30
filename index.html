@@ -1057,10 +1057,15 @@
       }
       body[data-cover-style="midnight"] .page-right::before{ border-color:rgba(130,145,200,.5); }
       body[data-cover-style="paper"] .page-left{
+        /* 剪纸封面的底是米白纸：内页左页同底，红剪纸树直接落在米纸上（和封面同一张纸） */
         background:
-          radial-gradient(rgba(233,196,118,.07) 1px, transparent 1.5px) 0 0 / 7px 7px,
-          linear-gradient(165deg, #5d1710 0%, #471009 62%, #380c06 100%);
+          radial-gradient(rgba(183,53,42,.05) 1px, transparent 1.5px) 0 0 / 7px 7px,
+          linear-gradient(165deg, #f8efdb 0%, #f3e7cd 62%, #ecdcc0 100%);
       }
+      body[data-cover-style="paper"] .page-left .stage-hint{ color:#977950; }
+      body[data-cover-style="paper"] .page-left .stage-hint b{ color:#b8352a; }
+      body[data-cover-style="paper"] .page-left .page-num{ color:rgba(183,53,42,.55); }
+      body[data-cover-style="paper"] .tree-shadow{ opacity:.4; }
       body[data-cover-style="paper"] .page-left::before{ border-color:rgba(233,196,118,.55); }
       body[data-cover-style="paper"] .page-right{
         background:
@@ -1069,10 +1074,15 @@
       }
       body[data-cover-style="paper"] .page-right::before{ border-color:rgba(183,53,42,.55); }
       body[data-cover-style="geo"] .page-left{
+        /* 扁平几何封面的底也是米白纸：内页左页同底，三层绿三角和大色圆直接落在米纸上 */
         background:
-          radial-gradient(rgba(140,240,200,.05) 1px, transparent 1.5px) 0 0 / 7px 7px,
-          linear-gradient(165deg, #0b2b2e 0%, #081f26 62%, #071418 100%);
+          radial-gradient(rgba(38,130,100,.05) 1px, transparent 1.5px) 0 0 / 7px 7px,
+          linear-gradient(165deg, #fbf8ec 0%, #f5f1e2 62%, #ece7d2 100%);
       }
+      body[data-cover-style="geo"] .page-left .stage-hint{ color:#7d8271; }
+      body[data-cover-style="geo"] .page-left .stage-hint b{ color:#2e7d5b; }
+      body[data-cover-style="geo"] .page-left .page-num{ color:rgba(38,130,100,.5); }
+      body[data-cover-style="geo"] .tree-shadow{ opacity:.35; }
       body[data-cover-style="geo"] .page-left::before{ border-color:rgba(110,220,180,.45); }
       body[data-cover-style="geo"] .page-right{
         background:
@@ -1846,7 +1856,11 @@
          flat 平涂纸点（剪纸）/ geo 几何色块（扁平几何）/ oil 柔光油彩点（复古油画）/ neon 霓虹光点 /
          crayon 蜡笔短笔触（蜡笔绘本）/ lamp 纸雕层叠点（纸雕灯影：平涂点 + 错位纸影 + 暖光边）；
          pal 非空时粒子改用这套固定配色（剪纸红金绿、几何撞色、午夜蓝星光、霓虹粉青），
-         为空时沿用主题色、只按 hueShift / satMul / lightAdd 微调色调 ============ */
+         为空时沿用主题色、只按 hueShift / satMul / lightAdd 微调色调。
+         注意：dot 只是配色 / 质感层；树的「画法与形态」由数组后面赋的 form 决定
+         （霓虹灯管树 / 红剪纸树 / 几何三角树 / 油画笔触树 / 蜡笔树 / 纸雕剪影树 /
+         插画树身 + 粒子 / 纯粒子），挂件、灯带、地面光、内页底色都按 form 走，
+         不是只换颜色——见 COVER_FORMS 与 frame 里的 drawFormTree ============ */
       var COVER_STYLES = [
         { key:'foil', dot:'glow', hueShift:0, satMul:1, lightAdd:0, glowMul:1, pal:null, bulbPal:null, lampPal:null, ornFilter:'',
           frameDark:'rgba(233,196,118,.40)', frameLight:'rgba(160,125,60,.50)', flakeDark:'rgba(233,196,118,.55)', flakeLight:'rgba(160,125,60,.62)', grainDark:'233,196,118', grainLight:'160,125,60',
@@ -1910,6 +1924,28 @@
           sky:['#070d1f','#101a33','#0a1226'], introTree:'#0d2f28', cardBg:['#070d1f','#101a33','#0a1226'], cardInk:'#f7ead0', titleCol:'#ffc46e' }
       ];
       function coverStyle(){ return COVER_STYLES[currentCoverIdx] || COVER_STYLES[0]; }
+      /* ============ 画风的「形」：上一轮联动只换了配色 / 光晕 / 滤镜，树的画法没变，
+         霓虹封面点开内页还是一棵粒子点树。这一轮给每款封面一份 form（树的画法与形态），
+         内页的树身、挂件、灯带、地面光都按 form 换画法（见 frame 里的 drawFormTree 与挂件分支）：
+         body = 插画树身打底 + 发光粒子（金烫 / 铜烫 / 银烫 / 星空松林四款插画封面，封面里的树
+         本来就是一棵有枝叶的树、亮的是树上的光）；particle = 纯粒子（粒子夜空，封面本身就是粒子树）；
+         neon = 霓虹灯管螺旋树 + 玻璃球挂件 + 雨夜城市底；paper = 红剪纸层叠树 + 剪纸挂件 + 米纸底；
+         geo = 三层扁平三角 + 大色圆挂件 + 米纸底；oil = 油画笔触树 + 烛光灯带；
+         crayon = 蜡笔层叠树 + 蜡笔圈圈挂件；lamp = 纸雕剪影树 + 背光 + 暖光镂空点。
+         ground = 地面光晕的 RGB（三款式的树脚下光色跟着封面走，不再一律金色） ============ */
+      var COVER_FORMS = { foil:'body', copper:'body', silver:'body', midnight:'body', grain:'particle',
+        neon:'neon', paper:'paper', geo:'geo', oil:'oil', crayon:'crayon', paperlamp:'lamp' };
+      var COVER_GROUNDS = { foil:'233,196,118', copper:'255,170,90', silver:'170,205,240', midnight:'140,160,255',
+        grain:'233,196,118', neon:'255,92,225', paper:'214,58,46', geo:'240,160,60', oil:'255,170,80',
+        crayon:'255,190,60', paperlamp:'255,180,90' };
+      for (var csi = 0; csi < COVER_STYLES.length; csi++){
+        var cst = COVER_STYLES[csi];
+        cst.form = COVER_FORMS[cst.key] || 'particle';
+        cst.ground = COVER_GROUNDS[cst.key] || '233,196,118';
+        /* 剪纸与几何两款封面的底就是米白纸：内页左页跟着换成米纸（录制读 leftBg、页面读 CSS，两处同色） */
+        if (cst.key === 'paper'){ cst.leftBg = '#f3e7cd'; cst.introTree = '#b3241a'; }
+        if (cst.key === 'geo'){ cst.leftBg = '#f5f1e2'; }
+      }
       /* 开场树灯的颜色：有固定配色的画风（银烫 / 午夜蓝 / 剪纸 / 几何 / 霓虹）用画风自己的灯色，其余沿用原来的彩灯 */
       function lampColor(lamp, i){
         var lp = coverStyle().lampPal;
@@ -2540,6 +2576,238 @@
         c.restore();
       }
 
+      /* 确定性伪随机：同一个 n 永远同一个值，纸面上的笔触 / 镂空 / 窗格逐帧不抖 */
+      function detRand(n){ var v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); }
+
+      /* 一层树的轮廓：尖顶 + 两侧斜边 + 波浪花边底（剪纸 / 蜡笔 / 纸雕 / 插画树身共用这一套层形，
+         换的是填充方式——平涂红纸、蜡笔笔触、深青纸影、插画深绿） */
+      function tierPath(c, cx, yT, yB, halfW, scallops, dip){
+        c.beginPath();
+        c.moveTo(cx, yT);
+        c.quadraticCurveTo(cx - halfW * 0.52, yT + (yB - yT) * 0.62, cx - halfW, yB);
+        var n = Math.max(2, scallops);
+        for (var i = 0; i < n; i++){
+          var x0 = cx - halfW + (2 * halfW) * (i / n);
+          var x1 = cx - halfW + (2 * halfW) * ((i + 1) / n);
+          c.quadraticCurveTo((x0 + x1) / 2, yB + dip * 1.7, x1, yB);
+        }
+        c.quadraticCurveTo(cx + halfW * 0.52, yT + (yB - yT) * 0.62, cx, yT);
+        c.closePath();
+      }
+
+      /* 霓虹款的底景：雨夜城市的楼影（后层）——深紫楼块、粉青黄的亮窗、两团霓虹光斑，
+         位置全由 detRand 定死，和封面那张雨夜霓虹城是同一个世界 */
+      function drawNeonCity(c, W, H, baseY){
+        c.save();
+        var spots = [[0.16, '#ff5ce1'], [0.84, '#54e0ff']];
+        for (var sp = 0; sp < spots.length; sp++){
+          var sg = c.createRadialGradient(W * spots[sp][0], H * 0.34, 6, W * spots[sp][0], H * 0.34, W * 0.30);
+          sg.addColorStop(0, spots[sp][1] === '#ff5ce1' ? 'rgba(255,92,225,.13)' : 'rgba(84,224,255,.13)');
+          sg.addColorStop(1, 'rgba(0,0,0,0)');
+          c.fillStyle = sg;
+          c.fillRect(0, 0, W, H);
+        }
+        var winCols = ['rgba(255,92,225,.55)', 'rgba(84,224,255,.55)', 'rgba(255,224,120,.5)', 'rgba(160,110,255,.5)'];
+        for (var bi2 = 0; bi2 < 12; bi2++){
+          var bw2 = W * (0.05 + detRand(bi2 * 7 + 1) * 0.055);
+          var bh2 = H * (0.10 + detRand(bi2 * 7 + 2) * 0.21);
+          var bx2 = (bi2 / 12) * W + detRand(bi2 * 7 + 3) * W * 0.018;
+          var by2 = baseY + H * 0.055 - bh2;
+          c.fillStyle = '#0b0620';
+          c.fillRect(bx2, by2, bw2, bh2 + H * 0.02);
+          for (var wn = 0; wn < 6; wn++){
+            if (detRand(bi2 * 31 + wn * 7) < 0.42) continue;
+            c.fillStyle = winCols[Math.floor(detRand(bi2 * 13 + wn * 3) * winCols.length) % winCols.length];
+            c.fillRect(bx2 + 2 + detRand(bi2 * 31 + wn * 7 + 1) * (bw2 - 5), by2 + 3 + detRand(bi2 * 41 + wn * 3) * (bh2 - 6), 2.2, 3);
+          }
+        }
+        c.restore();
+      }
+
+      /* ============ 封面同款树：按当前封面的 form 把树身画成封面里那棵树的画法与形态 ============
+         画在舞台主层（中层），录制 / 静态图截的都是舞台画布，自动跟着走；
+         整棵树绕树基有极轻的呼吸摆动（和粒子树的旋转是两种动法，平面画风不转圈） */
+      function drawFormTree(c, form, cx, topY, baseY, maxR, time, rot){
+        var treeH = baseY - topY;
+        var ti, yT, yB, hW;
+        c.save();
+        try { c.filter = 'none'; } catch (e) {}
+        c.translate(cx, baseY);
+        c.rotate(Math.sin(time * 0.6) * 0.01);
+        c.translate(-cx, -baseY);
+        if (form === 'neon'){
+          /* 霓虹灯管树：几条粉 / 青 / 紫灯管像封面里那样交缠着盘旋成树，另有两条灯管勾出树的轮廓边；
+             每条管三遍描：宽光晕、低透明粗管、白色管芯——是灯管，不是光点 */
+          var tubes = ['#ff5ce1', '#54e0ff', '#a06eff', '#ff5ce1', '#54e0ff'];
+          c.save();
+          c.lineCap = 'round';
+          c.lineJoin = 'round';
+          for (var si = 0; si < tubes.length; si++){
+            var col = tubes[si];
+            var flick = 0.9 + 0.1 * Math.sin(time * 23 + si * 2.1) * Math.sin(time * 3.7 + si);
+            c.beginPath();
+            for (var tp = 0; tp <= 40; tp++){
+              var tt2 = tp / 40;
+              var ang2 = tt2 * Math.PI * 2 * 3.1 + si * (Math.PI * 2 / tubes.length) + rot * 0.9;
+              var rr2 = maxR * (0.05 + 0.93 * tt2);
+              var px2 = cx + Math.cos(ang2) * rr2;
+              var py2 = topY + tt2 * treeH * 0.985;
+              if (tp === 0) c.moveTo(px2, py2); else c.lineTo(px2, py2);
+            }
+            c.shadowColor = col;
+            c.shadowBlur = 26;
+            c.strokeStyle = col;
+            c.globalAlpha = 0.16 * flick;
+            c.lineWidth = 8.5;
+            c.stroke();
+            c.shadowBlur = 14;
+            c.globalAlpha = 0.85 * flick;
+            c.lineWidth = 3.1;
+            c.stroke();
+            c.shadowBlur = 6;
+            c.strokeStyle = 'rgba(255,255,255,.88)';
+            c.globalAlpha = 0.9 * flick;
+            c.lineWidth = 1.1;
+            c.stroke();
+          }
+          /* 轮廓边管：左右各一条，从树尖斜下到树脚，勾出封面里那个三角树形 */
+          var edges = [['#ff5ce1', -1], ['#54e0ff', 1]];
+          for (var ei = 0; ei < 2; ei++){
+            c.beginPath();
+            c.moveTo(cx, topY);
+            c.quadraticCurveTo(cx + edges[ei][1] * maxR * 0.42, topY + treeH * 0.55, cx + edges[ei][1] * maxR * 1.0, baseY - treeH * 0.015);
+            c.shadowColor = edges[ei][0];
+            c.shadowBlur = 18;
+            c.strokeStyle = edges[ei][0];
+            c.globalAlpha = 0.5;
+            c.lineWidth = 4.5;
+            c.stroke();
+            c.shadowBlur = 8;
+            c.strokeStyle = 'rgba(255,255,255,.8)';
+            c.globalAlpha = 0.75;
+            c.lineWidth = 1;
+            c.stroke();
+          }
+          c.restore();
+        } else if (form === 'paper'){
+          /* 红剪纸树：六层红纸花边层层叠，边缘描一道细金线，落在米纸上（底色在 CSS / leftBg）；
+             树干是一小段深红纸。没有光晕、没有高光——剪纸是平的 */
+          var reds = ['#c52b1e', '#bd2718', '#c0271b', '#b3241a', '#bf2718', '#a91f13'];
+          for (ti = 5; ti >= 0; ti--){
+            yT = topY + treeH * (0.01 + ti * 0.148);
+            yB = yT + treeH * 0.235;
+            hW = maxR * (0.27 + ti * 0.15);
+            tierPath(c, cx, yT, yB, hW, 7, treeH * 0.016);
+            c.fillStyle = reds[ti];
+            c.fill();
+            c.strokeStyle = 'rgba(233,196,118,.5)';
+            c.lineWidth = 1.1;
+            c.stroke();
+          }
+          c.fillStyle = '#8e1f14';
+          c.fillRect(cx - maxR * 0.045, baseY - treeH * 0.045, maxR * 0.09, treeH * 0.045);
+        } else if (form === 'geo'){
+          /* 扁平几何树：三层平涂绿三角（和封面同构图），右下压一块半透明深绿三角造出错版感；
+             没有树干、没有光，挂件的大色圆画在挂件段里 */
+          var tris = [[0.02, 0.40, 0.55, '#1e7a4e'], [0.30, 0.70, 0.82, '#166b41'], [0.58, 1.0, 1.05, '#0d5c39']];
+          for (ti = 0; ti < 3; ti++){
+            yT = topY + treeH * tris[ti][0];
+            yB = topY + treeH * tris[ti][1];
+            hW = maxR * tris[ti][2];
+            c.beginPath();
+            c.moveTo(cx, yT);
+            c.lineTo(cx - hW, yB);
+            c.lineTo(cx + hW, yB);
+            c.closePath();
+            c.fillStyle = tris[ti][3];
+            c.fill();
+            c.save();
+            c.globalAlpha = 0.16;
+            c.fillStyle = '#04331d';
+            c.beginPath();
+            c.moveTo(cx + hW * 0.16, yT + (yB - yT) * 0.34);
+            c.lineTo(cx + hW * 0.98, yB);
+            c.lineTo(cx + hW * 0.1, yB);
+            c.closePath();
+            c.fill();
+            c.restore();
+          }
+        } else if (form === 'crayon'){
+          /* 蜡笔树：四层枝叶先平涂一层深绿打底，再用定死的蜡笔短笔触一层层涂满，
+             笔触之间留一点纸白——和封面那棵蜡笔画的树同一种涂法 */
+          var greens = ['#3f9e4d', '#57b25e', '#2f8f3e', '#79c26a'];
+          for (ti = 3; ti >= 0; ti--){
+            yT = topY + treeH * (0.02 + ti * 0.21);
+            yB = yT + treeH * 0.32;
+            hW = maxR * (0.34 + ti * 0.22);
+            tierPath(c, cx, yT, yB, hW, 4, treeH * 0.03);
+            c.fillStyle = '#2e7d3b';
+            c.globalAlpha = 0.92;
+            c.fill();
+            c.save();
+            tierPath(c, cx, yT, yB, hW, 4, treeH * 0.03);
+            c.clip();
+            c.lineCap = 'round';
+            for (var sj = 0; sj < 30; sj++){
+              var sk = ti * 97 + sj * 13;
+              var sx3 = cx + (detRand(sk) - 0.5) * 2 * hW * 0.94;
+              var sy3 = yT + detRand(sk + 1) * (yB - yT) * 0.96;
+              var sl3 = hW * (0.2 + detRand(sk + 2) * 0.22);
+              var sa3 = 0.2 + (detRand(sk + 3) - 0.5) * 0.55;
+              c.strokeStyle = sj % 9 === 8 ? 'rgba(244,234,211,.75)' : greens[Math.floor(detRand(sk + 4) * greens.length) % greens.length];
+              c.globalAlpha = 0.85;
+              c.lineWidth = Math.max(2, treeH * 0.017);
+              c.beginPath();
+              c.moveTo(sx3 - Math.cos(sa3) * sl3 / 2, sy3 - Math.sin(sa3) * sl3 / 2);
+              c.lineTo(sx3 + Math.cos(sa3) * sl3 / 2, sy3 + Math.sin(sa3) * sl3 / 2);
+              c.stroke();
+            }
+            c.restore();
+            c.globalAlpha = 1;
+          }
+          c.strokeStyle = '#7a4e2c';
+          c.lineWidth = Math.max(2.5, treeH * 0.02);
+          c.lineCap = 'round';
+          c.beginPath();
+          c.moveTo(cx - maxR * 0.02, baseY - treeH * 0.05);
+          c.lineTo(cx + maxR * 0.015, baseY);
+          c.stroke();
+        } else if (form === 'lamp'){
+          /* 纸雕灯影树：五层深青纸影层层叠（每层先落一片错位纸影再盖本体），
+             树身上的暖光镂空点和星星是剪出来的洞、透着背后的光（背光在后层已画） */
+          var teals = ['#0e3236', '#0b2a2e', '#10383c', '#0d3034', '#092527'];
+          for (ti = 4; ti >= 0; ti--){
+            yT = topY + treeH * (0.02 + ti * 0.165);
+            yB = yT + treeH * 0.27;
+            hW = maxR * (0.30 + ti * 0.175);
+            tierPath(c, cx + maxR * 0.022, yT + treeH * 0.009, yB + treeH * 0.009, hW, 6, treeH * 0.018);
+            c.fillStyle = 'rgba(0,0,0,.35)';
+            c.fill();
+            tierPath(c, cx, yT, yB, hW, 6, treeH * 0.018);
+            c.fillStyle = teals[ti];
+            c.fill();
+          }
+          c.fillStyle = '#071a1c';
+          c.fillRect(cx - maxR * 0.04, baseY - treeH * 0.04, maxR * 0.08, treeH * 0.04);
+          for (var ci2 = 0; ci2 < 42; ci2++){
+            var ct3 = detRand(ci2 * 3 + 5);
+            var cy3 = topY + treeH * (0.14 + 0.78 * ct3);
+            var chw = maxR * (0.24 + 0.72 * ct3) * 0.88;
+            var cx3 = cx + (detRand(ci2 * 3 + 6) - 0.5) * 2 * chw;
+            var cr3 = treeH * (0.005 + detRand(ci2 * 3 + 7) * 0.005);
+            var tw9 = 0.7 + 0.3 * Math.sin(time * 2.2 + ci2 * 1.7);
+            c.save();
+            c.globalAlpha = 0.28 * tw9;
+            c.fillStyle = '#ffc46e';
+            c.beginPath(); c.arc(cx3, cy3, cr3 * 2.7, 0, 6.2832); c.fill();
+            c.globalAlpha = 0.95 * tw9;
+            c.beginPath(); c.arc(cx3, cy3, cr3, 0, 6.2832); c.fill();
+            c.restore();
+          }
+        }
+        c.restore();
+      }
+
       var start = performance.now();
       function frame(now){
         var time = (now - start) / 1000;
@@ -2555,47 +2823,98 @@
         var maxR = Math.min(W * 0.42, treeH * 0.46);
         var rot = time * 0.35;
 
-        /* 星空（画在后层） */
-        bctx.fillStyle = 'rgba(255,255,255,.55)';
-        for (var s = 0; s < 40; s++){
-          var sx = ((s * 197.3) % W), sy = ((s * 89.7) % (H * 0.5));
-          var tw = 0.25 + 0.55 * Math.abs(Math.sin(time * 0.7 + s));
-          bctx.globalAlpha = tw * 0.6;
-          bctx.fillRect(sx, sy, 1.6, 1.6);
-        }
-        bctx.globalAlpha = 1;
+        var formNow = coverStyle().form || 'particle';
 
-        /* 雪（画在后层） */
+        /* 星空（画在后层）：米纸底的两款（剪纸 / 几何）没有夜空、霓虹款的天是城市霓虹，都不画白星点 */
+        if (formNow !== 'paper' && formNow !== 'geo' && formNow !== 'neon'){
+          bctx.fillStyle = 'rgba(255,255,255,.55)';
+          for (var s = 0; s < 40; s++){
+            var sx = ((s * 197.3) % W), sy = ((s * 89.7) % (H * 0.5));
+            var tw = 0.25 + 0.55 * Math.abs(Math.sin(time * 0.7 + s));
+            bctx.globalAlpha = tw * 0.6;
+            bctx.fillRect(sx, sy, 1.6, 1.6);
+          }
+          bctx.globalAlpha = 1;
+        }
+
+        /* 雪（画在后层）：霓虹款下的是雨（斜落的细线，和封面的雨夜一致）；
+           剪纸款飘的是红纸屑（白雪落在米纸上看不见，红屑才是剪纸世界的雪） */
         var active = Math.min(snowTarget, flakes.length);
-        bctx.fillStyle = '#fff';
-        for (var f = 0; f < active; f++){
-          var fl = flakes[f];
-          fl.y += fl.vy * (H / 560);
-          fl.sway += 0.016 * fl.swaySpeed;
-          if (fl.y > 1.02){ fl.y = -0.02; fl.x = Math.random(); }
-          bctx.globalAlpha = fl.alpha;
+        if (formNow === 'neon'){
+          bctx.strokeStyle = 'rgba(150,215,255,.4)';
+          bctx.lineWidth = 1;
           bctx.beginPath();
-          bctx.arc(fl.x * W + Math.sin(fl.sway) * 14, fl.y * H, fl.r, 0, 6.2832);
-          bctx.fill();
+          for (var rf = 0; rf < active; rf++){
+            var rfl = flakes[rf];
+            rfl.y += rfl.vy * (H / 560) * 2.6;
+            rfl.sway += 0.016 * rfl.swaySpeed;
+            if (rfl.y > 1.02){ rfl.y = -0.02; rfl.x = Math.random(); }
+            var rx2 = rfl.x * W + Math.sin(rfl.sway) * 6, ry2 = rfl.y * H;
+            bctx.moveTo(rx2, ry2);
+            bctx.lineTo(rx2 - 2.5, ry2 + 11 + rfl.r * 3);
+          }
+          bctx.stroke();
+        } else {
+          bctx.fillStyle = formNow === 'paper' ? 'rgba(198,48,36,.5)' : '#fff';
+          for (var f = 0; f < active; f++){
+            var fl = flakes[f];
+            fl.y += fl.vy * (H / 560);
+            fl.sway += 0.016 * fl.swaySpeed;
+            if (fl.y > 1.02){ fl.y = -0.02; fl.x = Math.random(); }
+            bctx.globalAlpha = fl.alpha;
+            bctx.beginPath();
+            bctx.arc(fl.x * W + Math.sin(fl.sway) * 14, fl.y * H, fl.r, 0, 6.2832);
+            bctx.fill();
+          }
+          bctx.globalAlpha = 1;
         }
-        bctx.globalAlpha = 1;
 
-        /* 地面光晕 + 树干（画在后层，光晕强度跟亮光档位走） */
+        /* 画风的「景」（后层）：霓虹款树后是雨夜城市、纸雕款树后是一团暖背光、
+           四款插画封面（body）在粒子下面垫一层同色树身剪影——先有封面里那棵树的形，再亮树上的光 */
+        if (formNow === 'neon'){
+          drawNeonCity(bctx, W, H, baseY);
+        } else if (formNow === 'lamp'){
+          var bk = bctx.createRadialGradient(cx, topY + treeH * 0.55, 8, cx, topY + treeH * 0.55, maxR * 1.55);
+          bk.addColorStop(0, 'rgba(255,196,110,.34)');
+          bk.addColorStop(0.55, 'rgba(255,170,80,.14)');
+          bk.addColorStop(1, 'rgba(255,160,70,0)');
+          bctx.fillStyle = bk;
+          bctx.fillRect(cx - maxR * 1.6, topY - treeH * 0.05, maxR * 3.2, treeH * 1.15);
+        } else if (formNow === 'body'){
+          bctx.save();
+          bctx.globalAlpha = 0.5;
+          bctx.fillStyle = coverStyle().introTree;
+          for (var ut = 3; ut >= 0; ut--){
+            var uyT = topY + treeH * (0.03 + ut * 0.21);
+            tierPath(bctx, cx, uyT, uyT + treeH * 0.34, maxR * (0.34 + ut * 0.23), 5, treeH * 0.02);
+            bctx.fill();
+          }
+          bctx.restore();
+        }
+
+        /* 地面光晕 + 树干（画在后层，光晕强度跟亮光档位走、光色跟着封面画风走；
+           平面画风的树自带树干 / 树脚，这里不再另画一截木桩） */
+        var grd = coverStyle().ground;
         var glow = bctx.createRadialGradient(cx, baseY, 4, cx, baseY, maxR * (1.1 + glowFactor * 0.3));
-        glow.addColorStop(0, 'rgba(233,196,118,' + Math.min(0.42, 0.2 * glowFactor) + ')');
-        glow.addColorStop(1, 'rgba(233,196,118,0)');
+        glow.addColorStop(0, 'rgba(' + grd + ',' + Math.min(0.42, 0.2 * glowFactor) + ')');
+        glow.addColorStop(1, 'rgba(' + grd + ',0)');
         bctx.fillStyle = glow;
         bctx.beginPath();
         bctx.ellipse(cx, baseY, maxR * 1.25, 16, 0, 0, 6.2832);
         bctx.fill();
-        bctx.fillStyle = '#5a3a22';
-        bctx.fillRect(cx - 7, baseY - 4, 14, 18);
-        bctx.fillStyle = '#7a4e2c';
-        bctx.fillRect(cx - 7, baseY - 4, 5, 18);
+        if (formNow === 'particle' || formNow === 'body' || formNow === 'oil'){
+          bctx.fillStyle = '#5a3a22';
+          bctx.fillRect(cx - 7, baseY - 4, 14, 18);
+          bctx.fillStyle = '#7a4e2c';
+          bctx.fillRect(cx - 7, baseY - 4, 5, 18);
+        }
 
         /* 粒子树：位置由当前造型决定，亮度与光晕跟亮光档位走；
-           每个粒子按自己的层（后 / 中 / 前）画到对应的画布上，位置公式和原来一字不差 */
-        for (var i = 0; i < particles.length; i++){
+           每个粒子按自己的层（后 / 中 / 前）画到对应的画布上，位置公式和原来一字不差。
+           有「形」的画风（霓虹 / 剪纸 / 几何 / 蜡笔 / 纸雕）不再撒点——树身由 drawFormTree
+           按封面的画法整棵画出；油画款的点改成笔触（见循环里的 oil 分支） */
+        var drawParticles = (formNow === 'particle' || formNow === 'body' || formNow === 'oil');
+        for (var i = 0; i < (drawParticles ? particles.length : 0); i++){
           var p = particles[i];
           var stl = coverStyle();
           var pc = p.layer === 0 ? bctx : (p.layer === 2 ? fctx : ctx);
@@ -2660,14 +2979,36 @@
             pc.stroke();
             pc.restore();
           } else if (stl.dot === 'oil'){
-            pc.globalAlpha = Math.min(1, twk * (0.35 + depth * 0.65) * glowFactor * 0.5);
-            pc.beginPath();
-            pc.arc(x, y, size * 1.9, 0, 6.2832);
-            pc.fill();
-            pc.globalAlpha = Math.min(1, twk * (0.35 + depth * 0.65) * glowFactor);
-            pc.beginPath();
-            pc.arc(x, y, size * 0.8, 0, 6.2832);
-            pc.fill();
+            /* 复古油画：每个粒子是一笔厚涂——短而粗的笔触顺着枝叶方向抹开，
+               大部分是深浅不一的松绿，少数是烛光金点和深红点缀，和封面那棵烛光油画树同一种笔触 */
+            var oAlpha = Math.min(1, twk * (0.4 + depth * 0.6) * (0.75 + glowFactor * 0.25));
+            if (p.huePick > 0.68 && p.huePick <= 0.88){
+              pc.globalAlpha = oAlpha * 0.3;
+              pc.fillStyle = '#ffb85e';
+              pc.beginPath();
+              pc.arc(x, y, size * 2.4, 0, 6.2832);
+              pc.fill();
+              pc.globalAlpha = oAlpha;
+              pc.fillStyle = '#ffd9a0';
+              pc.beginPath();
+              pc.arc(x, y, size * 0.95, 0, 6.2832);
+              pc.fill();
+            } else {
+              pc.save();
+              pc.translate(x, y);
+              pc.rotate(0.65 + p.phase * 1.3);
+              pc.strokeStyle = p.huePick > 0.88
+                ? 'hsl(8,42%,' + (20 + p.huePick * 10) + '%)'
+                : 'hsl(' + Math.round(96 + p.huePick * 46) + ',32%,' + Math.round(13 + p.huePick * 21) + '%)';
+              pc.globalAlpha = oAlpha;
+              pc.lineCap = 'round';
+              pc.lineWidth = Math.max(1.4, size * 2.1);
+              pc.beginPath();
+              pc.moveTo(-size * 2.1, 0);
+              pc.lineTo(size * 2.1, 0);
+              pc.stroke();
+              pc.restore();
+            }
           } else {
             pc.beginPath();
             pc.arc(x, y, size * (stl.dot === 'grain' ? 0.8 : 1), 0, 6.2832);
@@ -2683,11 +3024,18 @@
         }
         ctx.globalAlpha = 1;
 
+        /* 封面同款树身：霓虹灯管 / 红剪纸 / 几何三角 / 蜡笔层 / 纸雕剪影五种「有形」的树
+           在主层整棵画出（几何位置和粒子树的树尖、树基、最大半径完全一致，挂件照常挂得上） */
+        if (!drawParticles) drawFormTree(ctx, formNow, cx, topY, baseY, maxR, time, rot);
+
         /* 挂件点缀：十八种——环绕灯带 + 十七种悬挂挂件，跟着造型走，可开关 */
         if (ornamentsVisible){
-          /* 环绕灯带：一串串小灯泡沿树身轮廓盘旋而上，跟着树一起转 */
+          /* 环绕灯带：一串串小灯泡沿树身轮廓盘旋而上，跟着树一起转；
+             画法跟着封面走：霓虹的灯就是灯管本身、几何与蜡笔封面没有灯带，都不另画；
+             剪纸是平涂纸点（无光晕）、油画是一排小烛光（暖晕 + 白芯、火苗式闪烁） */
           var BULB_COLORS = coverStyle().bulbPal || ['#ffd34d','#ff5a52','#6ec3ff','#ff9de2','#b8ff9d','#ffffff'];
-          for (var ls = 0; ls < lightStrands; ls++){
+          var strandCount = (formNow === 'neon' || formNow === 'geo' || formNow === 'crayon') ? 0 : lightStrands;
+          for (var ls = 0; ls < strandCount; ls++){
             var lc = ls % 3 === 0 ? bctx : (ls % 3 === 2 ? fctx : ctx);
             var NB = 46;
             for (var bi = 0; bi < NB; bi++){
@@ -2697,13 +3045,38 @@
               var by = topY + bt * treeH;
               var bcol = BULB_COLORS[(bi + ls * 2) % BULB_COLORS.length];
               var bpulse = 0.7 + 0.3 * Math.sin(time * 2.6 + bi * 0.9 + ls * 1.7);
-              lc.globalAlpha = Math.min(1, 0.95 * (0.7 + glowFactor * 0.3));
-              lc.fillStyle = bcol;
-              lc.shadowColor = bcol;
-              lc.shadowBlur = 15 * bpulse * glowFactor * coverStyle().glowMul;
-              lc.beginPath();
-              lc.arc(bx, by, (2.6 + bt * 1.5) * (0.8 + bpulse * 0.35), 0, 6.2832);
-              lc.fill();
+              if (formNow === 'paper'){
+                lc.globalAlpha = 0.95;
+                lc.fillStyle = bcol;
+                lc.shadowBlur = 0;
+                lc.beginPath();
+                lc.arc(bx, by, (3.1 + bt * 1.6) * (0.85 + bpulse * 0.2), 0, 6.2832);
+                lc.fill();
+              } else if (formNow === 'oil'){
+                var flick2 = 0.75 + 0.25 * Math.sin(time * 9 + bi * 2.3 + ls * 3.1);
+                var cgr = lc.createRadialGradient(bx, by, 0.5, bx, by, (7 + bt * 3) * flick2);
+                cgr.addColorStop(0, 'rgba(255,214,140,' + (0.75 * flick2) + ')');
+                cgr.addColorStop(0.4, 'rgba(255,170,80,' + (0.32 * flick2) + ')');
+                cgr.addColorStop(1, 'rgba(255,150,60,0)');
+                lc.globalAlpha = Math.min(1, 0.95 * (0.7 + glowFactor * 0.3));
+                lc.fillStyle = cgr;
+                lc.shadowBlur = 0;
+                lc.beginPath();
+                lc.arc(bx, by, (7 + bt * 3) * flick2, 0, 6.2832);
+                lc.fill();
+                lc.fillStyle = 'rgba(255,246,220,.95)';
+                lc.beginPath();
+                lc.arc(bx, by, (1.5 + bt * 0.7) * flick2, 0, 6.2832);
+                lc.fill();
+              } else {
+                lc.globalAlpha = Math.min(1, 0.95 * (0.7 + glowFactor * 0.3));
+                lc.fillStyle = bcol;
+                lc.shadowColor = bcol;
+                lc.shadowBlur = 15 * bpulse * glowFactor * coverStyle().glowMul;
+                lc.beginPath();
+                lc.arc(bx, by, (2.6 + bt * 1.5) * (0.8 + bpulse * 0.35) * (formNow === 'lamp' ? 0.8 : 1), 0, 6.2832);
+                lc.fill();
+              }
             }
             lc.shadowBlur = 0;
             lc.globalAlpha = 1;
@@ -2724,6 +3097,107 @@
             var os = orn.size * pulse * (0.76 + 0.36 * odepth);
             /* 挂件的质感跟着封面画风走：剪纸 / 几何关掉光晕、油画压柔、霓虹放大光晕（滤镜在 paintShape 里统一加） */
             try { oc.filter = coverStyle().ornFilter || 'none'; } catch (e) {}
+            /* 有「形」的画风，挂件也换画法（和封面里挂着的东西同一种）：
+               霓虹 = 玻璃球 + 霓虹星、剪纸 = 红金平涂圆牌、几何 = 大色圆、蜡笔 = 圈圈涂、纸雕 = 暖光点 */
+            if (formNow === 'neon' || formNow === 'paper' || formNow === 'geo' || formNow === 'crayon' || formNow === 'lamp'){
+              oc.save();
+              oc.shadowBlur = 0;
+              if (formNow === 'neon'){
+                var ncol = BULB_COLORS[o % BULB_COLORS.length];
+                oc.globalAlpha = Math.min(1, 0.95 * (0.7 + glowFactor * 0.3) * (0.6 + 0.4 * odepth));
+                if (orn.type === 'star' || orn.type === 'ministar'){
+                  oc.translate(ox, oy);
+                  oc.shadowColor = ncol;
+                  oc.shadowBlur = 18 * pulse * glowFactor;
+                  paintShape(oc, orn.type, os);
+                } else {
+                  oc.shadowColor = ncol;
+                  oc.shadowBlur = 14 * pulse * glowFactor;
+                  oc.beginPath(); oc.arc(ox, oy, os, 0, 6.2832);
+                  oc.fillStyle = 'rgba(190,235,255,.13)';
+                  oc.fill();
+                  oc.shadowBlur = 0;
+                  oc.lineWidth = Math.max(1.2, os * 0.09);
+                  oc.strokeStyle = ncol;
+                  oc.stroke();
+                  oc.beginPath(); oc.arc(ox, oy, os * 0.72, Math.PI * 1.05, Math.PI * 1.55);
+                  oc.strokeStyle = 'rgba(255,255,255,.75)';
+                  oc.lineWidth = Math.max(1, os * 0.07);
+                  oc.stroke();
+                  oc.fillStyle = 'rgba(255,255,255,.9)';
+                  oc.beginPath(); oc.arc(ox - os * 0.34, oy - os * 0.38, os * 0.1, 0, 6.2832); oc.fill();
+                  oc.strokeStyle = ncol;
+                  oc.beginPath(); oc.arc(ox, oy - os * 1.1, os * 0.15, 0, 6.2832); oc.stroke();
+                }
+              } else if (formNow === 'paper'){
+                oc.globalAlpha = 0.97;
+                if (orn.type === 'gift'){
+                  oc.fillStyle = '#c0271b';
+                  oc.fillRect(ox - os, oy - os * 0.8, os * 2, os * 1.6);
+                  oc.fillStyle = '#e9c476';
+                  oc.fillRect(ox - os * 0.14, oy - os * 0.8, os * 0.28, os * 1.6);
+                  oc.fillRect(ox - os, oy - os * 0.14, os * 2, os * 0.28);
+                } else {
+                  var pcol = (o % 2 === 0) ? '#c0271b' : '#d9a441';
+                  oc.beginPath(); oc.arc(ox, oy, os, 0, 6.2832);
+                  oc.fillStyle = pcol;
+                  oc.fill();
+                  oc.lineWidth = Math.max(1, os * 0.07);
+                  oc.strokeStyle = pcol === '#c0271b' ? '#e9c476' : '#b8352a';
+                  oc.stroke();
+                  oc.beginPath(); oc.arc(ox, oy, os * 0.52, 0, 6.2832);
+                  oc.strokeStyle = pcol === '#c0271b' ? 'rgba(244,234,211,.9)' : 'rgba(184,53,42,.85)';
+                  oc.lineWidth = Math.max(1, os * 0.09);
+                  oc.stroke();
+                  oc.fillStyle = pcol === '#c0271b' ? '#f4ead3' : '#b8352a';
+                  oc.beginPath(); oc.arc(ox, oy, os * 0.13, 0, 6.2832); oc.fill();
+                }
+              } else if (formNow === 'geo'){
+                oc.globalAlpha = 0.96;
+                var gpal = ['#ff5a52', '#ffd34d', '#f4ead3', '#3fae7a', '#6ec3ff'];
+                if (o % 5 === 4){
+                  oc.translate(ox, oy);
+                  paintShape(oc, 'ministar', os * 1.15);
+                } else {
+                  oc.beginPath(); oc.arc(ox, oy, os * 1.18, 0, 6.2832);
+                  oc.fillStyle = gpal[o % gpal.length];
+                  oc.fill();
+                }
+              } else if (formNow === 'crayon'){
+                oc.globalAlpha = 0.95;
+                oc.lineCap = 'round';
+                var cpal = ['#ff6b5e', '#ffbe3c', '#f4ead3', '#78c86e'];
+                oc.strokeStyle = cpal[o % cpal.length];
+                for (var ring = 0; ring < 3; ring++){
+                  oc.lineWidth = Math.max(1.6, os * 0.15);
+                  oc.beginPath();
+                  var rr3 = os * (0.55 + ring * 0.22);
+                  for (var seg = 0; seg <= 14; seg++){
+                    var sang = seg / 14 * Math.PI * 2;
+                    var srr = rr3 + (detRand(o * 41 + ring * 17 + seg * 3) - 0.5) * os * 0.14;
+                    var spx = ox + Math.cos(sang) * srr, spy = oy + Math.sin(sang) * srr;
+                    if (seg === 0) oc.moveTo(spx, spy); else oc.lineTo(spx, spy);
+                  }
+                  oc.stroke();
+                }
+              } else { /* lamp */
+                var lw2 = 0.7 + 0.3 * Math.sin(time * 2.2 + orn.phase);
+                oc.globalAlpha = Math.min(1, 0.95 * (0.7 + glowFactor * 0.3)) * lw2;
+                var lgr = oc.createRadialGradient(ox, oy, 0.5, ox, oy, os * 1.15);
+                lgr.addColorStop(0, 'rgba(255,230,170,.95)');
+                lgr.addColorStop(0.35, 'rgba(255,196,110,.55)');
+                lgr.addColorStop(1, 'rgba(255,170,80,0)');
+                oc.fillStyle = lgr;
+                oc.beginPath(); oc.arc(ox, oy, os * 1.15, 0, 6.2832); oc.fill();
+                oc.fillStyle = 'rgba(255,244,214,.95)';
+                oc.beginPath(); oc.arc(ox, oy, os * 0.3, 0, 6.2832); oc.fill();
+              }
+              oc.restore();
+              try { oc.filter = 'none'; } catch (e) {}
+              oc.globalAlpha = 1;
+              oc.shadowBlur = 0;
+              continue;
+            }
             /* 先在树身上落一片柔和的影子（往右下偏），本体画完再点高光 */
             oc.save();
             var osh = oc.createRadialGradient(ox + os * 0.36, oy + os * 0.98, 1, ox + os * 0.36, oy + os * 0.98, os * 1.05);
@@ -5720,26 +6194,84 @@
         octx.beginPath(); octx.arc(x, y, r, 0, 6.2832); octx.fill();
         octx.restore();
       }
-      /* 手绘圣诞树身：三层三角 + 树干，和舞台同一深绿 */
+      /* 开场里的圣诞树身：画法跟着封面画风走，和内页左页的树是同一棵——
+         霓虹 = 粉青灯管勾边、剪纸 = 红纸花边层、纸雕 = 深青纸影 + 身后暖光、
+         蜡笔 = 绿层 + 亮绿描边（蜡笔的抖边）、其余 = 三层三角 + 树干 */
       function drawIntroTreeBody(octx, g, alpha){
         if (alpha <= 0) return;
+        var form = coverStyle().form || 'particle';
         octx.save();
         octx.globalAlpha = Math.min(1, alpha);
         var H = g.baseY - g.topY;
         var layers = [[0, 0.42, 0.34], [0.26, 0.7, 0.62], [0.52, 1, 1]];
-        octx.fillStyle = coverStyle().introTree;
-        for (var li = 0; li < 3; li++){
-          var ly0 = g.topY + H * layers[li][0];
-          var ly1 = g.topY + H * layers[li][1];
-          var lw = g.halfW * layers[li][2];
-          octx.beginPath();
-          octx.moveTo(g.cx, ly0);
-          octx.lineTo(g.cx - lw, ly1);
-          octx.lineTo(g.cx + lw, ly1);
-          octx.closePath(); octx.fill();
+        var li, ly0, ly1, lw;
+        if (form === 'neon'){
+          var ncols = ['#ff5ce1', '#54e0ff', '#a06eff'];
+          octx.lineJoin = 'round';
+          for (li = 0; li < 3; li++){
+            ly0 = g.topY + H * layers[li][0];
+            ly1 = g.topY + H * layers[li][1];
+            lw = g.halfW * layers[li][2];
+            octx.beginPath();
+            octx.moveTo(g.cx, ly0);
+            octx.lineTo(g.cx - lw, ly1);
+            octx.lineTo(g.cx + lw, ly1);
+            octx.closePath();
+            octx.fillStyle = 'rgba(24,8,44,.4)';
+            octx.fill();
+            octx.shadowColor = ncols[li];
+            octx.shadowBlur = 13;
+            octx.strokeStyle = ncols[li];
+            octx.lineWidth = 2.6;
+            octx.stroke();
+            octx.shadowBlur = 5;
+            octx.strokeStyle = 'rgba(255,255,255,.75)';
+            octx.lineWidth = 0.9;
+            octx.stroke();
+          }
+          octx.shadowBlur = 0;
+        } else if (form === 'paper' || form === 'lamp' || form === 'crayon'){
+          if (form === 'lamp'){
+            var ig = octx.createRadialGradient(g.cx, g.topY + H * 0.55, 6, g.cx, g.topY + H * 0.55, g.halfW * 1.5);
+            ig.addColorStop(0, 'rgba(255,196,110,.4)');
+            ig.addColorStop(1, 'rgba(255,170,80,0)');
+            octx.fillStyle = ig;
+            octx.fillRect(g.cx - g.halfW * 1.6, g.topY - H * 0.05, g.halfW * 3.2, H * 1.1);
+          }
+          for (li = 2; li >= 0; li--){
+            ly0 = g.topY + H * layers[li][0];
+            ly1 = g.topY + H * layers[li][1];
+            lw = g.halfW * layers[li][2];
+            tierPath(octx, g.cx, ly0, ly1, lw, 5, H * 0.02);
+            octx.fillStyle = coverStyle().introTree;
+            octx.fill();
+            if (form === 'paper'){
+              octx.strokeStyle = 'rgba(233,196,118,.55)';
+              octx.lineWidth = 1.1;
+              octx.stroke();
+            } else if (form === 'crayon'){
+              octx.strokeStyle = 'rgba(121,194,106,.6)';
+              octx.lineWidth = 1.8;
+              octx.stroke();
+            }
+          }
+        } else {
+          octx.fillStyle = coverStyle().introTree;
+          for (li = 0; li < 3; li++){
+            ly0 = g.topY + H * layers[li][0];
+            ly1 = g.topY + H * layers[li][1];
+            lw = g.halfW * layers[li][2];
+            octx.beginPath();
+            octx.moveTo(g.cx, ly0);
+            octx.lineTo(g.cx - lw, ly1);
+            octx.lineTo(g.cx + lw, ly1);
+            octx.closePath(); octx.fill();
+          }
         }
-        octx.fillStyle = '#5a3a22';
-        octx.fillRect(g.cx - H * 0.035, g.baseY - H * 0.02, H * 0.07, H * 0.06);
+        if (form !== 'neon' && form !== 'geo'){
+          octx.fillStyle = form === 'paper' ? '#8e1f14' : '#5a3a22';
+          octx.fillRect(g.cx - H * 0.035, g.baseY - H * 0.02, H * 0.07, H * 0.06);
+        }
         octx.restore();
       }
       /* 按 litFn 逐盏画树灯（litFn 返回 0–1 的点亮程度），带呼吸闪烁 */
