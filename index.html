@@ -31,7 +31,10 @@
         --gold-deep:#c99b3f;
         --red:#d64541;
         --green:#3fae7a;
-        --radius:14px;
+        /* 圆角只有一档刻度：大面 16 / 中卡 12 / 小件 8，胶囊按钮统一 999px */
+        --radius:16px;
+        --r-md:12px;
+        --r-sm:8px;
       }
       *{ box-sizing:border-box; }
       html{ scroll-behavior:smooth; }
@@ -228,7 +231,7 @@
       .orn-item{
         display:flex; align-items:center; gap:10px; flex-wrap:wrap;
         background:var(--panel); border:1px solid var(--panel-line);
-        border-radius:12px; padding:10px 12px;
+        border-radius:var(--r-md); padding:10px 12px;
       }
       .orn-head{ display:flex; align-items:center; gap:9px; flex:1 1 118px; min-width:118px; }
       .orn-head svg{ width:22px; height:22px; flex:none; color:var(--gold); }
@@ -271,7 +274,7 @@
         width:100%;
         background:var(--panel);
         border:1px solid var(--panel-line);
-        border-radius:10px;
+        border-radius:var(--r-md);
         color:var(--ink);
         padding:0 14px;
         font-size:16px;
@@ -286,8 +289,8 @@
       .copy-btn:active{ transform:scale(.97); }
       .copy-status{ font-size:14px; color:var(--green); min-height:1.4em; }
       .gif-btn{
-        border:1px solid var(--gold); border-radius:999px; padding:0 22px;
-        background:transparent; color:var(--gold); font-weight:700; font-size:15px;
+        border:1px solid var(--panel-line); border-radius:999px; padding:0 22px;
+        background:var(--panel); color:var(--ink); font-weight:700; font-size:15px;
       }
       .gif-btn:active{ transform:scale(.97); }
       .gif-btn:disabled{ opacity:.55; cursor:wait; }
@@ -308,7 +311,7 @@
       .bell-row label{ font-size:13px; color:var(--ink-faint); letter-spacing:.08em; }
       .bell-row select{
         flex:1 1 220px; min-height:2.75rem;
-        background:var(--panel); border:1px solid var(--panel-line); border-radius:10px;
+        background:var(--panel); border:1px solid var(--panel-line); border-radius:var(--r-md);
         color:var(--ink); padding:0 14px; font-size:16px; font-family:inherit;
       }
       .gif-result .gif-tip{ font-size:14px; color:var(--ink-dim); line-height:1.7; margin:12px 0 10px; }
@@ -474,7 +477,7 @@
       body.layout-desktop .play-row .seg button{ flex:1 1 0; }
       /* 挂件卡片改两列小卡（和手机端一样）：名字占一行，步进器和添加按钮挤在第二行，不再每张一整行 */
       body.layout-desktop .orn-grid{ grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; margin-bottom:10px; }
-      body.layout-desktop .orn-item{ padding:8px 9px; gap:6px 7px; border-radius:10px; }
+      body.layout-desktop .orn-item{ padding:8px 9px; gap:6px 7px; border-radius:var(--r-md); }
       body.layout-desktop .orn-head{ flex:1 1 100%; min-width:0; gap:7px; }
       body.layout-desktop .orn-head svg{ width:19px; height:19px; }
       body.layout-desktop .orn-name{ font-size:14px; }
@@ -510,7 +513,8 @@
       body.layout-desktop .bell-row label{ flex:0 0 224px; width:224px; }
       body.layout-desktop .bell-row .seg{ flex:1 1 auto; display:flex; }
       body.layout-desktop .bell-row .seg button{ flex:1 1 0; }
-      body.layout-desktop .bell-row .fold-body{ flex:0 0 calc(100% - 232px); margin-left:232px; }
+      /* 设置面板的说明在电脑端整行展开读，不再挤在控件列里窄成一条 */
+      body.layout-desktop .bell-row .fold-body{ flex:1 1 100%; margin-left:0; }
       /* 开场行：下拉占满第一行控件列，「预览开场」落在第二行、左边缘与下拉对齐，下拉文字不被挤 */
       body.layout-desktop #introSelect{ flex:1 1 calc(100% - 232px); min-width:0; }
       body.layout-desktop #genSelect{ flex:1 1 calc(100% - 232px); min-width:0; }
@@ -530,7 +534,7 @@
       body:not(.layout-desktop) .star-btn svg{ width:38px; height:38px; }
       body:not(.layout-desktop) .stage-hint{ font-size:12px; bottom:7px; }
 
-      body:not(.layout-desktop) .dock{ padding:12px 12px 4px; }
+      body:not(.layout-desktop) .dock{ padding:12px 16px 4px; }
       body:not(.layout-desktop) .dock-row{ gap:7px; margin-bottom:9px; }
       body:not(.layout-desktop) .dock-label{ width:auto; font-size:12px; }
       body:not(.layout-desktop) .swatch{ width:36px; height:36px; min-height:36px; padding:2px; }
@@ -543,7 +547,7 @@
 
       body:not(.layout-desktop) .orn-note{ font-size:12.5px; line-height:1.55; margin-bottom:9px; }
       body:not(.layout-desktop) .orn-grid{ gap:8px; margin-bottom:9px; }
-      body:not(.layout-desktop) .orn-item{ padding:8px 10px; gap:8px; border-radius:10px; }
+      body:not(.layout-desktop) .orn-item{ padding:8px 10px; gap:8px; border-radius:var(--r-md); }
       body:not(.layout-desktop) .orn-head{ flex-basis:104px; min-width:104px; gap:7px; }
       body:not(.layout-desktop) .orn-head svg{ width:19px; height:19px; }
       body:not(.layout-desktop) .orn-name{ font-size:14px; }
@@ -551,7 +555,7 @@
       body:not(.layout-desktop) .step-btn{ width:34px; font-size:18px; }
       body:not(.layout-desktop) .step-val{ font-size:15px; }
 
-      body:not(.layout-desktop) .section{ padding:22px 14px 6px; }
+      body:not(.layout-desktop) .section{ padding:22px 16px 6px; }
       body:not(.layout-desktop) .section h2{ font-size:20px; }
       body:not(.layout-desktop) .section .lede{ font-size:14px; margin-bottom:12px; }
       body:not(.layout-desktop) .form-grid{ gap:10px; }
@@ -564,7 +568,7 @@
       body:not(.layout-desktop) .bell-row select{ min-height:2.25rem; }
       body:not(.layout-desktop) .gif-download{ min-height:2.25rem; padding:0 16px; font-size:14px; }
       body:not(.layout-desktop) .share-save-btn{ min-height:2.25rem; padding:0 16px; font-size:14px; }
-      body:not(.layout-desktop) footer{ padding:20px 14px 32px; }
+      body:not(.layout-desktop) footer{ padding:20px 16px 32px; }
       body:not(.layout-desktop) .layout-switch button{ min-height:1.9rem; padding:0 10px; font-size:12.5px; }
 
       /* ---------- 手机版布局优化：切换开关进顶部栏 / 提示行移到树外 / 挂件两列 / 说明折叠 ---------- */
@@ -573,7 +577,7 @@
         position:static;
         display:flex;
         width:fit-content;
-        margin:10px 12px 2px auto;
+        margin:10px 16px 2px auto;
         box-shadow:0 4px 14px rgba(0,0,0,.35);
       }
       /* 树下提示行移到舞台外：舞台底部留出一条空带，提示行落在空带里，不再被树底挂件盖住 */
@@ -694,7 +698,7 @@
       .card-zone{
         position:relative;
         perspective:1800px;
-        padding:6px 14px 2px;
+        padding:6px 20px 2px;
       }
       .flip-inner{
         position:relative;
@@ -729,7 +733,7 @@
         width:min(400px, 88%);
         aspect-ratio:5 / 8;
         max-height:95%;
-        border-radius:10px;
+        border-radius:var(--r-md);
         border:1px solid rgba(233,196,118,.8);
         box-shadow:0 30px 60px rgba(0,0,0,.55), 0 8px 22px rgba(0,0,0,.4);
         overflow:hidden;
@@ -876,14 +880,14 @@
       .cover-bar{
         display:flex; flex-wrap:wrap; align-items:center;
         gap:8px 10px;
-        padding:12px 18px 6px;
+        padding:12px 20px 6px;
       }
       .cover-bar .dock-label{ width:auto; }
       .cover-thumb{
         width:38px; height:54px;
         min-height:0;
         padding:0;
-        border-radius:6px;
+        border-radius:var(--r-sm);
         overflow:hidden;
         border:2px solid rgba(233,196,118,.25);
         background:#0a1a12;
@@ -930,14 +934,14 @@
       #stage{ will-change:transform; }
 
       /* 电脑端：卡片区占满左侧栏剩下的高度，内页两页等高 */
-      body.layout-desktop .card-zone{ flex:1 1 auto; min-height:0; display:flex; flex-direction:column; padding:6px 18px 2px; }
+      body.layout-desktop .card-zone{ flex:1 1 auto; min-height:0; display:flex; flex-direction:column; padding:6px 20px 2px; }
       body.layout-desktop .flip-inner{ flex:1 1 auto; min-height:0; display:flex; flex-direction:column; }
       body.layout-desktop .card-face-back{ flex:1 1 auto; min-height:0; display:flex; flex-direction:column; }
       body.layout-desktop .spread{ flex:1 1 auto; min-height:0; }
-      body.layout-desktop .cover-bar{ padding:12px 18px 8px; }
+      body.layout-desktop .cover-bar{ padding:12px 20px 8px; }
 
       /* 手机版：内页上下排——上页是树、下页是祝福语；树下提示落在左页底部的留白里 */
-      body:not(.layout-desktop) .card-zone{ padding:4px 10px 0; }
+      body:not(.layout-desktop) .card-zone{ padding:4px 16px 0; }
       body:not(.layout-desktop) .spread{ flex-direction:column; }
       body:not(.layout-desktop) .page-left{
         flex:none;
@@ -950,7 +954,7 @@
         padding:20px 20px 16px;
       }
       body:not(.layout-desktop) .stage-wrap{ padding-bottom:8px; }
-      body:not(.layout-desktop) .cover-bar{ padding:10px 12px 4px; gap:7px 8px; }
+      body:not(.layout-desktop) .cover-bar{ padding:10px 16px 4px; gap:7px 8px; }
       body:not(.layout-desktop) .cover-thumb{ width:33px; height:47px; }
       body:not(.layout-desktop) .card-toggle-btn{ padding:0 15px; font-size:13.5px; min-height:2.25rem; }
       /* 手机版内页是上下排，合上时封面同样居中、同一比例，只是整体小一号 */
@@ -1066,6 +1070,86 @@
 
       @media (prefers-reduced-motion: reduce){
         .flip-inner{ transition:none; }
+      }
+
+      /* ---------- Taste 规范统一层：主视觉入场一次 / 悬停与按压微交互 / 说明行距 ----------
+         原则：页面只有一个系统——按钮悬停上浮 1px、按下回落；可点的图在框内放大 1.02–1.03；
+         卡片悬停只提亮描边不乱动布局；动效只在加载时入场一次，不随滚动反复出现 */
+      ::selection{ background:rgba(233,196,118,.85); color:#241a04; }
+
+      /* 主视觉入场：标题与贺卡在打开页面时轻轻落位，只播一次 */
+      @keyframes heroIn{
+        from{ opacity:0; transform:translateY(14px); }
+        to{ opacity:1; transform:translateY(0); }
+      }
+      @keyframes heroFade{
+        from{ opacity:0; }
+        to{ opacity:1; }
+      }
+      .stage-head{ animation:heroIn .7s cubic-bezier(.22,.8,.3,1) backwards; }
+      .card-zone{ animation:heroFade .8s ease .1s backwards; }
+      .cover-bar{ animation:heroFade .8s ease .22s backwards; }
+
+      /* 说明文字行距统一，窄列里也读得开 */
+      .settings-panel .fold-body{ line-height:1.75; }
+      .gif-note{ line-height:1.75; }
+
+      /* 悬停层只在有指针的设备上生效，触屏保持原来的按压反馈 */
+      @media (hover:hover) and (pointer:fine){
+        .action-btn, .copy-btn, .gif-btn, .png-btn, .video-btn,
+        .share-save-btn, .preview-intro-btn, .card-toggle-btn,
+        .wish-close, .card-close-btn, .fold-toggle, .gif-download,
+        .layout-switch button, .seg button, .step-btn, .dock-select,
+        .field input, .field select, .bell-row select{
+          transition:transform .18s ease, border-color .18s ease,
+            background-color .18s ease, color .18s ease, box-shadow .18s ease;
+        }
+        .action-btn:hover, .gif-btn:hover, .png-btn:hover,
+        .share-save-btn:hover, .preview-intro-btn:hover, .card-toggle-btn:hover,
+        .wish-close:hover, .card-close-btn:hover, .fold-toggle:hover{
+          transform:translateY(-1px);
+          border-color:rgba(233,196,118,.65);
+        }
+        .copy-btn:hover, .gif-download:hover{
+          transform:translateY(-1px);
+          box-shadow:0 8px 20px rgba(233,196,118,.28);
+        }
+        .video-btn:hover{
+          transform:translateY(-1px);
+          border-color:#ff8a86;
+        }
+        .layout-switch button:hover{ color:var(--ink); }
+        .layout-switch button[aria-pressed="true"]:hover{ color:#241a04; }
+        .seg button:hover{ color:var(--ink); background:rgba(233,196,118,.07); }
+        .seg button[aria-pressed="true"]:hover{ color:var(--gold); background:#1a2f44; }
+        .step-btn:hover{ background:rgba(233,196,118,.12); }
+        .dock-select:hover, .field input:hover, .field select:hover, .bell-row select:hover{
+          border-color:rgba(233,196,118,.5);
+        }
+        /* 按下回落：和悬停同一套动作语言 */
+        .action-btn:active, .copy-btn:active, .gif-btn:active, .png-btn:active,
+        .video-btn:active, .share-save-btn:active, .preview-intro-btn:active,
+        .card-toggle-btn:active, .card-close-btn:active, .gif-download:active{
+          transform:translateY(0) scale(.97);
+        }
+        /* 主题色点：悬停微微放大，选中态不变 */
+        .swatch{ transition:transform .18s ease, border-color .18s ease; }
+        .swatch:hover{ transform:scale(1.1); }
+        /* 封面小图：整张上浮 2px，图在框内放大 */
+        .cover-thumb{ transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+        .cover-thumb img{ transition:transform .35s ease; }
+        .cover-thumb:hover{ transform:translateY(-2px); border-color:rgba(233,196,118,.6); }
+        .cover-thumb:hover img{ transform:scale(1.05); }
+        /* 大封面：图在框内缓缓放大 1.02（面板本身的倾斜由脚本控制，这里不动它） */
+        .cover-panel img{ transition:transform .6s ease; }
+        .card-face-front:hover .cover-panel img{ transform:scale(1.02); }
+        /* 挂件卡：悬停只提亮描边 */
+        .orn-item{ transition:border-color .18s ease; }
+        .orn-item:hover{ border-color:rgba(233,196,118,.45); }
+      }
+
+      @media (prefers-reduced-motion: reduce){
+        .stage-head, .card-zone, .cover-bar{ animation:none; }
       }
     </style>
   </head>
