@@ -140,12 +140,14 @@
         0%,100%{ transform:scale(1) rotate(0deg); }
         50%{ transform:scale(1.14) rotate(4deg); }
       }
+      /* 提示文字已经移出舞台、排在左页舞台下方单独一行（见下方标记），
+         不再压在画布底部的灯笼和礼物上 */
       .stage-hint{
-        position:absolute; left:0; right:0; bottom:10px; z-index:5;
+        margin:0;
+        padding:9px 12px 11px;
         text-align:center;
         font-size:13px; color:var(--ink-dim);
         pointer-events:none;
-        text-shadow:0 1px 6px rgba(0,0,0,.8);
       }
       .stage-hint b{ color:var(--gold); font-weight:500; }
 
@@ -485,6 +487,7 @@
       body.layout-desktop .bell-row .fold-body{ flex:0 0 calc(100% - 232px); margin-left:232px; }
       /* 开场行：下拉占满第一行控件列，「预览开场」落在第二行、左边缘与下拉对齐，下拉文字不被挤 */
       body.layout-desktop #introSelect{ flex:1 1 calc(100% - 232px); min-width:0; }
+      body.layout-desktop #genSelect{ flex:1 1 calc(100% - 232px); min-width:0; }
       body.layout-desktop .preview-intro-btn{ margin-left:232px; }
 
       /* ---------- 手机版布局：整体收紧，按钮变小、一排多个，段间距缩小 ---------- */
@@ -648,6 +651,7 @@
       body:not(.layout-desktop) .bell-row .fold-body{ order:5; flex:1 1 100%; }
       /* 开场行第二行：下拉占满剩下的宽度，「预览开场」跟在后面、和下拉同高 */
       body:not(.layout-desktop) #introSelect{ order:3; flex:1 1 auto; }
+      body:not(.layout-desktop) #genSelect{ order:3; flex:1 1 auto; min-width:0; }
       body:not(.layout-desktop) .preview-intro-btn{ order:4; min-height:2.25rem; padding:0 14px; font-size:13.5px; }
       /* 开场行下面单独的那颗「查看说明」：和其它行一样靠行尾、同样规格 */
       body:not(.layout-desktop) .section > .fold-toggle{ display:flex; width:fit-content; margin:10px 0 0 auto; }
@@ -667,7 +671,7 @@
       .flip-inner{
         position:relative;
         transform-style:preserve-3d;
-        transition:transform 1.05s cubic-bezier(.32,.72,.28,1);
+        transition:transform 1.35s cubic-bezier(.33,1.22,.36,1);
       }
       .card-zone.is-open .flip-inner{ transform:rotateY(-180deg); }
       .card-face{
@@ -677,7 +681,7 @@
       /* 封面（正面）：深绿卡面 + 居中竖版封面图 + 烫金光泽，点封面打开 */
       .card-face-front{
         position:absolute; inset:0; z-index:3;
-        display:grid; place-items:center;
+        display:flex; justify-content:flex-end; align-items:stretch;
         perspective:1100px;
         border-radius:16px;
         overflow:hidden;
@@ -687,14 +691,17 @@
         cursor:pointer;
       }
       .card-zone.is-open .card-face-front{ pointer-events:none; }
+      /* 封面就是内页的右页本身：宽 = 单页宽（整幅的一半）、高 = 整幅高，
+         合上和打开的尺寸严丝合缝，不再是中间一块小图和两页对不上 */
       .cover-panel{
         position:relative;
-        height:min(93%, 100%);
-        aspect-ratio:1 / 2;
-        max-width:88%;
-        border-radius:8px;
-        border:1px solid rgba(233,196,118,.75);
-        box-shadow:0 24px 60px rgba(0,0,0,.6), 0 4px 14px rgba(0,0,0,.5);
+        flex:0 0 50%;
+        width:50%;
+        height:100%;
+        border-radius:0;
+        border:0;
+        border-left:1px solid rgba(233,196,118,.75);
+        box-shadow:-22px 0 44px rgba(0,0,0,.5);
         overflow:hidden;
         background:#0a1a12;
         will-change:transform;
@@ -761,19 +768,48 @@
         background:linear-gradient(180deg, #04070c 0%, var(--bg2) 78%, #071510 100%);
         box-shadow:0 24px 60px rgba(0,0,0,.55), inset 0 0 0 1px rgba(233,196,118,.28);
       }
+      /* 内页两页一个系统：同一套深绿 + 烫金 + 米纸、同一种纸纹颗粒、同一道金色内框，
+         左页是「夜里的纸」、右页是「灯下的纸」，画风不再一边是海报一边是白纸 */
       .page-left{
         flex:1 1 50%; min-width:0;
         position:relative;
         display:flex; flex-direction:column;
+        background:
+          radial-gradient(rgba(233,196,118,.05) 1px, transparent 1.5px) 0 0 / 7px 7px,
+          linear-gradient(165deg, #0b231a 0%, #08131f 62%, #071510 100%);
         box-shadow:inset -22px 0 28px -22px rgba(0,0,0,.75);
+      }
+      .page-left::before{
+        content:""; position:absolute; inset:11px; z-index:4;
+        border:1px solid rgba(233,196,118,.38);
+        border-radius:6px;
+        pointer-events:none;
       }
       .page-right{
         flex:1 1 50%; min-width:0;
-        background:linear-gradient(155deg, #fbf5e7 0%, #f4ead3 70%, #efe2c6 100%);
+        position:relative;
+        background:
+          radial-gradient(rgba(160,125,60,.055) 1px, transparent 1.5px) 0 0 / 7px 7px,
+          linear-gradient(155deg, #fbf5e7 0%, #f4ead3 70%, #efe2c6 100%);
         color:#43331f;
         box-shadow:inset 22px 0 28px -22px rgba(120,90,40,.35), inset 0 0 0 1px rgba(160,125,60,.18);
         padding:clamp(18px, 3.4vw, 34px);
         display:flex; flex-direction:column;
+      }
+      .page-right::before{
+        content:""; position:absolute; inset:11px;
+        border:1px solid rgba(160,125,60,.45);
+        border-radius:6px;
+        pointer-events:none;
+      }
+      /* 右页下方的淡金星形水印，和左页树顶的星星呼应，纸面不再大面积空白 */
+      .page-right::after{
+        content:""; position:absolute; left:50%; bottom:9%;
+        width:132px; height:132px;
+        transform:translateX(-50%);
+        background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23a07d3c' stroke-width='.9' d='M12 2.5l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.7l7.1-.6z'/%3E%3C/svg%3E") center / contain no-repeat;
+        opacity:.13;
+        pointer-events:none;
       }
       .page-right .greeting-line{
         font-family:"Caveat", "ZCOOL KuaiLe", "Noto Serif SC", serif;
@@ -787,6 +823,9 @@
         text-align:center;
       }
       .page-right .greeting-line .greet-body{ white-space:normal; }
+      /* 祝福按词组断行：一句词组包成一个不换行的片段，换行只落在词组之间，
+         不会再把「快乐。」的「乐。」单独甩到下一行 */
+      .greeting-line .greet-body .phrase{ white-space:nowrap; }
       .page-right .greeting-line .to-name{ color:#b8352a; font-weight:400; }
       .page-right .greeting-line .greet-sign{ color:#8a6d3b; text-align:center; }
       .page-right .greeting-line .from-name{ color:#8a6d3b; font-size:1em; }
@@ -868,7 +907,7 @@
       body:not(.layout-desktop) .spread{ flex-direction:column; }
       body:not(.layout-desktop) .page-left{
         flex:none;
-        padding-bottom:36px;
+        padding-bottom:4px;
         box-shadow:inset 0 -22px 28px -22px rgba(0,0,0,.7);
       }
       body:not(.layout-desktop) .page-right{
@@ -880,7 +919,9 @@
       body:not(.layout-desktop) .cover-bar{ padding:10px 12px 4px; gap:7px 8px; }
       body:not(.layout-desktop) .cover-thumb{ width:33px; height:47px; }
       body:not(.layout-desktop) .card-toggle-btn{ padding:0 15px; font-size:13.5px; min-height:2.25rem; }
-      body:not(.layout-desktop) .cover-panel{ height:min(94%, 100%); }
+      /* 手机版内页是上下排，封面按一张竖版卡居中显示，高度仍和摊开时一样 */
+      body:not(.layout-desktop) .card-face-front{ justify-content:center; }
+      body:not(.layout-desktop) .cover-panel{ flex:none; width:min(64%, 330px); height:100%; border:1px solid rgba(233,196,118,.75); box-shadow:0 24px 60px rgba(0,0,0,.6); }
 
       @media (prefers-reduced-motion: reduce){
         .flip-inner{ transition:none; }
@@ -929,8 +970,8 @@
                     <button class="wish-close" id="wishClose" type="button">收好了</button>
                   </div>
 
-                  <p class="stage-hint">点一点 <b>树身</b> 爆金光 · 点 <b>树顶挂件</b> 许愿 · 往下有 <b>拆礼物</b></p>
                 </div>
+                <p class="stage-hint">点一点 <b>树身</b> 爆金光 · 点 <b>树顶挂件</b> 许愿 · 往下有 <b>拆礼物</b></p>
               </div>
               <div class="page-right">
                 <p class="greeting-line" id="greetingLine">愿你被这个世界温柔以待，圣诞快乐。</p>
@@ -1367,6 +1408,21 @@
         </span>
         <button type="button" class="fold-toggle" aria-expanded="false"><span class="fold-label">查看说明</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         <span class="swatch-name fold-body">视频和 GIF 共用这一档：这一档是翻开贺卡后内页的总时长（其中前 2 秒是左页的开场动画，之后是缓慢旋转的圣诞树），总时长还要再加 2 秒封面生成和约 2 秒动态翻页打开。时长越长，视频越能听完一整段完整的铃声高潮；选好后点上面「保存视频」或「保存 GIF」都按这个时长录。</span>
+      </div>
+      <div class="bell-row">
+        <label for="genSelect">生成贺卡效果（封面生成动画，视频和 GIF 共用）</label>
+        <select id="genSelect" aria-label="选择生成贺卡封面的动画效果">
+          <option value="follow" selected>跟随封面（默认，每款封面自带一种）</option>
+          <option value="gold">金粉汇聚</option>
+          <option value="star">星光点亮</option>
+          <option value="paper">纸屑拼贴</option>
+          <option value="candle">烛光显形</option>
+          <option value="neon">霓虹闪现</option>
+          <option value="ink">水墨晕染</option>
+          <option value="snow">雪花拼合</option>
+        </select>
+        <button type="button" class="fold-toggle" aria-expanded="false"><span class="fold-label">查看说明</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <span class="swatch-name fold-body">视频和 GIF 的第一段（2 秒）是把选中的封面「生成」出来。选「跟随封面」时用每款封面自带的生成动画；也可以直接指定一种效果，用在任何封面上。生成收尾会有一颗星光闪一下，接着就是翻页打开贺卡。</span>
       </div>
       <div class="bell-row">
         <label for="introSelect">内页开场（贺卡左页先播 2 秒，视频和 GIF 共用）</label>
@@ -2687,9 +2743,27 @@
         var from = fromName.value.trim();
         var html = '';
         if (to) html += '<span class="greet-to"><span class="to-name">' + escapeHtml(to) + '</span></span>';
-        html += '<span class="greet-body">' + escapeHtml(currentWish()) + '</span>';
+        html += '<span class="greet-body">' + phraseHtml(currentWish()) + '</span>';
         if (from) html += '<span class="greet-sign">—— ' + escapeHtml(from) + '</span>';
         greetingLine.innerHTML = html;
+      }
+      /* 按词组断行：把祝福按标点切成词组（标点跟在词组末尾），每个词组包成一个
+         不换行的片段，页面和录制画面都只在词组之间换行，不把单个字甩到下一行 */
+      function splitPhrases(text){
+        var out = [], cur = '';
+        for (var i = 0; i < text.length; i++){
+          cur += text[i];
+          if ('，。！？；：、,.!?;:'.indexOf(text[i]) >= 0){ out.push(cur); cur = ''; }
+        }
+        if (cur) out.push(cur);
+        return out.length ? out : [text];
+      }
+      function phraseHtml(text){
+        return splitPhrases(text).map(function(ph){
+          /* 超长的词组（比如自己写的、没标点的长句）不包不换行片段，照常折行，免得撑出页面 */
+          if (ph.length > 14) return escapeHtml(ph);
+          return '<span class="phrase">' + escapeHtml(ph) + '</span>';
+        }).join('');
       }
       function escapeHtml(s){
         return s.replace(/[&<>"']/g, function(c){
@@ -2749,6 +2823,48 @@
       var GIF_W = 1280, GIF_H = 720;
       var gifObjectUrl = null, pngObjectUrl = null;
 
+      /* 按词组折行（录制画面用）：整组放得下就整组放，放不下才换行；
+         单个词组本身比一行还长时，退回逐字折行兜底 */
+      function wrapPhrases(c, text, maxWidth, firstWidth){
+        var phrases = splitPhrases(text);
+        var lines = [], line = '';
+        var avail = (firstWidth != null ? firstWidth : maxWidth);
+        function pushLine(){ lines.push(line); line = ''; avail = maxWidth; }
+        for (var i = 0; i < phrases.length; i++){
+          var ph = phrases[i];
+          if (!line && c.measureText(ph).width > avail){
+            var segs = wrapLines(c, ph, avail);
+            for (var s = 0; s < segs.length; s++){
+              if (s < segs.length - 1){ line = segs[s]; pushLine(); }
+              else line = segs[s];
+            }
+            continue;
+          }
+          if (line && c.measureText(line + ph).width > avail) pushLine();
+          line += ph;
+        }
+        if (line) lines.push(line);
+        /* 兜底修正：任何一行都不能以标点开头——把上一行末尾的字挪下来 */
+        var PUNCT_HEAD = '，。！？；：、,.!?;:%」』）】';
+        for (var fi = 1; fi < lines.length; fi++){
+          while (lines[fi] && PUNCT_HEAD.indexOf(lines[fi].charAt(0)) >= 0 && lines[fi - 1].length > 1){
+            lines[fi] = lines[fi - 1].charAt(lines[fi - 1].length - 1) + lines[fi];
+            lines[fi - 1] = lines[fi - 1].slice(0, -1);
+          }
+        }
+        /* 兜底修正二：任何一行不能只剩一两个字（比如「望，」「现。」）——
+           从上一行末尾匀一两个字下来（上一行以标点结尾时不挪，免得标点跑到行首） */
+        for (var oi = 1; oi < lines.length; oi++){
+          var guard = 0;
+          while (lines[oi].length <= 2 && lines[oi - 1].length > 3 && guard < 3
+            && PUNCT_HEAD.indexOf(lines[oi - 1].charAt(lines[oi - 1].length - 1)) < 0){
+            lines[oi] = lines[oi - 1].charAt(lines[oi - 1].length - 1) + lines[oi];
+            lines[oi - 1] = lines[oi - 1].slice(0, -1);
+            guard++;
+          }
+        }
+        return lines;
+      }
       function wrapLines(c, text, maxWidth){
         var lines = [], line = '';
         for (var i = 0; i < text.length; i++){
@@ -2863,20 +2979,7 @@
         }
         var indW = octx.measureText('　　').width;
         var bodyText = currentWish();
-        var bodyLines = [];
-        var rest = bodyText;
-        var firstLine = true;
-        while (rest){
-          var avail = colW - (firstLine ? indW : 0);
-          if (octx.measureText(rest).width <= avail){ bodyLines.push(rest); rest = ''; }
-          else {
-            var segs = wrapLines(octx, rest, avail);
-            bodyLines.push(segs[0]);
-            rest = rest.slice(segs[0].length);
-          }
-          firstLine = false;
-          if (bodyLines.length > 5) break;
-        }
+        var bodyLines = wrapPhrases(octx, bodyText, colW, colW - indW);
         if (!bodyLines.length) bodyLines = [bodyText];
         bodyLines = bodyLines.slice(0, from ? 5 : 6);
         for (var li = 0; li < bodyLines.length; li++){
@@ -2897,11 +3000,13 @@
 
       /* ============ 录制流程（GIF / 视频共用）：生成封面 → 翻页打开 → 内页 ============
          总时长 = 2 秒封面生成 + 约 2 秒（1.8 秒）动态翻页 + 所选时长（这一档是内页总时长）。
-         第一段按当前选中的封面播一段「从无到有生成封面」的动画（9 款封面各一套，
-         见 drawCoverGenFrame），生成全程带极轻微倾斜、烫金光泽扫过和飘雪，不是静止死帧，
-         结束时封面完整呈现；第二段像真纸一样翻页打开：整页绕中间竖轴翻过去，走弹簧式缓动
-         （起手慢、中段加速、落点带回弹），纸面会弯曲、能看到纸的背面，背面就是内页
-         （见 drawFlipFrame），纸纹明暗与烫金反光都随翻页角度变；
+         第一段按「生成贺卡效果」的选择播一段「从无到有生成封面」的动画（默认跟随封面、
+         9 款封面各一套，也可指定金粉汇聚 / 星光点亮 / 纸屑拼贴 / 烛光显形 / 霓虹闪现 /
+         水墨晕染 / 雪花拼合，见 drawCoverGenFrame），生成全程带极轻微倾斜、烫金光泽扫过
+         和飘雪，不是静止死帧，收尾星光一闪后封面完整呈现；第二段像真纸一样翻页打开：
+         只有封面这一页绕书脊翻过去（见 drawFlipFrame），角度走三段式——预备蓄势 →
+         弧线主翻页 → 落点回弹约 3%，纸面会弯曲、能看到纸的背面（内页左页），纸纹明暗与
+         烫金反光都随翻页角度变，落点金粉迸发接进内页；
          第三段内页：左页先播所选的 2 秒开场（和以前同一套 drawIntroFrame，只是在左页的位置播），
          开场结尾顺着光渐变到舞台上的树，树同时缓缓生长到原尺寸、带少量金色微光上飘点缀，
          之后一直是均匀偏慢旋转的圣诞树；右页祝福语在树转起来约 0.5 秒后才逐行淡入上浮。
@@ -2938,17 +3043,23 @@
       var currentCoverIdx = 0;
       function currentCoverName(){ return COVER_NAMES[currentCoverIdx] || COVER_NAMES[0]; }
 
-      /* 贺卡封面画面（录制用）：和页面封面同款——深绿卡面 + 竖版封面图 + 金框 + 烫金光泽缓缓扫过 */
-      function drawCoverScene(octx, FW, FH, ct){
-        var ts = FW / 1280;
-        var bg = octx.createRadialGradient(FW * 0.5, FH * 0.28, 60, FW * 0.5, FH * 0.28, FW * 0.75);
+      /* 录制三段共用的「桌面」底：同一片深绿，生成 / 翻页 / 内页之间不换背景、不跳色 */
+      function drawDeskBg(octx, FW, FH){
+        var bg = octx.createRadialGradient(FW * 0.5, FH * 0.30, 60, FW * 0.5, FH * 0.30, FW * 0.78);
         bg.addColorStop(0, '#1a4030');
         bg.addColorStop(0.55, '#0c271c');
         bg.addColorStop(1, '#06150f');
         octx.fillStyle = bg;
         octx.fillRect(0, 0, FW, FH);
-        var ph = FH * 0.86, pw = ph / 2;
-        var px = (FW - pw) / 2, py = (FH - ph) / 2;
+      }
+      /* 贺卡封面画面（录制用）：和页面封面同款——深绿卡面 + 竖版封面图 + 金框 + 烫金光泽缓缓扫过。
+         封面就摆在内页右页的位置上（书脊在画面正中），合上多大、打开单页就多大 */
+      function drawCoverScene(octx, FW, FH, ct){
+        var ts = FW / 1280;
+        drawDeskBg(octx, FW, FH);
+        var CR0 = coverRect(FW, FH);
+        var pw = CR0.w, ph = CR0.h;
+        var px = CR0.x, py = CR0.y;
         octx.save();
         octx.shadowColor = 'rgba(0,0,0,.6)';
         octx.shadowBlur = 42 * ts;
@@ -2987,7 +3098,7 @@
         octx.textBaseline = 'alphabetic';
         octx.shadowColor = 'rgba(233,196,118,.5)';
         octx.shadowBlur = 12 * ts;
-        octx.fillText('Merry Christmas', FW / 2, py + ph - 26 * ts);
+        octx.fillText('Merry Christmas', px + pw / 2, py + ph - 26 * ts);
         octx.restore();
         octx.textAlign = 'left';
         octx.shadowBlur = 0;
@@ -3000,10 +3111,11 @@
         octx.strokeRect(px + 9 * ts, py + 9 * ts, pw - 18 * ts, ph - 18 * ts);
       }
 
-      /* 封面在录制画面里的落点（和 drawCoverScene 完全一致）：竖版封面居中 */
+      /* 封面在录制画面里的落点（和 drawCoverScene 完全一致）：竖版 1:2，摆在右页的位置——
+         左边缘就是书脊（画面正中）；内页单页和它同宽同高，摊开总宽 = 2×单页宽、总高 = 单页高 */
       function coverRect(FW, FH){
-        var ph = FH * 0.86, pw = ph / 2;
-        return { x: (FW - pw) / 2, y: (FH - ph) / 2, w: pw, h: ph };
+        var ph = FH * 0.90, pw = ph / 2;
+        return { x: FW / 2, y: (FH - ph) / 2, w: pw, h: ph };
       }
       var recGenCanvas = null;
       /* 第一段：生成贺卡封面（约 2 秒）——按当前选中的封面各播一套「从无到有」的生成动画：
@@ -3019,16 +3131,19 @@
         if (!recGenCanvas) recGenCanvas = document.createElement('canvas');
         if (recGenCanvas.width !== FW || recGenCanvas.height !== FH){ recGenCanvas.width = FW; recGenCanvas.height = FH; }
         drawCoverScene(recGenCanvas.getContext('2d'), FW, FH, ct);
-        var bg = octx.createRadialGradient(FW * 0.5, FH * 0.28, 60, FW * 0.5, FH * 0.28, FW * 0.75);
-        bg.addColorStop(0, '#1a4030');
-        bg.addColorStop(0.55, '#0c271c');
-        bg.addColorStop(1, '#06150f');
-        octx.fillStyle = bg;
-        octx.fillRect(0, 0, FW, FH);
+        drawDeskBg(octx, FW, FH);
         var R = coverRect(FW, FH);
         var p = Math.max(0, Math.min(ct / COVER_GEN_SEC, 1));
         var pe = easeOutCubic(p);
+        /* 生成效果：默认跟随封面（每款封面自带一套）；用户在「生成贺卡效果」里指定了
+           就用指定的那一套，画法和封面自带的同源——金粉汇聚 = 小屋款、星光点亮 = 麋鹿款、
+           烛光显形 = 壁炉款、雪花拼合 = 雪人款、纸屑拼贴 = 剪纸款、霓虹闪现 = 霓虹款，
+           水墨晕染是新加的一套（idx 9） */
         var idx = currentCoverIdx;
+        if (genKey !== 'follow'){
+          var genMap = { gold: 0, star: 1, candle: 2, snow: 3, paper: 5, ink: 9, neon: 8 };
+          if (genMap[genKey] != null) idx = genMap[genKey];
+        }
         var cx = R.x + R.w / 2, cy = R.y + R.h / 2;
         var maxR = Math.sqrt(R.w * R.w + R.h * R.h) / 2;
         octx.save();
@@ -3090,6 +3205,20 @@
           octx.globalAlpha = Math.pow(pe, 1.3);
           octx.translate(cx, cy); octx.scale(sc7, sc7); octx.translate(-cx, -cy);
           octx.drawImage(recGenCanvas, 0, 0);
+        } else if (idx === 9){
+          /* 水墨晕染：几团墨晕从封面各处洇开，洇到哪里封面显到哪里，边缘带着墨色 */
+          octx.globalAlpha = Math.min(1, pe * 1.2);
+          octx.beginPath();
+          for (var ic = 0; ic < 5; ic++){
+            var icx = cx + (introRand(ic * 3 + 1) - 0.5) * R.w * 0.72;
+            var icy = cy + (introRand(ic * 3 + 2) - 0.5) * R.h * 0.72;
+            var icr = Math.max(1, pe * maxR * 0.66);
+            octx.moveTo(icx + icr, icy);
+            octx.arc(icx, icy, icr, 0, 6.2832);
+          }
+          octx.clip();
+          octx.drawImage(recGenCanvas, 0, 0);
+          octx.globalAlpha = 1;
         } else {
           /* 粒子汇聚成画：透明度渐显 + 轻微由小到大落位 */
           var sc0 = 0.94 + 0.06 * pe;
@@ -3216,6 +3345,40 @@
             var twk8 = 0.55 + 0.45 * Math.sin(ct * 7 + n8 * 2.1);
             glowDot(octx, R.x + introRand(n8 * 4 + 1) * R.w, R.y + introRand(n8 * 4 + 2) * R.h, 2.4, n8 % 2 ? '#ff5ce1' : '#54e0ff', 0.75 * twk8);
           }
+        } else if (idx === 9){
+          /* 水墨晕染的点缀：深青墨圈在封面四周洇开又变淡，像墨滴落进水里 */
+          for (var ik = 0; ik < 26; ik++){
+            if (introRand(ik * 3 + 3) > p * 1.25) continue;
+            var kx = cx + (introRand(ik * 4 + 1) - 0.5) * R.w * 1.2;
+            var ky = cy + (introRand(ik * 4 + 2) - 0.5) * R.h * 1.12;
+            octx.save();
+            octx.strokeStyle = 'rgba(38,64,58,' + (0.38 * (1 - p * 0.55)).toFixed(3) + ')';
+            octx.lineWidth = 1.4;
+            octx.beginPath();
+            octx.arc(kx, ky, 2 + introRand(ik * 4 + 4) * 6 * pe, 0, 6.2832);
+            octx.stroke();
+            octx.restore();
+          }
+        }
+        /* 生成收尾星光一闪（所有效果共用）：进度过 0.9 后，封面上方一颗四角星
+           亮起、放大又收掉，给「生成 → 翻页」的转场一个抓眼的落点 */
+        if (p > 0.9){
+          var fk = (p - 0.9) / 0.1;
+          var fa = Math.sin(fk * Math.PI);
+          var fus = FW / 1280;
+          var fsx = cx, fsy = R.y + R.h * 0.15, fsr = (8 + 30 * fk) * fus;
+          octx.save();
+          octx.globalAlpha = fa;
+          octx.fillStyle = '#ffe9ad';
+          octx.beginPath();
+          octx.moveTo(fsx, fsy - fsr);
+          octx.quadraticCurveTo(fsx, fsy, fsx + fsr, fsy);
+          octx.quadraticCurveTo(fsx, fsy, fsx, fsy + fsr);
+          octx.quadraticCurveTo(fsx, fsy, fsx - fsr, fsy);
+          octx.quadraticCurveTo(fsx, fsy, fsx, fsy - fsr);
+          octx.fill();
+          octx.restore();
+          glowDot(octx, fsx, fsy, 3.2 * fus, '#fff3c4', 0.9 * fa);
         }
         /* 全程飘雪（和翻页、内页同一批，按录制全局时间走）：生成这 2 秒雪也一直在下 */
         drawRecSnow(octx, FW, FH, ct);
@@ -3227,17 +3390,26 @@
       function drawTreeIntoRect(octx, rx, ry, rw, rh){
         var cw = canvas.width, ch = canvas.height;
         if (!cw || !ch) return;
-        var s = Math.max(rw / cw, rh / ch);
-        var dw = cw * s, dh = ch * s;
-        var dx = rx + (rw - dw) / 2, dy = ry + (rh - dh) / 2;
+        /* 先从舞台上裁出「树所在的区域」（和静态图 drawCardFrame 同一套几何：整棵树连同
+           挂件、灯带、树干和树底两侧的灯笼都入镜），再把这块区域按原比例完整放进目标
+           矩形、底部对齐。内页单页是 1:2 竖版，整幅舞台硬裁会把灯笼和树冠下沿切掉，
+           区域完整放入则都保得住，上方留白正好是夜空 */
+        var cTreeH = ch * 0.81;
+        var cMaxR = Math.min(cw * 0.42, cTreeH * 0.46);
+        var halfW = cMaxR * 1.18 + ch * 0.05;
+        var sx0 = Math.max(0, cw / 2 - halfW), sw0 = Math.min(cw - sx0, halfW * 2);
+        var sy0 = ch * 0.01, sh0 = ch * 0.99;
+        var s = Math.min(rw / sw0, rh / sh0);
+        var dw = sw0 * s, dh = sh0 * s;
+        var dx = rx + (rw - dw) / 2, dy = ry + rh - dh;
         octx.save();
         octx.beginPath();
         octx.rect(rx, ry, rw, rh);
         octx.clip();
         try {
-          octx.drawImage(canvasBack, dx, dy, dw, dh);
-          octx.drawImage(canvas, dx, dy, dw, dh);
-          octx.drawImage(canvasFront, dx, dy, dw, dh);
+          octx.drawImage(canvasBack, sx0, sy0, sw0, sh0, dx, dy, dw, dh);
+          octx.drawImage(canvas, sx0, sy0, sw0, sh0, dx, dy, dw, dh);
+          octx.drawImage(canvasFront, sx0, sy0, sw0, sh0, dx, dy, dw, dh);
         } catch (e) {}
         octx.restore();
         /* 树顶挂件是舞台上的 HTML 按钮、画布里没有，按它在舞台上的真实位置补画（算法同 drawCardFrame） */
@@ -3250,8 +3422,8 @@
         var svgCssW = parseFloat(getComputedStyle(topSvg).width) || 46;
         var devX = (bRect.left + bRect.width / 2 - cRect.left) / cRect.width * cw;
         var devY = (bRect.top + bRect.height / 2 - cRect.top) / cRect.height * ch;
-        var dstCx = dx + devX * s;
-        var dstCy = dy + devY * s;
+        var dstCx = dx + (devX - sx0) * s;
+        var dstCy = dy + (devY - sy0) * s;
         var dstW = svgCssW / cRect.width * cw * s;
         if (!(dstW > 0)) return;
         var phs = (performance.now() % 2200) / 2200;
@@ -3287,19 +3459,54 @@
         octx.restore();
       }
 
+      /* 内页两页共用的装饰（录制用）：同一道金色内框、同一种纸纹颗粒、四角同一朵小雪花，
+         左页用亮金、右页用沉金——两页是同一张纸的正反两面，画风不再一边海报一边白纸 */
+      function drawPageDeco(octx, x, y, w, h, ts, dark){
+        var frameCol = dark ? 'rgba(233,196,118,.40)' : 'rgba(160,125,60,.50)';
+        var flakeCol = dark ? 'rgba(233,196,118,.55)' : 'rgba(160,125,60,.62)';
+        var grainCol = dark ? '233,196,118' : '160,125,60';
+        octx.save();
+        /* 纸纹颗粒：位置由 introRand 定死，逐帧不抖 */
+        octx.fillStyle = 'rgba(' + grainCol + ',.05)';
+        for (var gi = 0; gi < 110; gi++){
+          var gx = x + introRand(gi * 3 + 1) * w;
+          var gy = y + introRand(gi * 3 + 2) * h;
+          octx.fillRect(gx, gy, 1.6 * ts, 1.6 * ts);
+        }
+        /* 金色内框 */
+        octx.strokeStyle = frameCol;
+        octx.lineWidth = Math.max(1, 1.2 * ts);
+        octx.strokeRect(x + 13 * ts, y + 13 * ts, w - 26 * ts, h - 26 * ts);
+        /* 四角小雪花：三道交叉线 + 中心一点，两页同款 */
+        octx.strokeStyle = flakeCol;
+        octx.lineWidth = Math.max(1, 1.1 * ts);
+        octx.lineCap = 'round';
+        var corners = [[x + 30 * ts, y + 30 * ts], [x + w - 30 * ts, y + 30 * ts], [x + 30 * ts, y + h - 30 * ts], [x + w - 30 * ts, y + h - 30 * ts]];
+        for (var ci = 0; ci < 4; ci++){
+          var ccx = corners[ci][0], ccy = corners[ci][1], cr = 7 * ts;
+          octx.beginPath();
+          for (var ai = 0; ai < 3; ai++){
+            var aa = ai * Math.PI / 3;
+            octx.moveTo(ccx - Math.cos(aa) * cr, ccy - Math.sin(aa) * cr);
+            octx.lineTo(ccx + Math.cos(aa) * cr, ccy + Math.sin(aa) * cr);
+          }
+          octx.stroke();
+          octx.fillStyle = flakeCol;
+          octx.beginPath(); octx.arc(ccx, ccy, 1.3 * ts, 0, 6.2832); octx.fill();
+        }
+        octx.restore();
+      }
       /* 内页画面（录制用）：摊开的两页——右页是米白纸面 + 手写体祝福（收礼人名字、祝福语、
          落款全部居中，树转起来约 0.5 秒后逐行淡入上浮）；左页先播所选开场（t 是内页时间，
          前约 2 秒），开场结尾顺着光渐变到舞台上的树，树同时缓缓生长到原尺寸，
-         之后一直是均匀偏慢旋转的树 */
+         之后一直是均匀偏慢旋转的树。
+         尺寸和封面严丝合缝：单页 = 封面同宽同高（1:2 竖版），摊开总宽 = 2×单页宽、总高 = 单页高，
+         整本书摆在画面正中，书脊就是封面的左边缘 */
       function drawSpreadFrame(octx, FW, FH, t){
         var ts = FW / 1280;
-        var grad = octx.createLinearGradient(0, 0, FW, 0);
-        grad.addColorStop(0, '#04070c');
-        grad.addColorStop(0.55, '#08131f');
-        grad.addColorStop(1, '#071510');
-        octx.fillStyle = grad;
-        octx.fillRect(0, 0, FW, FH);
-        var bx = 64 * ts, by = 40 * ts, bw = FW - 128 * ts, bh = FH - 80 * ts;
+        drawDeskBg(octx, FW, FH);
+        var CR = coverRect(FW, FH);
+        var bx = CR.x - CR.w, by = CR.y, bw = CR.w * 2, bh = CR.h;
         var spine = bx + bw / 2;
         octx.fillStyle = '#08131f';
         octx.fillRect(bx, by, bw / 2, bh);
@@ -3309,6 +3516,13 @@
         pg.addColorStop(1, '#efe2c6');
         octx.fillStyle = pg;
         octx.fillRect(spine, by, bw / 2, bh);
+        drawPageDeco(octx, spine, by, bw / 2, bh, ts, false);
+        /* 右页下方一颗淡金星水印，和左页树顶的星星呼应，纸面不再大面积空白 */
+        octx.save();
+        octx.globalAlpha = 0.08;
+        octx.translate(spine + bw / 4, by + bh * 0.80);
+        paintShape(octx, 'star', 56 * ts);
+        octx.restore();
         /* 左页：内页前约 2 秒先在左页的位置播所选开场（画到与左页同尺寸的离屏画布再贴进来，
            开场结尾的淡入目标换成左页里的树画面，渐变完正好接上旋转的树，没有硬切）；
            2 秒后左页就是用户正在装饰的这棵树 */
@@ -3336,6 +3550,8 @@
             drawTreeGrow(octx, bx, by, pw2, ph2, t);
           }
         })();
+        /* 左页的金框 / 纸纹 / 角花盖在树画面之上，和右页同一套装饰 */
+        drawPageDeco(octx, bx, by, bw / 2, bh, ts, true);
         /* 树生长期间的点缀：少量金色微光在左页里缓缓上飘、闪烁，个头小、数量少，
            只绕着树活动，不遮树、也不飘到右页文字上；长满后自动消失 */
         (function(){
@@ -3361,28 +3577,34 @@
         shg.addColorStop(1, 'rgba(0,0,0,0)');
         octx.fillStyle = shg;
         octx.fillRect(spine - 26 * ts, by, 52 * ts, bh);
+        /* 一团暖光压在书脊上方、同时漫到两页：灯光连续跨过中缝，两页像被同一盏灯照着 */
+        var spill = octx.createRadialGradient(spine, by + bh * 0.16, 10, spine, by + bh * 0.16, bw * 0.52);
+        spill.addColorStop(0, 'rgba(255,196,100,.07)');
+        spill.addColorStop(1, 'rgba(255,196,100,0)');
+        octx.fillStyle = spill;
+        octx.fillRect(bx, by, bw, bh);
         /* 右页祝福：收礼人名字、祝福语、落款全部居中（和页面右页一致），
            字体和贺卡右页同一套（拉丁 Caveat、中文站酷快乐体） */
         var to = toName.value.trim();
         var from = fromName.value.trim();
         octx.fillStyle = '#43331f';
-        octx.font = (34 * ts) + 'px "Caveat", "ZCOOL KuaiLe", "Noto Serif SC", serif';
+        octx.font = (32 * ts) + 'px "Caveat", "ZCOOL KuaiLe", "Noto Serif SC", serif';
         octx.textAlign = 'center';
         octx.textBaseline = 'alphabetic';
-        var colW = bw / 2 - 92 * ts, colCx = spine + bw / 4, lineH = 62 * ts, y = by + 108 * ts;
+        var colW = bw / 2 - 64 * ts, colCx = spine + bw / 4, lineH = 62 * ts, y = by + 108 * ts;
         var lines = [];
         if (to) lines.push({ text: to, color: '#b8352a' });
         var bodyText = currentWish();
-        var bodyLines = wrapLines(octx, bodyText, colW);
+        var bodyLines = wrapPhrases(octx, bodyText, colW);
         if (!bodyLines.length) bodyLines = [bodyText];
         bodyLines = bodyLines.slice(0, from ? 6 : 7);
         for (var li = 0; li < bodyLines.length; li++) lines.push({ text: bodyLines[li], color: '#43331f' });
         if (from) lines.push({ text: '—— ' + from, color: '#8a6d3b' });
         /* 逐行淡入上浮：树转起来（内页 t=2 起）约 0.5 秒后才开始，名字 → 祝福每一行 → 落款
-           依次错开约 0.22 秒、每行约 0.55 秒淡入并轻轻上浮落位，不和树同时出现 */
+           依次错开 0.055 秒（全部行错开的总跨度压在 0.5 秒内）、每行约 0.5 秒淡入并轻轻上浮落位 */
         var TEXT_T0 = INTRO_SEC + 0.5;
         for (var lj = 0; lj < lines.length; lj++){
-          var lk = (t - TEXT_T0 - lj * 0.22) / 0.55;
+          var lk = (t - TEXT_T0 - lj * 0.055) / 0.5;
           if (lk > 0){
             var le = easeOutCubic(Math.min(lk, 1));
             octx.save();
@@ -3399,21 +3621,59 @@
         octx.lineWidth = 3;
         roundRectPath(octx, bx, by, bw, bh, 10 * ts);
         octx.stroke();
+        /* 翻页落点的余韵（和翻页尾巴的金粉迸发是同一场，见 drawLandingBurst）：
+           内页刚打开的半秒里金粉继续散开、一道光横扫过整幅摊开的书 */
+        if (t < 0.55) drawLandingBurst(octx, FW, FH, 0.35 + 0.65 * (t / 0.55), spine, by, bh);
+        if (t < 0.45){
+          var swp = t / 0.45;
+          var sxp = bx + bw * swp;
+          var lg = octx.createLinearGradient(sxp - 90 * ts, 0, sxp + 90 * ts, 0);
+          lg.addColorStop(0, 'rgba(255,226,150,0)');
+          lg.addColorStop(0.5, 'rgba(255,226,150,' + (0.20 * (1 - swp)).toFixed(3) + ')');
+          lg.addColorStop(1, 'rgba(255,226,150,0)');
+          octx.save();
+          octx.beginPath();
+          octx.rect(bx, by, bw, bh);
+          octx.clip();
+          octx.fillStyle = lg;
+          octx.fillRect(bx, by, bw, bh);
+          octx.restore();
+        }
         /* 全程飘雪（和生成、翻页同一批，按录制全局时间走）：翻页前后雪不断；
            渲染翻页底图时 recSnowOff 关掉这一层，由翻页画面统一补画 */
         if (!recSnowOff) drawRecSnow(octx, FW, FH, t + recBaseSec());
       }
 
+      /* 翻页落点的金粉迸发：一场迸发拆在翻页尾巴和内页开头两段画（prog 0→0.35 在翻页里、
+         0.35→1 在内页里），30 颗金粉从书脊向外飞散 + 一圈金色光环扩散，是转场的高光时刻 */
+      function drawLandingBurst(octx, FW, FH, prog, spine, by, pageH){
+        if (prog <= 0 || prog >= 1) return;
+        var ts = FW / 1280;
+        var cxB = spine, cyB = by + pageH * 0.52;
+        var pe = easeOutCubic(prog);
+        octx.save();
+        for (var i = 0; i < 30; i++){
+          var ang = introRand(i * 3 + 1) * 6.2832;
+          var dist = (30 + introRand(i * 3 + 2) * 150) * ts * pe;
+          glowDot(octx, cxB + Math.cos(ang) * dist, cyB + Math.sin(ang) * dist * 0.72 + prog * prog * 26 * ts,
+            (1.6 + introRand(i * 3 + 3) * 2.2) * ts, i % 3 ? '#ffd34d' : '#ffe9ad', 0.85 * (1 - prog));
+        }
+        octx.strokeStyle = 'rgba(255,220,140,' + (0.5 * (1 - prog)).toFixed(3) + ')';
+        octx.lineWidth = 2.5 * ts;
+        octx.beginPath();
+        octx.ellipse(cxB, cyB, (20 + 190 * pe) * ts, (14 + 120 * pe) * ts, 0, 0, 6.2832);
+        octx.stroke();
+        octx.restore();
+      }
       var recOffA = null, recOffB = null;
-      /* 翻页画面（约 1.8 秒）：像真纸一样翻页——整页绕中间竖轴翻过去，但不是刚性平板：
-         页面切成 56 条竖条逐条投影，每条的局部角度从轴心向两边被弯曲拖慢（离轴越远转得越滞后），
-         投影位置从轴心逐条累加出来，翻到一半时整页弓成一道弧，看得到纸张弯曲；
-         每条正反面分开判：局部角度还没过 90° 的是封面正面、过了的是纸的背面（内页），
-         正反交界随翻页从轴心向两边推进，和真纸翻页时露出背面的过程一样。
-         再叠一层跟着弯曲走的明暗（接近侧面时压暗）、一道扫过纸面的高光和一层随角度变的
-         烫金反光；翻页角度走弹簧式缓动（easeSpringFlip：起手慢、中段加速、落点回弹收尾）；
-         最上层再补画全程共用的飘雪（按全局时间，和前后两段同一批雪）；
-         首帧和完整封面严丝合缝、末帧和内页严丝合缝，前后衔接没有硬切 */
+      /* 翻页画面（约 1.8 秒）：真纸翻页——翻动的只有封面这一页纸，绕书脊（画面正中）转过去：
+         合上时它严丝合缝盖在右页上，掀起后右页从自由边一侧逐渐露出来，过 90° 后看到的是
+         纸的背面（= 内页左页），落位时正好盖满左页。纸切成 40 条逐条投影，每条的局部角度
+         被弯曲拖慢（离书脊越远转得越滞后），投影位置从书脊逐条累加，翻到一半时弓成一道弧。
+         三层动效齐全（Motion Design 规范）：主动作 = 三段式角度（flipTheta：预备蓄势 →
+         弧线主翻页 → 落点回弹 3%）；次要动作 = 随角度走的明暗 / 高光 / 烫金反光 + 比纸晚到
+         约 50ms 的投影；环境动作 = 全程共用的飘雪不断。落点前金粉迸发（drawLandingBurst），
+         余韵接进内页开头。首帧 = 完整封面、末帧 = 内页首帧，前后没有硬切 */
       function drawFlipFrame(octx, FW, FH, t){
         if (!recOffA){
           recOffA = document.createElement('canvas');
@@ -3428,85 +3688,91 @@
         recSnowOff = true;
         drawSpreadFrame(recOffB.getContext('2d'), FW, FH, 0);
         recSnowOff = false;
-        var grad = octx.createLinearGradient(0, 0, FW, 0);
-        grad.addColorStop(0, '#04070c');
-        grad.addColorStop(0.55, '#08131f');
-        grad.addColorStop(1, '#071510');
-        octx.fillStyle = grad;
-        octx.fillRect(0, 0, FW, FH);
+        var ts = FW / 1280;
+        var CR = coverRect(FW, FH);
+        var spine = CR.x, by = CR.y, pageW = CR.w, pageH = CR.h;
+        /* 桌面（和生成、内页同一张）+ 右页垫底：封面掀起多少，右页就露出来多少 */
+        drawDeskBg(octx, FW, FH);
+        octx.drawImage(recOffB, spine, by, pageW, pageH, spine, by, pageW, pageH);
         var k = Math.min(Math.max((t - COVER_GEN_SEC) / REC_FLIP_SEC, 0), 1);
-        /* 弹簧式缓动（替代匀速 / 普通 easeInOut）：起手稍慢、中段加速、落点冲过一点再回弹收尾；
-           全程同一机位、同一背景，角度在首尾精确取 0 / π，前接完整封面、后接内页首帧 */
-        var theta = easeSpringFlip(k) * Math.PI;
-        var bend = Math.sin(theta);           /* 弯曲量：首尾为 0、翻到正侧面时最大 */
-        var cx = FW / 2;
-        var N = 56, sw = FW / N, mid = N / 2;
-        /* 局部角度：θ(f) = θ − 弯曲 × sinθ × f（f 是离轴的归一化距离，右正左负）；
-           从轴心逐条累加投影位置，得到每条的左右两条边 bx[] 和每条的局部余弦 ca[] */
-        var bx = new Array(N + 1), ca = new Array(N);
-        bx[mid] = cx;
-        var j, f, la;
-        for (j = mid; j < N; j++){
-          f = ((j + 0.5) / N - 0.5) * 2;
-          la = theta - 0.55 * bend * f;
-          ca[j] = Math.cos(la);
-          bx[j + 1] = bx[j] + sw * ca[j];
+        var theta = flipTheta(k);
+        var bend = Math.sin(Math.min(Math.max(theta, 0), Math.PI));
+        /* 封面静止时的落影（和生成段末帧同一片）：纸掀起来后逐渐让位给下面的动态软影，
+           不然翻页第一帧封面四周的影子会突然消失 */
+        if (bend < 0.98){
+          octx.save();
+          octx.globalAlpha = 1 - bend;
+          octx.shadowColor = 'rgba(0,0,0,.6)';
+          octx.shadowBlur = 42 * ts;
+          octx.fillStyle = '#0a1a12';
+          octx.fillRect(spine, by, pageW, pageH);
+          octx.restore();
         }
-        for (j = mid - 1; j >= 0; j--){
-          f = ((j + 0.5) / N - 0.5) * 2;
-          la = theta - 0.55 * bend * f;
+        /* 纸的投影比纸晚到约 50ms：影子的角度取稍早一拍的进度 */
+        var thetaSh = flipTheta(Math.max(0, k - 0.028));
+        var M = 40, sw = pageW / M;
+        /* 局部角度：离书脊越远滞后越多；投影边从书脊逐条累加 */
+        var e = new Array(M + 1), ca = new Array(M);
+        e[0] = spine;
+        var j, la;
+        for (j = 0; j < M; j++){
+          la = theta - 0.55 * bend * ((j + 0.5) / M);
           ca[j] = Math.cos(la);
-          bx[j] = bx[j + 1] - sw * ca[j];
+          e[j + 1] = e[j] + sw * ca[j];
         }
-        /* 纸页在桌面上拖出一片软影，宽度跟着投影走 */
+        /* 纸页在书下拖出一片软影，位置跟着投影的自由边走 */
         if (bend > 0.02){
-          var shw = Math.max(bx[N] - bx[0], 10);
-          var shg2 = octx.createRadialGradient(cx, FH * 0.96, 6, cx, FH * 0.96, shw * 0.62);
-          shg2.addColorStop(0, 'rgba(0,0,0,' + (0.4 * bend).toFixed(3) + ')');
+          var shX1 = spine + pageW * Math.cos(thetaSh);
+          var shCx = (spine + shX1) / 2;
+          var shW = Math.max(Math.abs(shX1 - spine), 12 * ts);
+          var shg2 = octx.createRadialGradient(shCx, by + pageH + 4 * ts, 4, shCx, by + pageH + 4 * ts, shW * 0.62);
+          shg2.addColorStop(0, 'rgba(0,0,0,' + (0.38 * bend).toFixed(3) + ')');
           shg2.addColorStop(1, 'rgba(0,0,0,0)');
           octx.fillStyle = shg2;
           octx.beginPath();
-          octx.ellipse(cx, FH * 0.96, shw * 0.62, FH * 0.05, 0, 0, 6.2832);
+          octx.ellipse(shCx, by + pageH + 4 * ts, shW * 0.62, FH * 0.035, 0, 0, 6.2832);
           octx.fill();
         }
         var hlU = 0.5 + (k - 0.5) * 0.7;      /* 高光带随翻页扫过纸面 */
-        for (j = 0; j < N; j++){
-          var u = (j + 0.5) / N;
-          var x0 = bx[j], x1 = bx[j + 1];
+        for (j = 0; j < M; j++){
+          var u = (j + 0.5) / M;
+          var x0 = e[j], x1 = e[j + 1];
           var dw = x1 - x0;
           if (Math.abs(dw) < 0.4) continue;
-          var bowY = -bend * Math.sin(Math.PI * u) * FH * 0.012;
+          var bowY = by - bend * Math.sin(Math.PI * u) * pageH * 0.016;
           var hScale = 1 - 0.022 * bend * Math.sin(Math.PI * u);
+          var dh = pageH * hScale;
           octx.save();
           if (ca[j] >= 0){
-            /* 正面（封面）：源条和目标条同向 */
-            octx.drawImage(recOffA, j * sw, 0, sw, FH, x0, bowY, dw + 0.7, FH * hScale);
+            /* 正面（封面）：源取封面图上对应的一条，同向落下 */
+            octx.drawImage(recOffA, spine + j * sw, by, sw, pageH, x0, bowY, dw + 0.7, dh);
           } else {
-            /* 背面（纸的背面 = 内页）：源取内页镜像位置的一条，落点左右对调，
+            /* 背面（纸的背面 = 内页左页）：源取左页对应位置的一条，
                翻到底时正好和内页原图逐像素对齐 */
-            octx.drawImage(recOffB, FW - (j + 1) * sw, 0, sw, FH, x1, bowY, -dw + 0.7, FH * hScale);
+            octx.drawImage(recOffB, spine - (j + 1) * sw, by, sw, pageH, x1, bowY, -dw + 0.7, dh);
           }
           /* 明暗：越接近侧面（|cos| 越小）越暗，弓背处再压一层 */
           var shade = 0.30 * bend * (1 - Math.abs(ca[j])) + 0.10 * bend * Math.sin(Math.PI * u);
           if (shade > 0.01){
             octx.fillStyle = 'rgba(0,0,0,' + Math.min(shade, 0.42).toFixed(3) + ')';
-            octx.fillRect(Math.min(x0, x1), bowY, Math.abs(dw) + 0.7, FH * hScale);
+            octx.fillRect(Math.min(x0, x1), bowY, Math.abs(dw) + 0.7, dh);
           }
           /* 高光：一条亮带跟着弯曲扫过 */
           var hl = 0.20 * bend * Math.exp(-Math.pow(u - hlU, 2) / 0.006);
           if (hl > 0.01){
             octx.fillStyle = 'rgba(255,244,214,' + hl.toFixed(3) + ')';
-            octx.fillRect(Math.min(x0, x1), bowY, Math.abs(dw) + 0.7, FH * hScale);
+            octx.fillRect(Math.min(x0, x1), bowY, Math.abs(dw) + 0.7, dh);
           }
-          /* 烫金反光随翻页角度走：纸面越接近侧面（|cos| 越小），淡金色微光越明显，
-             和弯曲、明暗同一套角度驱动，翻页全程都在变、不是贴死的一层光 */
+          /* 烫金反光随翻页角度走：纸面越接近侧面（|cos| 越小），淡金色微光越明显 */
           var gw = 0.10 * bend * (1 - Math.abs(ca[j]));
           if (gw > 0.01){
             octx.fillStyle = 'rgba(233,196,118,' + gw.toFixed(3) + ')';
-            octx.fillRect(Math.min(x0, x1), bowY, Math.abs(dw) + 0.7, FH * hScale);
+            octx.fillRect(Math.min(x0, x1), bowY, Math.abs(dw) + 0.7, dh);
           }
           octx.restore();
         }
+        /* 落点金粉迸发：翻页最后一点点路程开始迸发，余韵接进内页开头（同一场，见内页） */
+        if (k > 0.86) drawLandingBurst(octx, FW, FH, 0.35 * (k - 0.86) / 0.14, spine, by, pageH);
         /* 全程飘雪（和生成、内页同一批，按录制全局时间走）：翻页这 1.8 秒雪也一直在下，
            翻页落位帧的雪和内页首帧完全一致 */
         drawRecSnow(octx, FW, FH, t);
@@ -4365,6 +4631,12 @@
       if (introSelect){
         introSelect.addEventListener('change', function(){ introKey = introSelect.value; });
       }
+      /* 生成贺卡效果：follow = 跟随封面自带；其余在 drawCoverGenFrame 里映射到同一套画法 */
+      var genKey = 'follow';
+      var genSelect = document.getElementById('genSelect');
+      if (genSelect){
+        genSelect.addEventListener('change', function(){ genKey = genSelect.value; });
+      }
       /* ============ 开场预览：点「预览开场」，当前选中的开场就在主舞台上原样播一遍（正好 2 秒、带铃声） ============
          铃声和录制时一模一样：同一段高潮从第一秒排起、只排这 2 秒（scheduleClimaxLoop 传 null = 只从扬声器播）；
          画面由主循环 frame() 合成（见 frame 末尾），播满 2 秒自动回到圣诞树画面。
@@ -4411,7 +4683,7 @@
           copyStatus.textContent = '正在预览「' + introName() + '」开场（2 秒，带铃声）…';
           /* 卡还合着时先把卡打开（翻页约 1 秒），等翻开再播，保证开场从头看到尾 */
           var flipWait = 0;
-          if (!cardOpen){ setCardOpen(true); flipWait = 800; }
+          if (!cardOpen){ setCardOpen(true); flipWait = 1050; }
           /* 舞台不在眼前时先滚过去再开播，保证这 2 秒从头看到尾 */
           var wrap = document.getElementById('stageWrap');
           var r = wrap ? wrap.getBoundingClientRect() : null;
@@ -4433,18 +4705,30 @@
       function easeInOutQuad(x){ return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
       function easeInOutCubic(x){ return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
       function easeOutBack(x){ var c = 1.70158; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); }
-      /* 翻页专用弹簧缓动：起手稍慢（前段同 easeInOutCubic 的爬升）、中段加速，
-         落点前冲过终点约 1.3%（约 2°）再回落收尾，像纸页落下时轻轻弹一下；
-         x=0 / 1 处精确取 0 / 1，保证翻页首帧 = 完整封面、末帧 = 内页首帧，衔接不跳帧 */
-      function easeSpringFlip(x){
-        if (x <= 0) return 0;
-        if (x >= 1) return 1;
-        var base = x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-        return base + Math.sin(Math.PI * Math.pow(x, 1.7)) * 0.038 * x;
+      /* 翻页角度三段式（按 Motion Design 规范，替代原来的一段弹簧曲线）：
+         ① 预备蓄势（k<0.15）：封面先被「掀起」一点点，只转过约 10°，慢而稳；
+         ② 弧线主翻页（0.15–0.78）：easeInOutCubic 走完主要角度，纸面弯曲量在这一段最大；
+         ③ 落点跟进（0.78–1）：冲过终点约 3%（纸张回弹 3–5%）再回落收尾。
+         首尾精确取 0 / π，前接完整封面、后接内页首帧，不跳帧 */
+      function flipTheta(k){
+        if (k <= 0) return 0;
+        if (k >= 1) return Math.PI;
+        if (k < 0.15){
+          var a = k / 0.15;
+          return Math.PI * 0.055 * (1 - Math.pow(1 - a, 2));
+        }
+        if (k < 0.78){
+          var b = (k - 0.15) / 0.63;
+          return Math.PI * (0.055 + 0.915 * easeInOutCubic(b));
+        }
+        var s = (k - 0.78) / 0.22;
+        return Math.PI * (0.97 + 0.03 * easeOutCubic(s)) + Math.sin(s * Math.PI) * Math.PI * 0.07 * (1 - s);
       }
       /* 开场里圣诞树的落点：和卡片画面里树的落点对齐（画面右侧、上下基本顶满），
          开场元素变成树的一部分后，渐变过去时位置基本不动 */
       function introTreeGeom(FW, FH){
+        /* 竖版画面（内页左页 1:2、手机舞台）里树居中、半径按宽度收一档，不然右边会被裁掉一截 */
+        if (FW < FH * 0.75) return { cx: FW * 0.5, topY: FH * 0.15, baseY: FH * 0.94, halfW: Math.min(FH * 0.315, FW * 0.42) };
         return { cx: FW * 0.68, topY: FH * 0.15, baseY: FH * 0.94, halfW: FH * 0.315 };
       }
       /* 树灯目标点（归一化：v=0 树顶 → 1 树基，s 是横向偏移），预先算好，
