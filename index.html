@@ -337,6 +337,32 @@
       .preview-intro-btn svg{ width:15px; height:15px; flex:none; }
       .preview-intro-btn:active{ transform:scale(.97); }
       .preview-intro-btn:disabled{ opacity:.55; cursor:wait; }
+      /* 生成效果预览画布：盖在合上的封面正上方，预览时才显示，播的和录制第一段是同一套画法 */
+      .gen-preview-canvas{
+        position:absolute; inset:0; z-index:6;
+        width:100%; height:100%;
+        display:block; pointer-events:none;
+      }
+      .gen-preview-canvas[hidden]{ display:none; }
+      /* 视频 / GIF 设置组：铃声 / 时长 / 生成效果 / 内页开场四行收进一个面板，分组更清楚 */
+      .settings-panel{
+        margin-top:18px;
+        border:1px solid var(--panel-line);
+        border-radius:var(--radius);
+        background:rgba(11,24,38,.55);
+        padding:2px 16px 14px;
+      }
+      .settings-panel .panel-title{
+        font-family:"Noto Serif SC", serif;
+        font-size:16px; font-weight:700; color:var(--ink);
+        margin:12px 0 0;
+      }
+      .settings-panel .bell-row{ margin-top:12px; }
+      .settings-panel .bell-row + .bell-row{
+        border-top:1px dashed rgba(29,50,71,.85);
+        padding-top:12px;
+      }
+      body:not(.layout-desktop) .settings-panel{ margin-top:14px; padding:0 12px 10px; }
       .share-tip{
         font-size:13.5px; color:var(--ink-dim); line-height:1.7;
         max-width:34em; margin:12px auto 0;
@@ -489,6 +515,8 @@
       body.layout-desktop #introSelect{ flex:1 1 calc(100% - 232px); min-width:0; }
       body.layout-desktop #genSelect{ flex:1 1 calc(100% - 232px); min-width:0; }
       body.layout-desktop .preview-intro-btn{ margin-left:232px; }
+      /* 右上角布局切换是悬浮的，电脑端右栏顶部留出它的高度，第一行不再被压住 */
+      body.layout-desktop .dock{ padding-top:56px; }
 
       /* ---------- 手机版布局：整体收紧，按钮变小、一排多个，段间距缩小 ---------- */
       body:not(.layout-desktop) button,
@@ -681,7 +709,7 @@
       /* 封面（正面）：深绿卡面 + 居中竖版封面图 + 烫金光泽，点封面打开 */
       .card-face-front{
         position:absolute; inset:0; z-index:3;
-        display:flex; justify-content:flex-end; align-items:stretch;
+        display:flex; justify-content:center; align-items:center;
         perspective:1100px;
         border-radius:16px;
         overflow:hidden;
@@ -691,17 +719,19 @@
         cursor:pointer;
       }
       .card-zone.is-open .card-face-front{ pointer-events:none; }
-      /* 封面就是内页的右页本身：宽 = 单页宽（整幅的一半）、高 = 整幅高，
-         合上和打开的尺寸严丝合缝，不再是中间一块小图和两页对不上 */
+      /* 合上时封面是一张独立的竖版卡，居中摆在深绿卡面上：比例 5:8，比内页单页的 1:2 稍宽，
+         以好看为准、不强求和摊开后一致。封面正好居中，翻页的旋转轴就穿过它自己的中线，
+         打开时原地翻过去、落位就是摊开的内页，整个过程连续、不跳变；
+         摊开后的内页比例和录制里的翻页几何都不动 */
       .cover-panel{
         position:relative;
-        flex:0 0 50%;
-        width:50%;
-        height:100%;
-        border-radius:0;
-        border:0;
-        border-left:1px solid rgba(233,196,118,.75);
-        box-shadow:-22px 0 44px rgba(0,0,0,.5);
+        flex:none;
+        width:min(400px, 88%);
+        aspect-ratio:5 / 8;
+        max-height:95%;
+        border-radius:10px;
+        border:1px solid rgba(233,196,118,.8);
+        box-shadow:0 30px 60px rgba(0,0,0,.55), 0 8px 22px rgba(0,0,0,.4);
         overflow:hidden;
         background:#0a1a12;
         will-change:transform;
@@ -710,6 +740,10 @@
         position:absolute; inset:0;
         width:100%; height:100%;
         object-fit:cover; display:block;
+      }
+      /* 不支持 aspect-ratio 的老浏览器：退回按高度撑满的做法，封面不塌 */
+      @supports not (aspect-ratio: 5 / 8){
+        .cover-panel{ height:92%; }
       }
       .cover-panel::after{
         content:""; position:absolute; inset:9px;
@@ -919,9 +953,8 @@
       body:not(.layout-desktop) .cover-bar{ padding:10px 12px 4px; gap:7px 8px; }
       body:not(.layout-desktop) .cover-thumb{ width:33px; height:47px; }
       body:not(.layout-desktop) .card-toggle-btn{ padding:0 15px; font-size:13.5px; min-height:2.25rem; }
-      /* 手机版内页是上下排，封面按一张竖版卡居中显示，高度仍和摊开时一样 */
-      body:not(.layout-desktop) .card-face-front{ justify-content:center; }
-      body:not(.layout-desktop) .cover-panel{ flex:none; width:min(64%, 330px); height:100%; border:1px solid rgba(233,196,118,.75); box-shadow:0 24px 60px rgba(0,0,0,.6); }
+      /* 手机版内页是上下排，合上时封面同样居中、同一比例，只是整体小一号 */
+      body:not(.layout-desktop) .cover-panel{ width:min(330px, 84%); max-height:97%; }
 
       @media (prefers-reduced-motion: reduce){
         .flip-inner{ transition:none; }
@@ -988,6 +1021,7 @@
                 <span class="cover-open-pill">打开贺卡</span>
               </div>
               <div class="cover-foil" aria-hidden="true"></div>
+              <canvas id="genPreviewCanvas" class="gen-preview-canvas" hidden></canvas>
             </div>
           </div>
         </div>
@@ -1382,6 +1416,8 @@
         <button class="video-btn" id="videoBtn" type="button">保存视频（内页 8 秒，带铃声）</button>
         <span class="copy-status" id="copyStatus" role="status"></span>
       </div>
+      <div class="settings-panel">
+        <p class="panel-title">视频 / GIF 设置</p>
       <div class="bell-row">
         <label for="bellSelect">视频铃声（只取高潮段，循环播放）</label>
         <select id="bellSelect" aria-label="选择视频铃声，只播放高潮部分并循环">
@@ -1421,8 +1457,9 @@
           <option value="ink">水墨晕染</option>
           <option value="snow">雪花拼合</option>
         </select>
+        <button type="button" class="preview-intro-btn" id="genPreviewBtn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span id="genPreviewLabel">预览生成</span></button>
         <button type="button" class="fold-toggle" aria-expanded="false"><span class="fold-label">查看说明</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-        <span class="swatch-name fold-body">视频和 GIF 的第一段（2 秒）是把选中的封面「生成」出来。选「跟随封面」时用每款封面自带的生成动画；也可以直接指定一种效果，用在任何封面上。生成收尾会有一颗星光闪一下，接着就是翻页打开贺卡。</span>
+        <span class="swatch-name fold-body">视频和 GIF 的第一段（2 秒）是把选中的封面「生成」出来。选「跟随封面」时用每款封面自带的生成动画；也可以直接指定一种效果，用在任何封面上。点「预览生成」可以先在合上的封面上把这 2 秒看一遍（带铃声），满意再录。生成收尾会有一颗星光闪一下，接着就是翻页打开贺卡。</span>
       </div>
       <div class="bell-row">
         <label for="introSelect">内页开场（贺卡左页先播 2 秒，视频和 GIF 共用）</label>
@@ -1438,6 +1475,7 @@
         <button type="button" class="preview-intro-btn" id="introPreviewBtn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span id="introPreviewLabel">预览开场</span></button>
         <button type="button" class="fold-toggle" aria-expanded="false"><span class="fold-label">查看说明</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         <span class="swatch-name fold-body">点「预览开场」可以先在上方圣诞树舞台上把这 2 秒看一遍（带铃声），满意再录。录制时这段开场不在视频最前面，而是播在贺卡打开后的左页——就是圣诞树的位置：先播这 2 秒开场（七种都是同一片夜空、同一种手绘画风），开场里的星星、雪花、烟花最后都会变成圣诞树的一部分，画面顺着光渐变出你装饰的那棵树，之后左页就是缓慢旋转的圣诞树，右页一直是手写体祝福。视频最前面则是按所选封面生成的封面动画；视频里铃声从第一秒就响、全程都有。</span>
+      </div>
       </div>
       <button type="button" class="fold-toggle" aria-expanded="false"><span class="fold-label">查看说明</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
       <p class="gif-note fold-body">写好名字和祝福后点「保存 GIF 到相册」：GIF 和视频是同规格、同流程——横屏 1280×720，时长用下面同一档选择（6 / 8 / 10 秒，这一档是内页总时长），总时长是所选时长再加 2 秒封面生成和约 2 秒动态翻页：先按你在上方选的那款贺卡封面播一段生成动画（九款封面各一套：雪夜小屋是金色粒子汇聚成画、雪夜麋鹿是星光点亮后光圈扩散、壁炉暖夜是在升起的火光里显形、雪人小镇是像积雪一样从下往上堆起、星空松林是满天星光逐一点亮、剪纸风是红金纸屑纷飞贴成画、扁平几何风是彩色块一格格拼齐、复古油画风是在烛光暖雾里慢慢显形、霓虹赛博风是横条错位滑正后霓虹光点逐个亮起，2 秒从无到有生成出完整封面），接着封面像真纸一样弯曲着翻页打开、露出内页；内页右页是手写体的名字和祝福，左页先播你在下面「内页开场」里选的开场（2 秒，默认圣诞老人雪橇，也可以换飞星画树、雪花汇聚成树、雪花球拉远、铃铛倒数、霜窗擦开、烟花绽放），开场里的元素顺着光变成圣诞树的一部分，然后就是你装饰的那棵树缓慢旋转（全部挂件都在）。和视频里录到的内容一样，只是 GIF 没有声音。帧率取每秒 5 帧、画面用了差分压缩，文件大小控制在微信能正常发送的范围内。生成就在手机本地完成，录的时候请等它录完，不要切走页面。生成后点下载按钮保存，或长按动图选「保存到相册」。要是动图生成失败，就点「保存图片到相册」，保存当前这棵树的静态图片（同样是横屏），一样带名字和祝福。</p>
@@ -3113,7 +3151,11 @@
 
       /* 封面在录制画面里的落点（和 drawCoverScene 完全一致）：竖版 1:2，摆在右页的位置——
          左边缘就是书脊（画面正中）；内页单页和它同宽同高，摊开总宽 = 2×单页宽、总高 = 单页高 */
+      /* 「预览生成」进行时临时把封面矩形换成封面板的整幅（见生成预览一节），让同一套生成画法
+         原样播在页面合上的封面上；录制时恒为 null，录制里的封面落点一点不动 */
+      var coverRectOverride = null;
       function coverRect(FW, FH){
+        if (coverRectOverride) return coverRectOverride;
         var ph = FH * 0.90, pw = ph / 2;
         return { x: FW / 2, y: (FH - ph) / 2, w: pw, h: ph };
       }
@@ -4696,6 +4738,91 @@
           }
         });
       }
+      /* ============ 生成效果预览：点「预览生成」，当前选中的生成效果就在合上的封面上原样播一遍（正好 2 秒、带铃声） ============
+         画法和录制第一段完全同源：同一套 drawCoverGenFrame，只是预览期间临时把 coverRect 换成封面板的整幅、
+         画到盖在封面上的画布上，播满 2 秒自动撤下；录制的封面落点（右页 1:2）和翻页几何一点不动。
+         预览期间禁用三个保存按钮、和开场预览互不打架；卡开着时先合上、等翻页落定再播，保证从头看到尾 */
+      var GEN_NAMES = { follow:'跟随封面', gold:'金粉汇聚', star:'星光点亮', paper:'纸屑拼贴', candle:'烛光显形', neon:'霓虹闪现', ink:'水墨晕染', snow:'雪花拼合' };
+      var genPreviewBtn = document.getElementById('genPreviewBtn');
+      var genPreviewLabel = document.getElementById('genPreviewLabel');
+      var genPreviewCanvas = document.getElementById('genPreviewCanvas');
+      var genPreviewCtx = genPreviewCanvas ? genPreviewCanvas.getContext('2d') : null;
+      var genPreviewStart = 0;
+      var genPreviewRaf = 0;
+      function genPreviewName(){
+        if (genKey === 'follow') return '跟随封面（' + currentCoverName() + '自带）';
+        return GEN_NAMES[genKey] || GEN_NAMES.follow;
+      }
+      function endGenPreview(){
+        genPreviewStart = 0;
+        if (genPreviewRaf) cancelAnimationFrame(genPreviewRaf);
+        genPreviewRaf = 0;
+        coverRectOverride = null;
+        if (genPreviewCanvas) genPreviewCanvas.hidden = true;
+        if (genPreviewBtn) genPreviewBtn.disabled = false;
+        if (genPreviewLabel) genPreviewLabel.textContent = '预览生成';
+        if (introPreviewBtn) introPreviewBtn.disabled = false;
+        if (gifBtn) gifBtn.disabled = false;
+        if (pngBtn) pngBtn.disabled = false;
+        if (videoBtn) videoBtn.disabled = false;
+      }
+      function genPreviewTick(){
+        if (!genPreviewStart) return;
+        var t = (performance.now() - genPreviewStart) / 1000;
+        if (t >= COVER_GEN_SEC){
+          endGenPreview();
+          copyStatus.textContent = '预览结束。选好生成效果就可以点「保存视频」或「保存 GIF」，录出来时封面会先这样生成出来，再翻页打开贺卡。';
+          return;
+        }
+        var FW = genPreviewCanvas.width, FH = genPreviewCanvas.height;
+        coverRectOverride = { x: 0, y: 0, w: FW, h: FH };
+        drawCoverGenFrame(genPreviewCtx, FW, FH, t);
+        coverRectOverride = null;
+        genPreviewRaf = requestAnimationFrame(genPreviewTick);
+      }
+      function beginGenPreview(){
+        if (!genPreviewCanvas || !genPreviewCtx) return;
+        var pw = coverPanel.clientWidth, ph = coverPanel.clientHeight;
+        if (!pw || !ph){ endGenPreview(); return; }
+        var scale = Math.min(window.devicePixelRatio || 1, 2);
+        genPreviewCanvas.width = Math.round(pw * scale);
+        genPreviewCanvas.height = Math.round(ph * scale);
+        genPreviewCanvas.hidden = false;
+        genPreviewStart = performance.now();
+        genPreviewTick();
+      }
+      if (genPreviewBtn){
+        genPreviewBtn.addEventListener('click', function(){
+          if (genPreviewStart || introPreviewStart) return;
+          if ((videoBtn && videoBtn.disabled) || (gifBtn && gifBtn.disabled) || (pngBtn && pngBtn.disabled)) return;
+          if (!ensureAudio()){
+            copyStatus.textContent = '当前浏览器不支持播放铃声，没法预览生成效果。';
+            return;
+          }
+          stopMusic();
+          scheduleClimaxLoop(null, COVER_GEN_SEC);
+          genPreviewBtn.disabled = true;
+          if (genPreviewLabel) genPreviewLabel.textContent = '预览中…';
+          if (introPreviewBtn) introPreviewBtn.disabled = true;
+          if (gifBtn) gifBtn.disabled = true;
+          if (pngBtn) pngBtn.disabled = true;
+          if (videoBtn) videoBtn.disabled = true;
+          copyStatus.textContent = '正在预览「' + genPreviewName() + '」生成效果（2 秒，带铃声）…';
+          /* 卡开着时先合上（翻页约 1.35 秒），等落定再播，保证生成动画从头看到尾 */
+          var flipWait = 0;
+          if (cardOpen){ setCardOpen(false); flipWait = 1450; }
+          /* 舞台不在眼前时先滚过去再开播，保证这 2 秒从头看到尾 */
+          var wrap = document.getElementById('stageWrap');
+          var r = wrap ? wrap.getBoundingClientRect() : null;
+          if (!wrap || (r && r.top >= -4 && r.bottom <= window.innerHeight + 4)){
+            if (flipWait) setTimeout(beginGenPreview, flipWait);
+            else beginGenPreview();
+          } else {
+            wrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            setTimeout(beginGenPreview, Math.max(420, flipWait));
+          }
+        });
+      }
       /* 确定性伪随机：同一序号永远得到同一个 0–1 数，保证逐帧画时粒子位置稳定不抖 */
       function introRand(n){
         var x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
@@ -5444,11 +5571,12 @@
         cardToggleLabel.textContent = cardOpen ? '合上贺卡' : '打开贺卡';
         cardToggleBtn.setAttribute('aria-expanded', cardOpen ? 'true' : 'false');
       }
-      cardCover.addEventListener('click', function(){ if (!cardOpen) setCardOpen(true); });
+      cardCover.addEventListener('click', function(){ if (genPreviewStart) return; if (!cardOpen) setCardOpen(true); });
       cardCover.addEventListener('keydown', function(e){
+        if (genPreviewStart) return;
         if ((e.key === 'Enter' || e.key === ' ') && !cardOpen){ e.preventDefault(); setCardOpen(true); }
       });
-      cardToggleBtn.addEventListener('click', function(){ setCardOpen(!cardOpen); });
+      cardToggleBtn.addEventListener('click', function(){ if (genPreviewStart) return; setCardOpen(!cardOpen); });
       if (cardCloseBtn) cardCloseBtn.addEventListener('click', function(){ setCardOpen(false); });
       /* 换封面：点小图就换封面大图（小图内嵌的就是原图，换过去不糊），卡合着或开着都即时生效 */
       var coverThumbs = document.querySelectorAll('.cover-thumb');
