@@ -80,7 +80,8 @@
         font-size:clamp(15px, 4vw, 19px);
         color:var(--ink);
         min-height:1.6em;
-        /* 祝福语排布：贺卡内页（页面右页和录制内页）是收礼人名字、祝福语、落款全部居中；
+        /* 祝福语排布：贺卡内页（页面右页和录制内页）是收礼人、落款水平居中，
+           祝福语段落式左对齐、首行缩进两字符，标题加三行整块在页内垂直居中；
            静态图保存仍是原来的三行格式（祝福语首行缩进两字符、落款右对齐），见 drawCardFrame */
         text-align:left;
         line-height:1.9;
@@ -862,10 +863,11 @@
            合上贺卡按钮仍贴页底、页码仍是绝对定位，位置都不动 */
         flex:0 1 auto;
         margin-bottom:auto;
-        /* 贺卡内页居中排布：收礼人名字、祝福语、落款全部居中 */
+        /* 贺卡内页排布：收礼人与落款水平居中（落款见下方单独规则），
+           祝福语是段落式左对齐、首行缩进两字符（见 .greet-body 规则） */
         text-align:center;
       }
-      .page-right .greeting-line .greet-body{ white-space:normal; }
+      .page-right .greeting-line .greet-body{ white-space:normal; text-align:left; text-indent:2em; }
       /* 祝福按词组断行：一句词组包成一个不换行的片段，换行只落在词组之间，
          不会再把「快乐。」的「乐。」单独甩到下一行 */
       .greeting-line .greet-body .phrase{ white-space:nowrap; }
@@ -3961,9 +3963,10 @@
         }
         return wishSelect.value;
       }
-      /* 页面上的祝福语：第一行只写收礼人的名字（无前缀），
-         第二行祝福语整句放一行显示（不缩进、不换行），第三行落款。
-         注意：这和录制画面不一样——GIF / 视频 / 静态图里是三行格式且祝福语首行缩进两字符 */
+      /* 页面右页的祝福语三段：收礼人名字（无前缀）、祝福语、落款。
+         排版由 .page-right 的 CSS 定：收礼人与落款水平居中，祝福语段落式
+         左对齐、首行缩进两字符、按词组断行；录制内页是同一套格式，
+         只有静态图保存保持原来的三行格式（落款右对齐），见 drawCardFrame */
       function renderGreeting(){
         var to = toName.value.trim();
         var from = fromName.value.trim();
@@ -4296,7 +4299,8 @@
         octx.fillText('Merry Christmas', 54 * cardTS, 118 * cardTS);
         octx.shadowBlur = 0;
 
-        /* 名字 + 祝福 + 落款：录制画面专用的三行格式（页面显示不同，页面是整句一行不缩进）——
+        /* 名字 + 祝福 + 落款：静态图保存专用的三行格式，保持原有构图不动
+           （页面右页与录制内页是另一套：收礼人/落款居中、祝福语段落左对齐）——
            第一行只写收礼人的名字（无前缀），第二行祝福语正文（首行缩进两字符，其余行不缩进），
            第三行落款右对齐。正文太长时按宽度折行（不按标点断） */
         var to = toName.value.trim();
@@ -5167,23 +5171,33 @@
         spill.addColorStop(1, 'rgba(255,196,100,0)');
         octx.fillStyle = spill;
         octx.fillRect(bx, by, bw, bh);
-        /* 右页祝福：收礼人名字、祝福语、落款全部居中（和页面右页一致），
-           字体和贺卡右页同一套（拉丁 Caveat、中文站酷快乐体） */
+        /* 右页祝福（和页面右页同一套格式）：标题「圣诞祝福」加收礼人、祝福语、
+           落款整块在页内垂直居中；收礼人与落款水平居中，祝福语段落式左对齐、
+           首行缩进两字符、仍按词组断行。字体和贺卡右页同一套（拉丁 Caveat、
+           中文站酷快乐体） */
         var to = toName.value.trim();
         var from = fromName.value.trim();
         octx.fillStyle = coverStyle().rightInk;
         octx.font = (32 * ts) + 'px "Caveat", "ZCOOL KuaiLe", "Noto Serif SC", serif';
         octx.textAlign = 'center';
         octx.textBaseline = 'alphabetic';
-        var colW = bw / 2 - 64 * ts, colCx = spine + bw / 4, lineH = 62 * ts, y = by + 108 * ts;
+        var colW = bw / 2 - 64 * ts, colCx = spine + bw / 4, colX = colCx - colW / 2, lineH = 62 * ts;
+        var indW = octx.measureText('　　').width;
         var lines = [];
-        if (to) lines.push({ text: to, color: coverStyle().nameCol });
+        if (to) lines.push({ text: to, color: coverStyle().nameCol, kind: 'to' });
         var bodyText = currentWish();
-        var bodyLines = wrapPhrases(octx, bodyText, colW);
+        var bodyLines = wrapPhrases(octx, bodyText, colW, colW - indW);
         if (!bodyLines.length) bodyLines = [bodyText];
         bodyLines = bodyLines.slice(0, from ? 6 : 7);
-        for (var li = 0; li < bodyLines.length; li++) lines.push({ text: bodyLines[li], color: coverStyle().rightInk });
-        if (from) lines.push({ text: '—— ' + from, color: coverStyle().signCol });
+        for (var li = 0; li < bodyLines.length; li++) lines.push({ text: bodyLines[li], color: coverStyle().rightInk, kind: 'body', first: li === 0 });
+        if (from) lines.push({ text: '—— ' + from, color: coverStyle().signCol, kind: 'sign' });
+        /* 整块垂直居中：标题基线在块顶下方 26、正文首行基线再往下 58，
+           末行基线下方留 14 的下伸量；块高算出来后把块顶放到页高正中。
+           标题基线存进 spreadTitleY，下方画静态标题时用同一个值 */
+        var blockH = (26 + 58) * ts + (lines.length - 1) * lineH + 14 * ts;
+        var blockTop = by + (bh - blockH) / 2;
+        var spreadTitleY = blockTop + 26 * ts;
+        var y = blockTop + (26 + 58) * ts;
         /* 手写写出（绘本节奏：动作 — 停留 — 写字）：开场结束后树先轻晃、星闪
            约 0.9 秒，停留约 0.6 秒，右页文字再逐字写出——收礼人 → 祝福每一行
            → 落款连续写，行间只停一小拍；字速按总字数自适应，整段写字控制在
@@ -5198,7 +5212,11 @@
         for (var lj = 0; lj < lines.length; lj++){
           var ltext = lines[lj].text;
           var lwid = octx.measureText(ltext).width;
-          var lx = colCx - lwid / 2;
+          /* 祝福语行贴着文字列左边缘起笔（首行再缩进两字符），
+             收礼人与落款行按各自宽度水平居中起笔 */
+          var lx = lines[lj].kind === 'body'
+            ? colX + (lines[lj].first ? indW : 0)
+            : colCx - lwid / 2;
           var lineStart = wClock;
           octx.fillStyle = lines[lj].color;
           for (var cj = 0; cj < ltext.length; cj++){
@@ -5220,15 +5238,16 @@
           y += lineH;
         }
         octx.textAlign = 'left';
-        /* 静态标题与页码式小标记：固定位置、从内页第一帧就在，不随写字动，
-           和页面右页顶部的标题、两页底部的页码是同一套标记 */
+        /* 静态标题与页码式小标记：标题是居中整块的第一行（基线位置由上方
+           按整块垂直居中算出），从内页第一帧就在、不随写字动；页码仍固定
+           在两页底部，和页面右页是同一套标记 */
         octx.save();
         octx.textBaseline = 'alphabetic';
         octx.fillStyle = coverStyle().signCol;
         octx.globalAlpha = 0.85;
         octx.font = (19 * ts) + 'px "ZCOOL KuaiLe", "Noto Serif SC", serif';
         octx.textAlign = 'center';
-        octx.fillText('圣 诞 祝 福', spine + bw / 4, by + 54 * ts);
+        octx.fillText('圣 诞 祝 福', spine + bw / 4, spreadTitleY);
         octx.font = (20 * ts) + 'px "Caveat", cursive';
         octx.globalAlpha = 0.8;
         octx.fillStyle = coverStyle().frameDark;
