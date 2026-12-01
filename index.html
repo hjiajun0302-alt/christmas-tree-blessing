@@ -872,8 +872,13 @@
            祝福语是段落式左对齐、首行缩进两字符（见 .greet-body 规则） */
         text-align:left;
       }
-      /* 祝福语一段连着排：句子之间不断行，只在碰到页边时按宽度自然换行 */
-      .page-right .greeting-line .greet-body{ white-space:normal; text-align:left; text-indent:2em; }
+      /* 祝福语一段连着排：句子之间不断行，只在碰到页边时换行；断行由
+         layoutGreetingBody 用标点禁则算法（wrapKinsoku）按实际字体量宽排好，
+         每行是一个 .greet-seg 块——行首不落标点，行末只留逗号与句末标点，
+         字距保持自然、不把短行拉满整行；line-break:strict 是浏览器侧的兜底禁则 */
+      .page-right .greeting-line .greet-body{ white-space:normal; text-align:left; line-break:strict; line-height:1.7; letter-spacing:.06em; }
+      .page-right .greeting-line .greet-seg{ display:block; }
+      .page-right .greeting-line .greet-seg-first{ text-indent:2em; }
       .page-right .greeting-line .to-name{ color:#b8352a; font-weight:400; }
       .page-right .greeting-line .greet-sign{ color:#8a6d3b; text-align:right; }
       .page-right .greeting-line .from-name{ color:#8a6d3b; font-size:1em; }
@@ -4376,6 +4381,140 @@
         showCard('礼 物 拆 开 了', GIFT_NOTES[Math.floor(Math.random() * GIFT_NOTES.length)]);
       });
 
+      /* ============ 标点禁则断行（kinsoku）：页面右页与录制内页共用同一套算法 ============
+         规则（按大黄的要求）：行首不能有任何标点；行末可以是逗号，也可以是
+         句末标点（。！？，含整段结尾的句号），其他标点尽量不落行末；单个标点
+         绝不独自成行。英文按词断行、词尾标点可留在行末（英文惯例），但行首
+         不落标点、末行不留单个孤词。当前字号 / 行宽下实在找不到合规断点时，
+         wrapKinsoku 退回标准禁则（绝不落行首、绝不让单个标点独自成行）并把
+         strict 标为 false，录制侧据此先降一档字号再试（见 drawSpreadFrame）。
+         measure(s) 由调用方按各自的字体量宽。 */
+      var KINSOKU_PUNCT = '，。！？；：、,.!?;:…·—-()（）[]【】{}「」『』《》〈〉""\'\'%％';
+      var KINSOKU_OPEN = '(（[【{「『《〈"\'';
+      /* 可以落行末的标点：逗号 + 句末标点（句号 / 感叹号 / 问号，中英文都算） */
+      var KINSOKU_END_OK = '，,。．.！？!?';
+      function kinsokuIsPunct(ch){ return KINSOKU_PUNCT.indexOf(ch) >= 0; }
+      /* 把文本切成断行单元：英文单词（拉丁字母 / 数字连串）是一个单元，其余
+         每个字一个单元——标点因此天然「粘」在相邻字上；空格只记在下一个单元的
+         spaceBefore 上，断行落在空格处时空格被吃掉 */
+      function kinsokuUnits(text){
+        var units = [], spaceBefore = false, i = 0;
+        while (i < text.length){
+          var ch = text.charAt(i);
+          if (ch === ' ' || ch === '　' || ch === '\n' || ch === '\t'){ spaceBefore = true; i++; continue; }
+          if (/[A-Za-z0-9]/.test(ch)){
+            var w = '';
+            while (i < text.length && /[A-Za-z0-9]/.test(text.charAt(i))){ w += text.charAt(i); i++; }
+            units.push({ s: w, spaceBefore: spaceBefore });
+          } else {
+            units.push({ s: ch, spaceBefore: spaceBefore });
+            i++;
+          }
+          spaceBefore = false;
+        }
+        return units;
+      }
+      /* 断点是否合规：断在 units[k] 之前。prev 是上一单元末字、next 是下一单元首字 */
+      function kinsokuLegalBreak(units, k){
+        var a = units[k - 1].s, b = units[k];
+        var aLast = a.charAt(a.length - 1), bFirst = b.s.charAt(0);
+        if (kinsokuIsPunct(bFirst)) return false;
+        if (b.spaceBefore){
+          /* 英文按词断行：词尾标点可留行末，只有左括号 / 左引号不许落行末 */
+          if (KINSOKU_OPEN.indexOf(aLast) >= 0) return false;
+        } else if (kinsokuIsPunct(aLast) && KINSOKU_END_OK.indexOf(aLast) < 0) return false;
+        /* 末行只剩一个标点时不许断（单个标点绝不独自成行） */
+        if (k === units.length - 1 && b.s.length === 1 && kinsokuIsPunct(bFirst)) return false;
+        return true;
+      }
+      function wrapKinsoku(measure, text, maxWidth, firstWidth){
+        var units = kinsokuUnits(text);
+        if (!units.length) return { lines: [], strict: true };
+        var spaceW = measure(' ');
+        /* 比一行还宽的单元（超长英文单词）先逐字拆开兜底，免得整行溢出 */
+        var splitUnits = [];
+        for (var ui = 0; ui < units.length; ui++){
+          var u0 = units[ui];
+          if (u0.s.length > 1 && measure(u0.s) > maxWidth){
+            for (var ci = 0; ci < u0.s.length; ci++)
+              splitUnits.push({ s: u0.s.charAt(ci), spaceBefore: ci === 0 ? u0.spaceBefore : false });
+          } else splitUnits.push(u0);
+        }
+        units = splitUnits;
+        var widths = [];
+        for (var wi = 0; wi < units.length; wi++) widths.push(measure(units[wi].s));
+        function rangeWidth(from, to){
+          var w = 0;
+          for (var j = from; j < to; j++) w += widths[j] + (j > from && units[j].spaceBefore ? spaceW : 0);
+          return w;
+        }
+        var linesIdx = [], strict = true;
+        var avail = (firstWidth != null ? firstWidth : maxWidth);
+        var lineStart = 0, i = 0;
+        while (i < units.length){
+          if (i > lineStart && rangeWidth(lineStart, i + 1) > avail){
+            /* 放不下：在本行内找最靠后的合规断点（包含就在新单元之前断） */
+            var p = -1;
+            for (var q = i; q > lineStart; q--){ if (kinsokuLegalBreak(units, q)){ p = q; break; } }
+            if (p < 0){ strict = false; p = i; }
+            linesIdx.push([lineStart, p]);
+            lineStart = p;
+            avail = maxWidth;
+            continue;
+          }
+          i++;
+        }
+        if (lineStart < units.length) linesIdx.push([lineStart, units.length]);
+        /* 末行孤行处理：末行只剩一个词（英文）或「一个字 + 句末标点」这类
+           短尾巴时，从上一行末尾匀一个单元下来（上一行至少留两个单元、
+           匀完不超宽、且新断点不犯禁则） */
+        if (linesIdx.length > 1){
+          var lastR = linesIdx[linesIdx.length - 1], prevR = linesIdx[linesIdx.length - 2];
+          var lastText = '';
+          for (var lj = lastR[0]; lj < lastR[1]; lj++) lastText += (lj > lastR[0] && units[lj].spaceBefore ? ' ' : '') + units[lj].s;
+          if (lastText.indexOf(' ') < 0 && lastR[1] - lastR[0] <= 2 && prevR[1] - prevR[0] >= 3
+            && rangeWidth(lastR[0] - 1, lastR[1]) <= maxWidth
+            && kinsokuLegalBreak(units, prevR[1] - 1)){
+            prevR[1] -= 1; lastR[0] -= 1;
+          }
+        }
+        var lines = [];
+        for (var li = 0; li < linesIdx.length; li++){
+          var s = '';
+          for (var uj = linesIdx[li][0]; uj < linesIdx[li][1]; uj++){
+            if (uj > linesIdx[li][0] && units[uj].spaceBefore) s += ' ';
+            s += units[uj].s;
+          }
+          lines.push(s);
+        }
+        if (!strict){
+          /* 退回标准禁则兜底修正：行首绝不落标点（把上一行末字挪下来）、
+             左标点不落行末（挪到下一行行首）、单个标点不独自成行（并回上一行） */
+          var HEAD_P = '，。！？；：、,.!?;:%」』）】';
+          for (var fi = 1; fi < lines.length; fi++){
+            var guard = 0;
+            while (lines[fi] && HEAD_P.indexOf(lines[fi].charAt(0)) >= 0 && lines[fi - 1].length > 1 && guard < 8){
+              lines[fi] = lines[fi - 1].charAt(lines[fi - 1].length - 1) + lines[fi];
+              lines[fi - 1] = lines[fi - 1].slice(0, -1);
+              guard++;
+            }
+            guard = 0;
+            while (lines[fi - 1] && KINSOKU_OPEN.indexOf(lines[fi - 1].charAt(lines[fi - 1].length - 1)) >= 0 && lines[fi - 1].length > 1 && guard < 8){
+              lines[fi] = lines[fi - 1].charAt(lines[fi - 1].length - 1) + lines[fi];
+              lines[fi - 1] = lines[fi - 1].slice(0, -1);
+              guard++;
+            }
+          }
+          for (var mi = lines.length - 1; mi >= 1; mi--){
+            if (lines[mi].length === 1 && kinsokuIsPunct(lines[mi].charAt(0))){
+              lines[mi - 1] += lines[mi];
+              lines.splice(mi, 1);
+            }
+          }
+        }
+        return { lines: lines, strict: strict };
+      }
+
       /* ============ 定制祝福 ============ */
       var toName = document.getElementById('toName');
       var fromName = document.getElementById('fromName');
@@ -4402,6 +4541,8 @@
         html += '<span class="greet-body">' + hwHtml(currentWish()) + '</span>';
         if (from) html += '<span class="greet-sign">' + hwHtml('—— ' + from) + '</span>';
         greetingLine.innerHTML = html;
+        /* 正文按标点禁则算法排好行（量宽用的是右页实际字体），再走手写流程 */
+        layoutGreetingBody();
         /* 卡开着时改字：立刻按新的内容手写一遍（不重播树的动作）；
            卡合着时字先全显，打开时 setCardOpen 会走完整的动作—停留—写字 */
         if (cardOpen) scheduleWriting(false);
@@ -4413,6 +4554,50 @@
         for (var i = 0; i < text.length; i++) out += '<span class="hw-ch">' + escapeHtml(text[i]) + '</span>';
         return out;
       }
+      /* 页面右页正文排版：用和录制同一套标点禁则算法（wrapKinsoku）按右页的
+         实际字体、实际列宽把正文预先断成行，每行渲染成一个 .greet-seg 块——
+         行首不落标点、行末只留逗号与句末标点，字距自然不拉满；逐字手写仍按字符顺序走（字格
+         还是 .hw-ch，scheduleWriting 按文档顺序取到的就是阅读顺序）。
+         宽度变化（窗口缩放、手机 / 电脑布局切换、字体加载完）时重排；
+         重排保留已写出的字数，写到一半被打断就整段重写一次 */
+      var greetMeasureCtx = document.createElement('canvas').getContext('2d');
+      function layoutGreetingBody(){
+        var bodyEl = greetingLine.querySelector('.greet-body');
+        if (!bodyEl) return;
+        var w = bodyEl.clientWidth;
+        if (!w) return;
+        var cs = getComputedStyle(bodyEl);
+        var fontSize = parseFloat(cs.fontSize) || 16;
+        greetMeasureCtx.font = (cs.fontWeight || '400') + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+        var ls = parseFloat(cs.letterSpacing) || 0;
+        var measure = function(s){ return greetMeasureCtx.measureText(s).width + ls * s.length; };
+        var res = wrapKinsoku(measure, currentWish(), w - 2, w - 2 - fontSize * 2);
+        if (!res.lines.length) res.lines = [currentWish()];
+        var prevOn = bodyEl.querySelectorAll('.hw-ch.on').length;
+        var prevTotal = bodyEl.querySelectorAll('.hw-ch').length;
+        var html = '';
+        for (var li = 0; li < res.lines.length; li++)
+          html += '<span class="greet-seg' + (li === 0 ? ' greet-seg-first' : '') + '">' + hwHtml(res.lines[li]) + '</span>';
+        bodyEl.innerHTML = html;
+        if (prevTotal && prevOn >= prevTotal) showAllChars();
+        else if (prevOn > 0 && cardOpen) scheduleWriting(false);
+        else if (prevOn > 0){
+          var chs = bodyEl.querySelectorAll('.hw-ch');
+          for (var k = 0; k < prevOn && k < chs.length; k++) chs[k].classList.add('on');
+        }
+      }
+      var greetLastW = 0;
+      function relayoutGreetingIfWidthChanged(){
+        var bodyEl = greetingLine.querySelector('.greet-body');
+        if (!bodyEl) return;
+        var w = bodyEl.clientWidth;
+        if (w && w !== greetLastW){ greetLastW = w; layoutGreetingBody(); }
+      }
+      if (window.ResizeObserver){
+        new ResizeObserver(relayoutGreetingIfWidthChanged).observe(greetingLine);
+      }
+      window.addEventListener('resize', relayoutGreetingIfWidthChanged);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ greetLastW = 0; relayoutGreetingIfWidthChanged(); });
       /* 按标点切词组（标点跟在词组末尾）：只剩静态图保存的折行在用
          （wrapPhrases），页面与录制内页的祝福语已改为一段连续文字自然换行 */
       function splitPhrases(text){
@@ -4615,30 +4800,11 @@
       var GIF_W = 1280, GIF_H = 720;
       var gifObjectUrl = null, pngObjectUrl = null;
 
-      /* 按宽度自然折行（录制内页用）：祝福语一段连着排，逐字量宽、满了就换行，
-         不按句子 / 词组断行；首行可用宽度窄一截（给首行缩进让位）。
-         只留一条底线：行首不落标点，把上一行末尾的字挪下来（和浏览器
-         对中文的自然换行一致） */
+      /* 按宽度折行（录制内页用）：祝福语一段连着排，用和页面右页同一套
+         标点禁则算法（wrapKinsoku）断行——行首不落标点，行末只留逗号与
+         句末标点；首行可用宽度窄一截（给首行缩进让位） */
       function wrapNatural(c, text, maxWidth, firstWidth){
-        var lines = [], line = '';
-        var avail = (firstWidth != null ? firstWidth : maxWidth);
-        for (var i = 0; i < text.length; i++){
-          var test = line + text[i];
-          if (c.measureText(test).width > avail && line){
-            lines.push(line);
-            line = text[i];
-            avail = maxWidth;
-          } else { line = test; }
-        }
-        if (line) lines.push(line);
-        var PUNCT_HEAD = '，。！？；：、,.!?;:%」』）】';
-        for (var fi = 1; fi < lines.length; fi++){
-          while (lines[fi] && PUNCT_HEAD.indexOf(lines[fi].charAt(0)) >= 0 && lines[fi - 1].length > 1){
-            lines[fi] = lines[fi - 1].charAt(lines[fi - 1].length - 1) + lines[fi];
-            lines[fi - 1] = lines[fi - 1].slice(0, -1);
-          }
-        }
-        return lines;
+        return wrapKinsoku(function(s){ return c.measureText(s).width; }, text, maxWidth, firstWidth).lines;
       }
       /* 按词组折行（只剩静态图保存 drawCardFrame 在用，保持原有排版）：
          整组放得下就整组放，放不下才换行；
@@ -5668,7 +5834,15 @@
         var lines = [];
         if (to) lines.push({ text: to, color: coverStyle().nameCol, kind: 'to' });
         var bodyText = currentWish();
-        var bodyLines = wrapNatural(octx, bodyText, colW, colW - indW);
+        /* 标点禁则断行（与页面右页同一套 wrapKinsoku）：当前字号下找不到
+           合规断点时先降一档字号再试；仍无解就用算法内的标准禁则兜底结果 */
+        var bodyWrap = wrapKinsoku(function(s){ return octx.measureText(s).width; }, bodyText, colW, colW - indW);
+        if (!bodyWrap.strict){
+          octx.font = (29 * ts) + 'px "Caveat", "ZCOOL KuaiLe", "Noto Serif SC", serif';
+          indW = octx.measureText('　　').width;
+          bodyWrap = wrapKinsoku(function(s){ return octx.measureText(s).width; }, bodyText, colW, colW - indW);
+        }
+        var bodyLines = bodyWrap.lines;
         if (!bodyLines.length) bodyLines = [bodyText];
         bodyLines = bodyLines.slice(0, from ? 6 : 7);
         for (var li = 0; li < bodyLines.length; li++) lines.push({ text: bodyLines[li], color: coverStyle().rightInk, kind: 'body', first: li === 0 });
