@@ -912,6 +912,11 @@
         white-space:pre;
         opacity:0;
         transform:translateY(2px) rotate(-1.2deg);
+        /* text-indent 是继承属性：.greet-seg-first 的首行缩进 2em 会被每个字格
+           继承、又在字格内部把字再缩进一次，字格被撑成「2em + 一个字」宽，
+           整段就此散开（祝福语没对齐的根源）——字格内必须归零，
+           缩进只由 .greet-seg-first 在段落首行生效 */
+        text-indent:0;
       }
       .hw-ch.on{
         opacity:1;
