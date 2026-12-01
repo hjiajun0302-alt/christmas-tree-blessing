@@ -84,8 +84,9 @@
         font-size:clamp(15px, 4vw, 19px);
         color:var(--ink);
         min-height:1.6em;
-        /* 祝福语排布：贺卡内页（页面右页和录制内页）是收礼人、落款水平居中，
-           祝福语段落式左对齐、首行缩进两字符，标题加三行整块在页内垂直居中；
+        /* 祝福语排布：贺卡内页（页面右页和录制内页）是收礼人左对齐、落款右对齐，
+           祝福语一段连续文字左对齐、首行缩进两字符、只按宽度自然换行，
+           标题加三行整块在页内垂直居中；
            静态图保存仍是原来的三行格式（祝福语首行缩进两字符、落款右对齐），见 drawCardFrame */
         text-align:left;
         line-height:1.9;
@@ -867,16 +868,14 @@
            合上贺卡按钮仍贴页底、页码仍是绝对定位，位置都不动 */
         flex:0 1 auto;
         margin-bottom:auto;
-        /* 贺卡内页排布：收礼人与落款水平居中（落款见下方单独规则），
+        /* 贺卡内页排布：收礼人左对齐、落款右对齐（落款见下方单独规则），
            祝福语是段落式左对齐、首行缩进两字符（见 .greet-body 规则） */
-        text-align:center;
+        text-align:left;
       }
+      /* 祝福语一段连着排：句子之间不断行，只在碰到页边时按宽度自然换行 */
       .page-right .greeting-line .greet-body{ white-space:normal; text-align:left; text-indent:2em; }
-      /* 祝福按词组断行：一句词组包成一个不换行的片段，换行只落在词组之间，
-         不会再把「快乐。」的「乐。」单独甩到下一行 */
-      .greeting-line .greet-body .phrase{ white-space:nowrap; }
       .page-right .greeting-line .to-name{ color:#b8352a; font-weight:400; }
-      .page-right .greeting-line .greet-sign{ color:#8a6d3b; text-align:center; }
+      .page-right .greeting-line .greet-sign{ color:#8a6d3b; text-align:right; }
       .page-right .greeting-line .from-name{ color:#8a6d3b; font-size:1em; }
       /* ---------- 绘本式内页：静态标题 + 页码式小标记 + 祝福逐字手写写出 ----------
          标题与页码是固定标记：不参与任何动画、打开前后都在原位；
@@ -4392,15 +4391,15 @@
         return wishSelect.value;
       }
       /* 页面右页的祝福语三段：收礼人名字（无前缀）、祝福语、落款。
-         排版由 .page-right 的 CSS 定：收礼人与落款水平居中，祝福语段落式
-         左对齐、首行缩进两字符、按词组断行；录制内页是同一套格式，
-         只有静态图保存保持原来的三行格式（落款右对齐），见 drawCardFrame */
+         排版由 .page-right 的 CSS 定：收礼人左对齐、落款右对齐，祝福语一段
+         连续文字左对齐、首行缩进两字符、只按宽度自然换行；录制内页是同一套
+         格式，只有静态图保存保持原来的三行格式（落款右对齐），见 drawCardFrame */
       function renderGreeting(){
         var to = toName.value.trim();
         var from = fromName.value.trim();
         var html = '';
         if (to) html += '<span class="greet-to"><span class="to-name">' + hwHtml(to) + '</span></span>';
-        html += '<span class="greet-body">' + phraseHtml(currentWish()) + '</span>';
+        html += '<span class="greet-body">' + hwHtml(currentWish()) + '</span>';
         if (from) html += '<span class="greet-sign">' + hwHtml('—— ' + from) + '</span>';
         greetingLine.innerHTML = html;
         /* 卡开着时改字：立刻按新的内容手写一遍（不重播树的动作）；
@@ -4414,8 +4413,8 @@
         for (var i = 0; i < text.length; i++) out += '<span class="hw-ch">' + escapeHtml(text[i]) + '</span>';
         return out;
       }
-      /* 按词组断行：把祝福按标点切成词组（标点跟在词组末尾），每个词组包成一个
-         不换行的片段，页面和录制画面都只在词组之间换行，不把单个字甩到下一行 */
+      /* 按标点切词组（标点跟在词组末尾）：只剩静态图保存的折行在用
+         （wrapPhrases），页面与录制内页的祝福语已改为一段连续文字自然换行 */
       function splitPhrases(text){
         var out = [], cur = '';
         for (var i = 0; i < text.length; i++){
@@ -4424,13 +4423,6 @@
         }
         if (cur) out.push(cur);
         return out.length ? out : [text];
-      }
-      function phraseHtml(text){
-        return splitPhrases(text).map(function(ph){
-          /* 超长的词组（比如自己写的、没标点的长句）不包不换行片段，照常折行，免得撑出页面 */
-          if (ph.length > 14) return hwHtml(ph);
-          return '<span class="phrase">' + hwHtml(ph) + '</span>';
-        }).join('');
       }
       function escapeHtml(s){
         return s.replace(/[&<>"']/g, function(c){
@@ -4623,7 +4615,33 @@
       var GIF_W = 1280, GIF_H = 720;
       var gifObjectUrl = null, pngObjectUrl = null;
 
-      /* 按词组折行（录制画面用）：整组放得下就整组放，放不下才换行；
+      /* 按宽度自然折行（录制内页用）：祝福语一段连着排，逐字量宽、满了就换行，
+         不按句子 / 词组断行；首行可用宽度窄一截（给首行缩进让位）。
+         只留一条底线：行首不落标点，把上一行末尾的字挪下来（和浏览器
+         对中文的自然换行一致） */
+      function wrapNatural(c, text, maxWidth, firstWidth){
+        var lines = [], line = '';
+        var avail = (firstWidth != null ? firstWidth : maxWidth);
+        for (var i = 0; i < text.length; i++){
+          var test = line + text[i];
+          if (c.measureText(test).width > avail && line){
+            lines.push(line);
+            line = text[i];
+            avail = maxWidth;
+          } else { line = test; }
+        }
+        if (line) lines.push(line);
+        var PUNCT_HEAD = '，。！？；：、,.!?;:%」』）】';
+        for (var fi = 1; fi < lines.length; fi++){
+          while (lines[fi] && PUNCT_HEAD.indexOf(lines[fi].charAt(0)) >= 0 && lines[fi - 1].length > 1){
+            lines[fi] = lines[fi - 1].charAt(lines[fi - 1].length - 1) + lines[fi];
+            lines[fi - 1] = lines[fi - 1].slice(0, -1);
+          }
+        }
+        return lines;
+      }
+      /* 按词组折行（只剩静态图保存 drawCardFrame 在用，保持原有排版）：
+         整组放得下就整组放，放不下才换行；
          单个词组本身比一行还长时，退回逐字折行兜底 */
       function wrapPhrases(c, text, maxWidth, firstWidth){
         var phrases = splitPhrases(text);
@@ -4764,7 +4782,7 @@
         octx.shadowBlur = 0;
 
         /* 名字 + 祝福 + 落款：静态图保存专用的三行格式，保持原有构图不动
-           （页面右页与录制内页是另一套：收礼人/落款居中、祝福语段落左对齐）——
+           （页面右页与录制内页是另一套：收礼人左对齐、落款右对齐、祝福语一段连续文字自然换行）——
            第一行只写收礼人的名字（无前缀），第二行祝福语正文（首行缩进两字符，其余行不缩进），
            第三行落款右对齐。正文太长时按宽度折行（不按标点断） */
         var to = toName.value.trim();
@@ -5524,8 +5542,8 @@
         }
         octx.restore();
       }
-      /* 内页画面（录制用）：摊开的两页——右页是米白纸面 + 手写体祝福（收礼人名字、祝福语、
-         落款全部居中，绘本节奏：开场后树轻晃、星闪 → 停留 → 逐字手写写出，标题与页码
+      /* 内页画面（录制用）：摊开的两页——右页是米白纸面 + 手写体祝福（收礼人左对齐、
+         落款右对齐、祝福语一段连续文字自然换行，绘本节奏：开场后树轻晃、星闪 → 停留 → 逐字手写写出，标题与页码
          静态不动）；左页先播所选开场（t 是内页时间，
          前约 2 秒），开场结尾顺着光渐变到舞台上的树，树同时缓缓生长到原尺寸，
          之后一直是均匀偏慢旋转的树。
@@ -5636,9 +5654,9 @@
         octx.fillStyle = spill;
         octx.fillRect(bx, by, bw, bh);
         /* 右页祝福（和页面右页同一套格式）：标题「圣诞祝福」加收礼人、祝福语、
-           落款整块在页内垂直居中；收礼人与落款水平居中，祝福语段落式左对齐、
-           首行缩进两字符、仍按词组断行。字体和贺卡右页同一套（拉丁 Caveat、
-           中文站酷快乐体） */
+           落款整块在页内垂直居中；收礼人左对齐、落款右对齐，祝福语一段连续
+           文字左对齐、首行缩进两字符、只按宽度自然换行。字体和贺卡右页同一
+           套（拉丁 Caveat、中文站酷快乐体） */
         var to = toName.value.trim();
         var from = fromName.value.trim();
         octx.fillStyle = coverStyle().rightInk;
@@ -5650,7 +5668,7 @@
         var lines = [];
         if (to) lines.push({ text: to, color: coverStyle().nameCol, kind: 'to' });
         var bodyText = currentWish();
-        var bodyLines = wrapPhrases(octx, bodyText, colW, colW - indW);
+        var bodyLines = wrapNatural(octx, bodyText, colW, colW - indW);
         if (!bodyLines.length) bodyLines = [bodyText];
         bodyLines = bodyLines.slice(0, from ? 6 : 7);
         for (var li = 0; li < bodyLines.length; li++) lines.push({ text: bodyLines[li], color: coverStyle().rightInk, kind: 'body', first: li === 0 });
@@ -5676,11 +5694,11 @@
         for (var lj = 0; lj < lines.length; lj++){
           var ltext = lines[lj].text;
           var lwid = octx.measureText(ltext).width;
-          /* 祝福语行贴着文字列左边缘起笔（首行再缩进两字符），
-             收礼人与落款行按各自宽度水平居中起笔 */
-          var lx = lines[lj].kind === 'body'
-            ? colX + (lines[lj].first ? indW : 0)
-            : colCx - lwid / 2;
+          /* 起笔位置：收礼人与祝福语行贴着文字列左边缘（祝福首行再缩进
+             两字符），落款行贴右边缘——右对齐 */
+          var lx = lines[lj].kind === 'sign'
+            ? colX + colW - lwid
+            : colX + (lines[lj].kind === 'body' && lines[lj].first ? indW : 0);
           var lineStart = wClock;
           octx.fillStyle = lines[lj].color;
           for (var cj = 0; cj < ltext.length; cj++){
