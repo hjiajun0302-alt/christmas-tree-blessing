@@ -1716,6 +1716,25 @@ footer{padding-bottom:calc(44px + env(safe-area-inset-bottom,0px))}
 
       /* ===== 试版真 3D 树（2026-12-14）===== */
       body.tree3d-on .star-btn svg, body.tree3d-on .star-btn::before{ opacity:0; }
+      /* 转换3D等待提示（2026-12-18大黄要求）：左页底部胶囊，与toast同风格，
+         只盖左页树区、不挡右页祝福语；排上自动切时出现，3D出现后脚本隐藏 */
+      .tree3d-wait{
+        position:absolute; left:50%; bottom:20px; z-index:7;
+        transform:translateX(-50%);
+        display:flex; align-items:center; gap:9px;
+        background:rgba(11,24,38,.92); color:var(--gold);
+        border:1px solid rgba(233,196,118,.65); border-radius:999px;
+        padding:9px 20px; font-size:15px; letter-spacing:.08em; white-space:nowrap;
+        box-shadow:0 12px 32px rgba(0,0,0,.5);
+        pointer-events:none;
+      }
+      .tree3d-wait[hidden]{ display:none; }
+      .tree3d-wait::before{
+        content:""; width:8px; height:8px; border-radius:50%; flex:none;
+        background:var(--gold);
+        animation:tree3dWaitPulse 1s ease-in-out infinite;
+      }
+      @keyframes tree3dWaitPulse{ 0%,100%{ opacity:.25; transform:scale(.8); } 50%{ opacity:1; transform:scale(1.15); } }
       body.tree3d-on #stage, body.tree3d-on #treeCanvas{ touch-action:none; }
       body.tree3d-on #stage{ cursor:grab; }
       body.tree3d-on #stage:active{ cursor:grabbing; }
@@ -1769,6 +1788,7 @@ footer{padding-bottom:calc(44px + env(safe-area-inset-bottom,0px))}
                   <div class="tree-shadow" aria-hidden="true"></div>
                   <canvas id="treeCanvas" aria-label="会下雪的粒子圣诞树，点一点树身会爆开金色光点"></canvas>
                   <canvas id="treeCanvasFront" aria-hidden="true"></canvas>
+                  <div class="tree3d-wait" id="tree3dWait" role="status" hidden>转换3D中，请稍等</div>
                   <button class="star-btn" id="starBtn" type="button" aria-label="点星星许愿">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffd34d" stroke="#c9930a" stroke-width=".8" d="M12 1.8l3.1 6.9 7.5.7-5.6 5 1.6 7.4L12 18.2l-6.6 3.6L7 14.4 1.4 9.4l7.5-.7z"/></svg>
                   </button>
@@ -3774,7 +3794,7 @@ footer{padding-bottom:calc(44px + env(safe-area-inset-bottom,0px))}
         var formNow = coverStyle().form || 'particle';
         /* 试版真 3D 树：普通粒子树（body/particle）走 Three.js，特殊风格原样；
            WebGL 不可用（__tree3dReady 为假）时自动回退原来的粒子树 */
-        var use3D = !!window.__tree3dReady && window.__tree3dEnabled && cardOpen && (formNow === 'body' || formNow === 'particle'); /* 静态优先：点「切换3D」才初始化（2026-12-15 大黄提议） */
+        var use3D = !!window.__tree3dReady && window.__tree3dEnabled && cardOpen && (formNow === 'body' || formNow === 'particle'); /* 开卡延迟800ms自动切3D（2026-12-17大黄选定）；特殊form/WebGL不可用仍走2D原渲染 */
         window.__tree3dActive = use3D;
         if (!use3D && window.__tree3dOff) window.__tree3dOff();
 
@@ -8377,10 +8397,15 @@ footer{padding-bottom:calc(44px + env(safe-area-inset-bottom,0px))}
         cardToggleLabel.textContent = cardOpen ? '合上贺卡' : '打开贺卡';
         cardToggleBtn.setAttribute('aria-expanded', cardOpen ? 'true' : 'false');
         if (cardOpen){
+          /* 开卡延迟自动切3D（2026-12-17大黄选定）：只通知钩子排800ms定时器，
+             是否切由钩子按form/手动关闭/WebGL就绪判断，见下方3D开关脚本 */
+          if (window.__tree3dAutoOpen) window.__tree3dAutoOpen(coverStyle().form);
           riseTreeLayers();
           /* 落页后走绘本节奏：树的动作 — 停留 — 右页祝福逐字手写写出 */
           scheduleWriting(true);
         } else {
+          /* 合卡取消还没触发的自动切定时器，别合上后又在后台开3D */
+          if (window.__tree3dAutoClose) window.__tree3dAutoClose();
           /* 合上时停掉没写完的字和沙沙声，字恢复全显，下次打开重新写 */
           clearHwTimers();
           pencilStop();
@@ -8422,6 +8447,9 @@ footer{padding-bottom:calc(44px + env(safe-area-inset-bottom,0px))}
             buildTree();
           }
           coverThumbs.forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+          /* 换封面：旧封面的待触发定时器作废；卡开着按新封面form重新排，
+             卡合着只取消、等开卡再排；手动关过3D则钩子内不再强开 */
+          if (window.__tree3dAutoCover) window.__tree3dAutoCover(coverStyle().form, cardOpen);
         });
       });
       /* 提前把祝福语字体备好，录制画面里第一时间就能用上（没加载好时自动回退，不挡录制） */
@@ -8714,11 +8742,35 @@ footer{padding-bottom:calc(44px + env(safe-area-inset-bottom,0px))}
     </script>
   
     <script>
-    /* 静态优先：首屏封面+静态树图秒开；点按钮才初始化 3D 并提示加载 */
+    /* 开卡延迟自动切3D（2026-12-17大黄选定，替代2026-12-15静态优先）：
+       首屏仍先开静态图秒开，用户点封面开卡后延迟800ms自动切kit新树，
+       不用再找右侧「切换3D圣诞树」按钮。边界：
+       - 只对普通款 form=body/particle 自动切；霓虹/剪纸等特殊风格原渲染不动，
+         且同步把enabled关掉、按钮文案回到「切换3D圣诞树」，不误报状态；
+       - 合卡/换封面取消旧定时器（generation令牌防旧回调误触发）；
+       - 用户手动点按钮关掉3D后，本轮开卡内换封面也不再强开（optOut），
+         合卡后清掉，下次开卡恢复自动切；手动打开清optOut；
+       - WebGL不可用（__tree3dReady为假）不切，保持静态图原样回退；
+       - 保存GIF/视频点击取消定时器、走原立即开逻辑，录制流程不变。 */
     window.__tree3dEnabled = false;
     (function(){
       var btn = document.getElementById('tree3dToggleBtn');
       var tip = document.getElementById('tree3dTip');
+      var waitEl = document.getElementById('tree3dWait');
+      var AUTO_DELAY_MS = 800;
+      var autoTimer = null, autoGen = 0, optOut = false;
+      /* 预检探针：验证自动切是否排上/何时触发 */
+      window.__tree3dAutoState = { delayMs: AUTO_DELAY_MS, pending: false, optOut: false,
+        scheduledAt: 0, firedAt: 0, lastForm: null, skipped: null, hintVisible: false };
+      function syncAutoState(){
+        window.__tree3dAutoState.pending = !!autoTimer;
+        window.__tree3dAutoState.optOut = optOut;
+      }
+      /* 等待提示显隐：排上自动切时亮，3D出现/取消/合卡/换特殊款时灭 */
+      function showWait(on){
+        if (waitEl) waitEl.hidden = !on;
+        window.__tree3dAutoState.hintVisible = !!on;
+      }
       function setEnabled(on){
         window.__tree3dEnabled = !!on;
         btn.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -8728,14 +8780,70 @@ footer{padding-bottom:calc(44px + env(safe-area-inset-bottom,0px))}
           var t0 = Date.now();
           var iv = setInterval(function(){
             var ready = window.__tree3dProbe && window.__tree3dProbe().active;
-            if (ready || Date.now() - t0 > 20000){ tip.hidden = true; clearInterval(iv); }
+            if (ready || Date.now() - t0 > 20000){ tip.hidden = true; showWait(false); clearInterval(iv); }
           }, 250);
-        } else tip.hidden = true;
+        } else { tip.hidden = true; showWait(false); }
       }
-      btn.addEventListener('click', function(){ setEnabled(!window.__tree3dEnabled); });
+      function cancelAuto(){
+        showWait(false);
+        autoGen++;
+        if (autoTimer){ clearTimeout(autoTimer); autoTimer = null; }
+        if (!window.__tree3dEnabled) btn.textContent = '切换3D圣诞树';
+        syncAutoState();
+      }
+      function scheduleAuto(form){
+        cancelAuto();
+        window.__tree3dAutoState.lastForm = form || null;
+        window.__tree3dAutoState.skipped = null;
+        if (form !== 'body' && form !== 'particle'){
+          /* 特殊风格款：不自动切；若之前普通款开过3D，同步关掉免按钮状态误报 */
+          if (window.__tree3dEnabled) setEnabled(false);
+          window.__tree3dAutoState.skipped = 'special-form';
+          syncAutoState();
+          return;
+        }
+        if (optOut){ window.__tree3dAutoState.skipped = 'manual-opt-out'; syncAutoState(); return; }
+        if (window.__tree3dEnabled) return; /* 已是3D，不用排 */
+        var gen = autoGen;
+        window.__tree3dAutoState.scheduledAt = Date.now();
+        btn.textContent = '3D圣诞树即将打开…';
+        showWait(true); /* 等待期间左页底部提示，3D出现后由setEnabled轮询灭掉 */
+        autoTimer = setTimeout(function(){
+          autoTimer = null;
+          if (gen !== autoGen){ syncAutoState(); return; } /* 已被合卡/换封面/手动操作作废 */
+          if (!window.__tree3dReady){
+            /* WebGL不可用：不切，静态图原样，按钮恢复可手动点 */
+            btn.textContent = '切换3D圣诞树';
+            showWait(false);
+            window.__tree3dAutoState.skipped = 'webgl-not-ready';
+            syncAutoState();
+            return;
+          }
+          window.__tree3dAutoState.firedAt = Date.now();
+          setEnabled(true);
+          syncAutoState();
+        }, AUTO_DELAY_MS);
+        syncAutoState();
+      }
+      /* 主脚本钩子：开卡排、合卡取消并清optOut、换封面按新form重排/取消 */
+      window.__tree3dAutoOpen = function(form){ scheduleAuto(form); };
+      window.__tree3dAutoClose = function(){ cancelAuto(); optOut = false; syncAutoState(); };
+      window.__tree3dAutoCover = function(form, cardIsOpen){
+        if (cardIsOpen) scheduleAuto(form); else cancelAuto();
+      };
+      btn.addEventListener('click', function(){
+        var next = !window.__tree3dEnabled;
+        cancelAuto();
+        optOut = !next; /* 手动关：本轮不再强开；手动开：清掉 */
+        setEnabled(next);
+        syncAutoState();
+      });
       ['gifBtn','videoBtn'].forEach(function(id){
         var b = document.getElementById(id);
-        if (b) b.addEventListener('click', function(){ if (!window.__tree3dEnabled) setEnabled(true); });
+        if (b) b.addEventListener('click', function(){
+          cancelAuto(); optOut = false; syncAutoState();
+          if (!window.__tree3dEnabled) setEnabled(true);
+        });
       });
     })();
     </script>
